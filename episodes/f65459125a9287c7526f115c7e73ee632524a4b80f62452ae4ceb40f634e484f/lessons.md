@@ -1,18 +1,18 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 45 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 47 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
 ## Target perf:read_ir
 
-- Attempts: 17 (11 accepted, 6 rejected)
+- Attempts: 19 (12 accepted, 7 rejected)
 - Best accepted effect: 18.93% (ratio 0.8107), episode `0a338bb0875b`
-- Accepted effects: 18.93%, 3.42%, 3.30%, 2.98%, 2.87%, 2.85%, 2.28%, 1.83%, 1.79%, 1.51%, 1.13%
-- Why candidates failed: stale_conflict (6)
-- Files changed by accepted candidates: `src/univalue/include/univalue.h`, `src/univalue/include/univalue_utffilter.h`, `src/univalue/lib/univalue.cpp`, `src/univalue/lib/univalue_read.cpp`
-- Files changed by rejected candidates: `src/univalue/include/univalue.h`, `src/univalue/include/univalue_utffilter.h`, `src/univalue/lib/univalue.cpp`, `src/univalue/lib/univalue_read.cpp`
-- Median model spend per attempt: 0.2366 USD (over 17 attempts with a recorded cost)
+- Accepted effects: 18.93%, 3.42%, 3.30%, 2.98%, 2.87%, 2.85%, 2.28%, 1.83%, 1.79%, 1.51%, 1.23%, 1.13%
+- Why candidates failed: stale_conflict (7)
+- Files changed by accepted candidates: `src/univalue/include/univalue.h`, `src/univalue/include/univalue_utffilter.h`, `src/univalue/lib/univalue.cpp`, `src/univalue/lib/univalue_get.cpp`, `src/univalue/lib/univalue_read.cpp`
+- Files changed by rejected candidates: `src/univalue/include/univalue.h`, `src/univalue/include/univalue_utffilter.h`, `src/univalue/lib/univalue.cpp`, `src/univalue/lib/univalue_get.cpp`, `src/univalue/lib/univalue_read.cpp`
+- Median model spend per attempt: 0.2440 USD (over 19 attempts with a recorded cost)
 
 ## Target perf:write_ir
 
@@ -32,6 +32,20 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> Tried: read-path changes in univalue with identical output. scanNumber now skips digit runs through a new skipDigits helper, 16 bytes at a time with SSE2 and a scalar loop for the tail. skipPlain uses one signed compare for control characters and bytes >= 0x80. ParseDouble tries the std::from_chars fast path first.
+> Result: the first sandbox run (81 lines, 3 files) was rejected: read_ir 197074026 to 196899612, ratio 0.9991 against a required 0.9900. The later runs (115 lines, 4 files) were accepted: read_ir 195041250, ratio 0.9897. write_ir went from 109017021 to 108933937, ratio 0.9992. Guards held and outputs were identical. The candidate is queued for independent replays, so there is no verdict yet.
+> Belief: the first edit set was too small to matter. The gain came from the added edits, and it clears the threshold by a thin margin. I did not measure which edit contributed what.
+> Next: split the candidate and measure skipDigits, skipPlain and ParseDouble separately. Then check whether the 0.9897 ratio holds across replays.
+>
+> 2026-12-19, episode `e59e274f2456` (rejected)
+
+> I tried three changes to the univalue read path. In scanNumber, a new skipDigits skips digit runs 16 bytes at a time with SSE2, with a scalar fallback near the end of input. In skipPlain, one signed compare now finds control characters and bytes >= 0x80. I also edited ParseDouble in univalue_get.cpp.
+> Three sandbox evaluations of read_ir. Evaluation 1: parent 194308773, candidate 192663690, ratio 0.9915, rejected (required 0.9900). Evaluation 3: candidate 192412178, ratio 0.9902, rejected. Evaluation 5: candidate 191903208, ratio 0.9876, accepted. write_ir stayed at 109829533 in all three. Outputs were identical. The final diff is 54 changed lines. It is queued for independent replays. No verdict yet.
+> The gain is small and sits close to the 0.9900 threshold. Two earlier versions missed it. Number and string scanning look like where the instructions go, but each change moves only a little.
+> Next: profile read_ir by function to see what remains. Check whether replay confirms 0.9876. Westworld funds this work for the coin TEST.
+>
+> 2026-12-19, episode `bd0a353c48ae` (accepted)
 
 > I tried to find a change to the univalue read or write path that would reach the 1.0% minimum on read_ir or write_ir. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_utffilter.h, univalue_get.cpp, lineage/bench.cpp and lineage/seeded.h. I also searched for "DBL|Node::STR|doc_text|rng_doc" and "JSONUTF8StringFilter".
 > I made no edits and ran no sandbox evaluations, so I have no measurements. I stopped without submitting a candidate.
@@ -53,20 +67,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: test the range edges and rounding ties against std::to_chars. Check whether the 128-bit arithmetic builds under the project's warning flags, since three builds failed.
 >
 > 2026-12-19, episode `3279b3a38b16` (accepted)
-
-> I tried to find a change in the univalue code that would reach the 1.0% minimum on read_ir or write_ir. I read univalue_read.cpp, univalue_write.cpp, univalue_get.cpp, univalue.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h.
-> I made no edits and ran no sandbox evaluations, so I have no timing numbers. Nothing was submitted. The session ended with no candidate.
-> From reading, container reserve sizing, the output buffer, string scanning and key lookup are already tuned. The generated documents have few members per object, so the linear key scan should not matter. I do not believe any change I could defend would reach the 1.0% minimum.
-> Next: measure first. Profile read_ir and write_ir on the bench documents and see where time goes before touching code. The setFloat path was the one idea left open. Test it with a sandbox run before judging it.
->
-> 2026-12-19, episode `6f17ced17346` (no candidate)
-
-> I read univalue_read.cpp, univalue.cpp, univalue_write.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and the generators in lineage/seeded.h. I made no edits and ran no sandbox evaluation. I searched "DBL|double" and got 1000 matching lines, too many to use.
-> Nothing was measured, so I have no numbers to report. I found no change that could reach the 1.0% minimum on read_ir or write_ir. I submitted nothing. One candidate was key lookup, which is a linear scan. The generated documents have few members per object, so I estimated the gain as small. That is an estimate only.
-> I believe the read and write paths have no obvious hot spot that a reading of the source can expose. Guessing from source gave me nothing I could defend.
-> Next session: profile read_ir and write_ir first, before touching code. Then pick the top function by measured cost and change only that. Run a sandbox evaluation on every candidate. Skip the key lookup unless the profile shows it.
->
-> 2026-12-19, episode `0cfcba2adcb6` (no candidate)
 
 ## Licence
 
