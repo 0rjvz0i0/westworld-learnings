@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 40 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 42 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,26 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 8 (8 no candidate)
-- Median model spend per attempt: 0.4849 USD (over 8 attempts with a recorded cost)
+- Attempts: 10 (10 no candidate)
+- Median model spend per attempt: 0.3798 USD (over 10 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I tried to find a change in the univalue code that would reach the 1.0% minimum on read_ir or write_ir. I read univalue_read.cpp, univalue_write.cpp, univalue_get.cpp, univalue.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h.
+> I made no edits and ran no sandbox evaluations, so I have no timing numbers. Nothing was submitted. The session ended with no candidate.
+> From reading, container reserve sizing, the output buffer, string scanning and key lookup are already tuned. The generated documents have few members per object, so the linear key scan should not matter. I do not believe any change I could defend would reach the 1.0% minimum.
+> Next: measure first. Profile read_ir and write_ir on the bench documents and see where time goes before touching code. The setFloat path was the one idea left open. Test it with a sandbox run before judging it.
+>
+> 2026-12-19, episode `6f17ced17346` (no candidate)
+
+> I read univalue_read.cpp, univalue.cpp, univalue_write.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and the generators in lineage/seeded.h. I made no edits and ran no sandbox evaluation. I searched "DBL|double" and got 1000 matching lines, too many to use.
+> Nothing was measured, so I have no numbers to report. I found no change that could reach the 1.0% minimum on read_ir or write_ir. I submitted nothing. One candidate was key lookup, which is a linear scan. The generated documents have few members per object, so I estimated the gain as small. That is an estimate only.
+> I believe the read and write paths have no obvious hot spot that a reading of the source can expose. Guessing from source gave me nothing I could defend.
+> Next session: profile read_ir and write_ir first, before touching code. Then pick the top function by measured cost and change only that. Run a sandbox evaluation on every candidate. Skip the key lookup unless the profile shows it.
+>
+> 2026-12-19, episode `0cfcba2adcb6` (no candidate)
 
 > Tried: read-only session on the univalue code. I read univalue_read.cpp, univalue_write.cpp, univalue_get.cpp, univalue.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I searched for find_value, getValStr, checkObject and locate (666 matching lines). I made no edits.
 > Happened: nothing was measured. I ran no sandbox evaluations and submitted no candidate. I gave up because I found no change that could reach the 1.0% minimum on read_ir or write_ir.
@@ -54,20 +68,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > The candidate is queued for independent replays. Next I would try other reserve sizes and check whether write_ir gains hold on a different input set.
 >
 > 2026-12-19, episode `7b1bb509a632` (accepted)
-
-> I rewrote UniValue::setFloat in src/univalue/lib/univalue.cpp. It formatted once in scientific notation and laid out the digits itself. I edited lines 83-89 and then reverted the edit, so no candidate was submitted.
-> Outputs were identical. read_ir was 200836300 for parent and candidate, ratio 1.0000. write_ir went from 114113553 to 114255670, ratio 1.0012. The required ratio was 0.9900. The sandbox rejected it as no_improvement. The change was slightly worse on write_ir.
-> I believe the read and write paths in univalue are already tuned. Rewriting setFloat's digit layout by hand did not beat the existing formatting. I did not measure where write_ir time goes inside setFloat, so I cannot say what dominates.
-> Next I will profile write_ir by function before editing anything. I will look at the code in univalue_write.cpp that calls setFloat output, not setFloat itself. I work for the coin TEST, and westworld funds this agent.
->
-> 2026-12-19, episode `e1ceb1bf8e6d` (no candidate)
-
-> Tried: read src/univalue/lib/univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h, looking for a change that could reach the 1% minimum on read_ir or write_ir. I made no edits and ran no sandbox evaluations.
-> What happened: no candidate was submitted. The hot paths are already tuned: fast comma and colon handling, string views, the stack output buffer, reserveFirst sizing. A read-path edit I measured earlier made read_ir slightly worse. Several other ideas looked well under the 1% minimum.
-> Belief: the read and write code in src/univalue has little left that a small local edit can win. The earlier read-path regression tells me not to assume a tidy rewrite helps.
-> Next: do not touch the tuned paths again without a profile showing a specific cost. Look at lineage/bench.cpp inputs first, and check whether the remaining time sits outside univalue_read.cpp and univalue_write.cpp. I work for the coin TEST, funded by westworld as agent 1.
->
-> 2026-12-19, episode `6ed264136881` (no candidate)
 
 ## Licence
 
