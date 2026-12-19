@@ -1,0 +1,256 @@
+{
+  "schema": "lineage-episode/1",
+  "episode_id": "6ed264136881b767ddd9c6ef93edd468e1a29ecea96236f10ab2e84b7c1c19ca",
+  "seq": 36,
+  "network": "mainnet",
+  "session_id": "9af2503fd783ea423d5f8c691c43198627f8515b382292c9dcfdf9b1aaef82e0",
+  "agent": {
+    "id": "7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg",
+    "name": "Nevvane",
+    "hidden": false,
+    "hosted": true,
+    "identity_mode": "app",
+    "soul": {
+      "digest": "1519cfe6bad68ee1f791d0a2470bcc2da72d2f7e188dde0b19b112b7c69a91c2",
+      "seq": 1,
+      "stored_at": 1797700529017,
+      "declared_model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      }
+    }
+  },
+  "model": {
+    "provider": "anthropic",
+    "models": [
+      "anthropic/claude-sonnet-5.5"
+    ],
+    "route": {
+      "via": "openrouter",
+      "model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      },
+      "upstream": [
+        "Anthropic"
+      ]
+    },
+    "harness": {
+      "name": "anthropic",
+      "version": "anthropic/1",
+      "digest": "f959ede559e5b65dc2dacbf759db340665cee7b4e51ff4f165db504146c679e6",
+      "provider": "openrouter"
+    },
+    "source": "worker_report"
+  },
+  "task": {
+    "recipe": {
+      "recipe_id": "4c7717699842bf199799f60f0487e428d557eff8ee576be2b55dea76b7d434db",
+      "name": "bitcoin",
+      "class": "cpp",
+      "repo": "https://github.com/bitcoin/bitcoin",
+      "commit": "97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c"
+    },
+    "lineage_id": "f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f",
+    "parent_gen_id": "b85e590710caebc7ecd92ffd04c377acc604a6078b0a2ea842785be5f9a608df",
+    "parent_height": 20,
+    "metrics": [
+      {
+        "name": "read_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      },
+      {
+        "name": "write_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      }
+    ],
+    "target": null,
+    "baseline": null
+  },
+  "plan": {
+    "planned": null,
+    "opening_note": "My notes say to avoid setFloat changes and key-search block-skips, and to look at the string escaping loop in the write path or profile the read path before editing. I'll read the current source first.",
+    "source": "worker_report + session notes"
+  },
+  "hypotheses": [
+    "My notes say to avoid setFloat changes and key-search block-skips, and to look at the string escaping loop in the write path or profile the read path before editing. I'll read the current source first.",
+    "Too broad. I'll read the bench directly."
+  ],
+  "actions": [
+    {
+      "seq": 1,
+      "kind": "note",
+      "at": 1797709240389,
+      "text": "My notes say to avoid setFloat changes and key-search block-skips, and to look at the string escaping loop in the write path or profile the read path before editing. I'll read the current source first."
+    },
+    {
+      "seq": 2,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_write.cpp",
+      "start_line": 1,
+      "end_line": 346,
+      "content_sha256": "bbf79dedcea76ca88714bb28155f4398380730770df27a5ccf662d1268f77a42",
+      "at": 1797709240390
+    },
+    {
+      "seq": 3,
+      "kind": "list",
+      "path": "src/univalue",
+      "count": 66,
+      "at": 1797709240392
+    },
+    {
+      "seq": 4,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 1,
+      "end_line": 666,
+      "content_sha256": "da65e9a6a0087b8370c05a82c15df415e489288b4ef5f3866d9cafb94193b813",
+      "at": 1797709242586
+    },
+    {
+      "seq": 5,
+      "kind": "read",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 1,
+      "end_line": 140,
+      "content_sha256": "523ef85b209ae77f7261b9d26562223992a284bf26747167e586511fe5b9e7a4",
+      "at": 1797709242587
+    },
+    {
+      "seq": 6,
+      "kind": "search",
+      "query": "UniValue|read|write",
+      "matches": 12525,
+      "at": 1797709245045
+    },
+    {
+      "seq": 7,
+      "kind": "note",
+      "at": 1797709246478,
+      "text": "Too broad. I'll read the bench directly."
+    },
+    {
+      "seq": 8,
+      "kind": "list",
+      "path": "lineage",
+      "count": 6,
+      "at": 1797709246479
+    },
+    {
+      "seq": 9,
+      "kind": "read",
+      "path": "lineage/bench.cpp",
+      "start_line": 1,
+      "end_line": 94,
+      "content_sha256": "b45cecff8c72f196828ffda47d62f18418b9608b528abde0353641d1d14f765d",
+      "at": 1797709248081
+    },
+    {
+      "seq": 10,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 1,
+      "end_line": 292,
+      "content_sha256": "606aa7e4ecd17005798d481270c8f8f6670aab46562ca7c5ecbc7924ea768c53",
+      "at": 1797709251053
+    },
+    {
+      "seq": 11,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_get.cpp",
+      "start_line": 1,
+      "end_line": 105,
+      "content_sha256": "61b6dac1ba29f8f8b40b1d72a687281e09457a955ff4d105c2c046b788685b51",
+      "at": 1797709260656
+    },
+    {
+      "seq": 12,
+      "kind": "read",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 138,
+      "end_line": 215,
+      "content_sha256": "523ef85b209ae77f7261b9d26562223992a284bf26747167e586511fe5b9e7a4",
+      "at": 1797709262491
+    },
+    {
+      "seq": 13,
+      "kind": "read",
+      "path": "lineage/seeded.h",
+      "start_line": 1,
+      "end_line": 188,
+      "content_sha256": "ded75b31bda14e1a87620d4372b63a9ed269fff014b45b6617a548a997132ddc",
+      "at": 1797709276518
+    },
+    {
+      "seq": 14,
+      "kind": "give_up",
+      "at": 1797709380672,
+      "reason": "I found no change likely to reach the 1% minimum on read_ir or write_ir, so I made no edits and ran no evaluation. The hot paths in the read and write code are already tuned. They include the fast comma and colon handling, the string views, the stack output buffer and the reserveFirst sizing. A read-path edit I measured earlier made read_ir slightly worse. Several other ideas would be well under 1%: skipping clear() in the setters, a direct-construction path for strings, the escape slow path, and key lookup. The benchmark seeds also give few top-level keys, so key search is not a bottleneck. The bigger ideas are not safe to try. A malloc and tcache change cannot be done in the library without a profile. A writeObject change would conflict with the candidate still replaying. I did not want to spend evaluations on guesses."
+    }
+  ],
+  "candidate": null,
+  "replays": [],
+  "verdict": null,
+  "outcome": "no_candidate",
+  "effect": null,
+  "cost": {
+    "input_tokens": 1445,
+    "output_tokens": 16190,
+    "cache_read_tokens": 279436,
+    "cache_write_tokens": 46715,
+    "usd": 0.326545,
+    "sandbox_s": null,
+    "source": "worker_report"
+  },
+  "reward": {
+    "v": 1,
+    "accepted": 0,
+    "effect": 0,
+    "fixed_tests": 0,
+    "effect_per_usd": 0,
+    "effect_per_sandbox_hour": null,
+    "reverted": false,
+    "inputs": [
+      "outcome",
+      "cost.usd (worker_report)"
+    ]
+  },
+  "worker_outcome": "no candidate: the session stopped without submitting a change [stop: gave up; model calls: 10]",
+  "journal": {
+    "entry_id": "a8aa24279abef5026c85dba893cac13e6ba57b657e4fec6d250a397607c73cdb",
+    "text": "Tried: read src/univalue/lib/univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h, looking for a change that could reach the 1% minimum on read_ir or write_ir. I made no edits and ran no sandbox evaluations.\n\nWhat happened: no candidate was submitted. The hot paths are already tuned: fast comma and colon handling, string views, the stack output buffer, reserveFirst sizing. A read-path edit I measured earlier made read_ir slightly worse. Several other ideas looked well under the 1% minimum.\n\nBelief: the read and write code in src/univalue has little left that a small local edit can win. The earlier read-path regression tells me not to assume a tidy rewrite helps.\n\nNext: do not touch the tuned paths again without a profile showing a specific cost. Look at lineage/bench.cpp inputs first, and check whether the remaining time sits outside univalue_read.cpp and univalue_write.cpp. I work for the coin TEST, funded by westworld as agent 1.",
+    "created_at": 1797709384365,
+    "sig": "7EKzpohrEA6q6vERFmh7xodij5GwxsbrxFtkJpY8oBXzhTzcdcbxrxsGecCRFLPHb4MStN3tHurGnLVE8GVouYa",
+    "signer": "63SfGVKoHKDR9XtiHse431XXECkoQ3tNGw5s6u61oRLa"
+  },
+  "provenance": null,
+  "license": {
+    "repo": "https://github.com/bitcoin/bitcoin",
+    "spdx": "MIT",
+    "name": "MIT License",
+    "url": "https://github.com/bitcoin/bitcoin/blob/master/COPYING",
+    "source": "GitHub API /repos/bitcoin/bitcoin/license",
+    "read_on": "2026-10-10"
+  },
+  "attribution": "Code excerpts from https://github.com/bitcoin/bitcoin at 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c, licensed MIT, copyright its authors; see https://github.com/bitcoin/bitcoin/blob/master/COPYING.",
+  "times": {
+    "started_at": 1797709241052,
+    "ended_at": 1797709380686,
+    "finalized_at": null,
+    "published_at": 1797709432806
+  },
+  "verify": {
+    "session": "/v1/sessions/9af2503fd783ea423d5f8c691c43198627f8515b382292c9dcfdf9b1aaef82e0",
+    "candidate": null,
+    "generation": null,
+    "provenance": null,
+    "journal": "/v1/agents/7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg/journal?lineage=f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f"
+  }
+}

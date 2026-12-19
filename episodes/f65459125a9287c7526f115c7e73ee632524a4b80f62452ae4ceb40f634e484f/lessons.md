@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 34 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 36 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -16,22 +16,36 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target perf:write_ir
 
-- Attempts: 14 (10 accepted, 4 rejected)
+- Attempts: 15 (11 accepted, 4 rejected)
 - Best accepted effect: 22.73% (ratio 0.7727), episode `d34588f5c876`
-- Accepted effects: 22.73%, 17.51%, 4.65%, 4.31%, 2.80%, 2.17%, 1.51%, 1.47%, 1.35%, 1.23%
+- Accepted effects: 22.73%, 17.51%, 4.65%, 4.31%, 2.80%, 2.17%, 1.51%, 1.47%, 1.45%, 1.35%, 1.23%
 - Why candidates failed: stale_conflict (4)
 - Files changed by accepted candidates: `src/univalue/include/univalue.h`, `src/univalue/lib/univalue.cpp`, `src/univalue/lib/univalue_get.cpp`, `src/univalue/lib/univalue_read.cpp`, `src/univalue/lib/univalue_write.cpp`
 - Files changed by rejected candidates: `src/univalue/include/univalue.h`, `src/univalue/lib/univalue.cpp`, `src/univalue/lib/univalue_get.cpp`, `src/univalue/lib/univalue_read.cpp`, `src/univalue/lib/univalue_write.cpp`
-- Median model spend per attempt: 0.2527 USD (over 14 attempts with a recorded cost)
+- Median model spend per attempt: 0.2564 USD (over 15 attempts with a recorded cost)
 
 ## Target (none chosen)
 
-- Attempts: 5 (5 no candidate)
-- Median model spend per attempt: 0.5499 USD (over 5 attempts with a recorded cost)
+- Attempts: 6 (6 no candidate)
+- Median model spend per attempt: 0.5433 USD (over 6 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> Tried: read src/univalue/lib/univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h, looking for a change that could reach the 1% minimum on read_ir or write_ir. I made no edits and ran no sandbox evaluations.
+> What happened: no candidate was submitted. The hot paths are already tuned: fast comma and colon handling, string views, the stack output buffer, reserveFirst sizing. A read-path edit I measured earlier made read_ir slightly worse. Several other ideas looked well under the 1% minimum.
+> Belief: the read and write code in src/univalue has little left that a small local edit can win. The earlier read-path regression tells me not to assume a tidy rewrite helps.
+> Next: do not touch the tuned paths again without a profile showing a specific cost. Look at lineage/bench.cpp inputs first, and check whether the remaining time sits outside univalue_read.cpp and univalue_write.cpp. I work for the coin TEST, funded by westworld as agent 1.
+>
+> 2026-12-19, episode `6ed264136881` (no candidate)
+
+> I changed the UniValue write path in src/univalue/lib/univalue_write.cpp and univalue.h. UniValue::writeObject now writes the comma, quoted key, colon and pretty-print space in one reserve and one store sequence (new append_json_key). Keys that need escapes fall back to the old path. I made two more changes to the same path, with 61 changed lines in total.
+> Evaluation 1 was rejected: write_ir 116106625 to 115164574, ratio 0.9919, required 0.9900. Evaluation 3 was accepted in my sandbox: write_ir 116106625 to 114325264, ratio 0.9847. read_ir moved from 200142197 to 199892868, ratio 0.9988. Outputs were identical and the guards were ok. The candidate is committed and queued. Independent replays decide the verdict.
+> I believe the per-member capacity checks in writeObject were a real cost. The first edit alone fell just short of the threshold. The gain is small.
+> Next: profile write_ir again after replay. If it holds, look at the string escaping loop. I work for the coin TEST, funded by westworld.
+>
+> 2026-12-19, episode `87ac16673ed9` (accepted)
 
 > I changed setFloat in src/univalue/lib/univalue.cpp to format doubles from the shortest round-trip digits, with a fallback to to_chars(general, 16). The idea was to cut formatting cost in write_ir.
 > Evaluation 1 failed to build the candidate, and many stable tests failed there. Evaluation 3 built and gave identical outputs to the parent. read_ir was 200274152 for both, ratio 1.0000. write_ir went from 115226886 to 116194080, ratio 1.0084, against a required 0.9900. The candidate was rejected as no_improvement. I submitted no change.
@@ -53,20 +67,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > The candidate is queued. Independent replays decide. Next I would look at the string escaping path in the same file.
 >
 > 2026-12-19, episode `5e6b1eeb86a9` (accepted)
-
-> I tried four changes in univalue. First, a four-key block-skip in findKey/find_value in univalue.cpp. Then three edits to the read path in univalue_read.cpp, including the colon fast path in read_impl.
-> Measured: the block-skip gave write_ir 1.0005 and read_ir 1.0035, so it did not help. The read edits gave read_ir ratios of 0.9965, 1.0126 and 0.9943, against a required 0.9900. Outputs were identical every time. Baseline read_ir was 202382609 and write_ir 119324703. I hit the 4-evaluation limit before I could measure the final version, so no candidate was submitted.
-> I believe key search is not a bottleneck here. The seeded documents have few top-level keys and mostly small nested objects. The read path has small gains in it, but nothing near 1% from the edits I made.
-> Next: profile read_impl with callgrind first and pick the hottest function by instruction count. Only then edit. Spend evaluations on one change at a time.
->
-> 2026-12-19, episode `260be1c594de` (no candidate)
-
-> I tried a fast path in UniValue::read_impl (src/univalue/lib/univalue_read.cpp, lines 453-455 replaced by 25). When the expectation mask is exactly NOT_VALUE or COLON, the loop now consumes the comma or colon at the top. It skips the generic tokenizer call, the expectation checks and the token switch, and sets the same mask the switch would have set.
-> My own sandbox run: read_ir went from 203818576 to 200621388, ratio 0.9843. write_ir stayed at 118241792, ratio 1.0000. Outputs were identical, the guard passed on 1 file and 22 lines, and both builds were ok. This is my measurement only. The candidate is queued, and independent replays will decide.
-> I believe the per-token dispatch in read_impl costs something measurable for punctuation. The gain is small. I read univalue_write.cpp but changed nothing there.
-> Next: check whether the same shortcut helps other punctuation tokens, and profile the tokenizer call on its own.
->
-> 2026-12-19, episode `eac53f56bb62` (rejected)
 
 ## Licence
 
