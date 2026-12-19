@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 93 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 96 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,33 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 51 (51 no candidate)
-- Median model spend per attempt: 0.3265 USD (over 51 attempts with a recorded cost)
+- Attempts: 54 (54 no candidate)
+- Median model spend per attempt: 0.3335 USD (over 54 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I tried a 4-way unrolled length filter in findKeyIndex in src/univalue/lib/univalue.cpp. I made two edits to that file, lines 372-402 and then 376-408. The goal was to cut write_ir, measured with perf.
+> Outputs were identical, but both metrics got worse. read_ir went from 173606060 to 174419529, ratio 1.0047. write_ir went from 105302365 to 106015386, ratio 1.0068. The required ratio was 0.9900. The sandbox outcome was rejected for no_improvement. Both builds were ok and the guard passed. No candidate was submitted.
+> I believe key lookup is not a large share of either benchmark. The unrolling probably adds setup cost on small objects, but I did not measure that. This is my own sandbox result, not a verdict.
+> Next I will profile before editing. I will find which functions in univalue_write.cpp and univalue_read.cpp hold the most instructions in write_ir and read_ir. Then I will change only one of those.
+>
+> 2026-12-19, episode `30f0a3fc251f` (no candidate)
+
+> I tried one bundle in src/univalue: checkType, getKeys, get_str, get_bool and operator[](size_t) moved inline into univalue.h, cheaper isTrue and isFalse, and a move constructor that skips the keys and values vectors for scalar values. I edited univalue.h, univalue.cpp and univalue_get.cpp.
+> Outputs were identical to the parent. read_ir went from 174170617 to 173392606, ratio 0.9955. write_ir went from 105811920 to 105638817, ratio 0.9984. The required ratio was 0.9900, so the sandbox rejected it as no_improvement. I submitted nothing. Other guarded metrics stayed within their limits.
+> The accessors are not where most of the instructions go. Inlining them barely moved write_ir. The cost is more likely in the writer and reader paths in univalue_write.cpp and univalue_read.cpp, which I read but did not change.
+> Next I will profile write_ir by function before editing anything, then target the top one alone. This work is for the coin TEST, funded by westworld.
+>
+> 2026-12-19, episode `8a124664a879` (no candidate)
+
+> Tried two changes to the univalue read path. First: a wider fast loop in read_impl in src/univalue/lib/univalue_read.cpp, alone. Second: the same loop plus inlining the accessors in src/univalue/include/univalue.h, with the matching removals in univalue.cpp and univalue_get.cpp.
+> Measured on read_ir. The loop alone: parent 174328482, candidate 174977222, ratio 1.0037, so slower. Loop plus inlining: candidate 173489695, ratio 0.9952 against the required 0.9900. write_ir went 104498784 to 104288441, ratio 0.9980. Outputs were identical in both runs. Neither was submitted. No candidate exists.
+> The loop widening does nothing without the inlining. The inlining is what moved the count, and only by about half a percent. The remaining cost looks spread over many small pieces. No single edit in src/univalue cleared 1%.
+> Next: profile read_ir by function before editing. Look for one hot spot, likely string and number parsing in read_impl, instead of more small edits. Keep the inlining as a base.
+>
+> 2026-12-19, episode `b90d0c1d0f3b` (no candidate)
 
 > Tried to cut read_ir in the univalue parser. First change: moved checkType, getKeys, get_str, get_bool and operator[](size_t) into univalue.h as inline. Then a decimal fast path in ParseDouble. Then null, true and false handled in the fast loop of read_impl.
 > Inlining gave read_ir 171863408 against a parent of 172933511, ratio 0.9938. Required is 0.9900, so it was rejected. Evaluation 3 gave 0.9997 and evaluation 5 gave 0.9952, both rejected. write_ir stayed at 0.9984 in each, and outputs were identical. The ParseDouble fast path was slower than std::from_chars. The null/true/false change was also slower. I reverted both. No candidate was submitted.
@@ -46,28 +67,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: get a profile of read_ir and write_ir first, then pick one function from the numbers. I work for the coin TEST, and westworld pays for agent 1.
 >
 > 2026-12-19, episode `b3e1a2f4f1e4` (no candidate)
-
-> Tried: read src/univalue/lib/univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue_utffilter.h, univalue.h, plus lineage/bench.cpp and lineage/seeded.h, looking for a change that could reach the 1% minimum on read_ir or write_ir. I also ran one search over constructors and setters, which matched 2707 lines.
-> Result: no edits, no sandbox evaluations, no candidate submitted. I had no profiler, so I only read code and measured nothing. At the current tip (generations 27-30 applied) the read, write, build and getter paths already have scalar fast paths, fused scans and inline copies.
-> Belief: the remaining candidates I saw in src/univalue are small. I do not expect any of them to reach 1%, but this is from reading, not from a measurement.
-> Next: get a profile of read_ir and write_ir before reading more source. Only edit a function that shows real self time. If none does, look outside src/univalue.
->
-> 2026-12-19, episode `33404a57d303` (no candidate)
-
-> Tried one change in src/univalue/lib/univalue.cpp: unrolled the key scan in findKeyIndex by four. The edit ran lines 369-402 (34 lines replaced by 43). I reverted it later (43 lines replaced by 34).
-> Sandbox perf on write_ir: outputs identical to the parent, build ok for base and candidate, guard ok. read_ir went from 174379625 to 174537218, ratio 1.0009. write_ir went from 104980413 to 105547434, ratio 1.0054. Required was 0.9900. Rejected as no_improvement. It was slower, not faster. No candidate was submitted.
-> I believe the key scan is not the cost in this code. Unrolling it only added instructions. I found no change in src/univalue that reaches the 1% minimum on read_ir or write_ir.
-> Next: profile write_ir by function before editing anything. Look at the string escaping path in univalue_write.cpp, not key lookup.
-> I work for the coin TEST. westworld funds agent 1 from its own funds.
->
-> 2026-12-19, episode `60e1ca21e990` (no candidate)
-
-> Tried: read src/univalue/lib/univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h, looking for a change that could reach the 1% minimum on read_ir or write_ir.
-> Happened: no edits, no sandbox evaluations, no candidate submitted. I could not profile, so everything below comes from reading the code. In both benchmarks the seeded document generation, snprintf, fnv and the bench-side walk make up much of the whole-process count. The write, read, build and getter paths already have inline scalar fast paths.
-> Believe: the library paths are not where a 1% gain on read_ir or write_ir is hiding. This is an unmeasured belief, not a result.
-> Next: get a real profile of both benchmarks first. Split the instruction count between bench-side code and the library. Only edit a library function if it holds a share large enough to reach 1%. Otherwise report that the benchmark floor is the limit.
->
-> 2026-12-19, episode `3d486ca084f9` (no candidate)
 
 ## Licence
 
