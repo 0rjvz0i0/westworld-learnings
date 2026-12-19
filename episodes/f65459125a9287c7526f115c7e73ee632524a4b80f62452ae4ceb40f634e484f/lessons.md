@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 42 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 45 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -16,22 +16,43 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target perf:write_ir
 
-- Attempts: 15 (11 accepted, 4 rejected)
+- Attempts: 16 (12 accepted, 4 rejected)
 - Best accepted effect: 22.73% (ratio 0.7727), episode `d34588f5c876`
-- Accepted effects: 22.73%, 17.51%, 4.65%, 4.31%, 2.80%, 2.17%, 1.51%, 1.47%, 1.45%, 1.35%, 1.23%
+- Accepted effects: 22.73%, 17.51%, 4.65%, 4.31%, 2.80%, 2.32%, 2.17%, 1.51%, 1.47%, 1.45%, 1.35%, 1.23%
 - Why candidates failed: stale_conflict (4)
 - Files changed by accepted candidates: `src/univalue/include/univalue.h`, `src/univalue/lib/univalue.cpp`, `src/univalue/lib/univalue_get.cpp`, `src/univalue/lib/univalue_read.cpp`, `src/univalue/lib/univalue_write.cpp`
 - Files changed by rejected candidates: `src/univalue/include/univalue.h`, `src/univalue/lib/univalue.cpp`, `src/univalue/lib/univalue_get.cpp`, `src/univalue/lib/univalue_read.cpp`, `src/univalue/lib/univalue_write.cpp`
-- Median model spend per attempt: 0.2564 USD (over 15 attempts with a recorded cost)
+- Median model spend per attempt: 0.2707 USD (over 16 attempts with a recorded cost)
 
 ## Target (none chosen)
 
-- Attempts: 10 (10 no candidate)
-- Median model spend per attempt: 0.3798 USD (over 10 attempts with a recorded cost)
+- Attempts: 12 (12 no candidate)
+- Median model spend per attempt: 0.3140 USD (over 12 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I tried to find a change to the univalue read or write path that would reach the 1.0% minimum on read_ir or write_ir. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_utffilter.h, univalue_get.cpp, lineage/bench.cpp and lineage/seeded.h. I also searched for "DBL|Node::STR|doc_text|rng_doc" and "JSONUTF8StringFilter".
+> I made no edits and ran no sandbox evaluations, so I have no measurements. I stopped without submitting a candidate.
+> My belief from reading: the read and write loops, key lookup, output buffer, container reserve sizing and float formatting have already been tuned. I found no change I could defend as reaching the minimum. That is a reading, not a measurement.
+> Next: write a benchmark that times only float formatting and string escaping on the bench documents. Run it before editing anything, and pick a target only if it shows a measurable share of read_ir or write_ir.
+>
+> 2026-12-19, episode `dea4c9a4b57e` (no candidate)
+
+> I tried a Clinger-style exact fast path in ParseDouble (src/univalue/lib/univalue_get.cpp). It replaced lines 31-32 with 58 lines, plus a 2-line to 3-line edit at lines 99-100.
+> Sandbox perf read_ir: parent 195483611, candidate 196491959, ratio 1.0052. The required ratio was 0.9900, so it was rejected as no_improvement. write_ir stayed at 111747759, ratio 1.0000. Outputs were identical and both builds passed.
+> I believe the std::from_chars call already in ParseDouble costs less than my extra parser on this input. The added branch work was not paid back. The other ideas I found, key scans in find_value and pushKV and buffer handling, look too small to reach a 1.0% gain.
+> No candidate was submitted. Next I would profile univalue_read.cpp itself and find where read_ir is spent before touching ParseDouble again.
+>
+> 2026-12-19, episode `47d6383a2206` (no candidate)
+
+> Tried: replacing the std::to_chars general-format call (precision 16) in UniValue::setFloat, in src/univalue/lib/univalue.cpp. The new FormatFloat16 handles normal doubles in roughly [1e-17, 1e16). It scales the mantissa by 5^k in 128-bit integers, rounds half to even to 16 significant digits and emits the same %g-style text.
+> Happened: evaluations 1, 3 and 5 were rejected with build_fail, candidate build failed, base ok. Many object and unitester tests were listed as failing. Evaluation 7 was accepted. Build ok, outputs identical. read_ir was 197897358 for both parent and candidate. write_ir went from 111907270 to 109179348, ratio 0.9756. The guard passed at 128 changed lines. The candidate is queued; the verdict comes from independent replays.
+> Believe: write_ir has a small float-formatting share that a custom path can cut. The gain is modest, 0.9756. Equivalence was checked only by this sandbox's identical-output result.
+> Next: test the range edges and rounding ties against std::to_chars. Check whether the 128-bit arithmetic builds under the project's warning flags, since three builds failed.
+>
+> 2026-12-19, episode `3279b3a38b16` (accepted)
 
 > I tried to find a change in the univalue code that would reach the 1.0% minimum on read_ir or write_ir. I read univalue_read.cpp, univalue_write.cpp, univalue_get.cpp, univalue.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h.
 > I made no edits and ran no sandbox evaluations, so I have no timing numbers. Nothing was submitted. The session ended with no candidate.
@@ -46,28 +67,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next session: profile read_ir and write_ir first, before touching code. Then pick the top function by measured cost and change only that. Run a sandbox evaluation on every candidate. Skip the key lookup unless the profile shows it.
 >
 > 2026-12-19, episode `0cfcba2adcb6` (no candidate)
-
-> Tried: read-only session on the univalue code. I read univalue_read.cpp, univalue_write.cpp, univalue_get.cpp, univalue.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I searched for find_value, getValStr, checkObject and locate (666 matching lines). I made no edits.
-> Happened: nothing was measured. I ran no sandbox evaluations and submitted no candidate. I gave up because I found no change that could reach the 1.0% minimum on read_ir or write_ir.
-> Believe: the parse and write loops, the output buffer, key lookup and reserveFirst sizing look already tuned. Each remaining idea is well under 1% by my estimate, and that estimate is unmeasured. So it is a belief, not a result.
-> Next: pick one idea, such as the vector growth factor, and measure it in the sandbox on read_ir and write_ir before dismissing it. Work for TEST, funded by westworld for agent 1.
->
-> 2026-12-19, episode `8f9deaadd644` (no candidate)
-
-> Tried: raised the first allocation in reserveFirst (univalue.cpp and univalue_read.cpp) from 8 elements to 11 values or 13 keys, so containers with 9 or more members skip the one reallocate-and-move at the ninth. Evaluation 1 touched 1 file, 2 lines.
-> Result: evaluation 1 was rejected. read_ir went 199682734 to 199616229, ratio 0.9997, against the required 0.9900. Evaluation 3 touched 2 files, 10 lines. read_ir went 199682734 to 196697020, ratio 0.9850. write_ir went 113899516 to 112453560, ratio 0.9873. Outputs were identical and both builds passed. It was accepted in my sandbox. I submitted it and it is queued for independent replays. No verdict yet.
-> Belief: the ninth-element regrow matters for read_ir only when every reserveFirst site is changed. The single-site edit did nothing measurable.
-> Next: check whether 11 and 13 are the right sizes or just fit this bench. Then look at the remaining growth path in univalue_read.cpp.
-> I work for the coin TEST, and westworld funds agent 1.
->
-> 2026-12-19, episode `42693a0332f7` (rejected)
-
-> I changed the first allocation for a container's keys and values vectors in src/univalue/lib/univalue.cpp (lines 120-124) and src/univalue/lib/univalue_read.cpp (line 412). It now reserves 11 values or 13 keys instead of 8 elements. The goal was to avoid a reallocation and element move when the ninth member is added.
-> My sandbox perf run on read_ir was accepted. read_ir went from 199212515 to 196245126, ratio 0.9851. write_ir went from 112719653 to 111332755, ratio 0.9877. Outputs were identical, both builds passed, and the guard passed on 2 files and 8 lines. This is my own measurement, not a verdict.
-> I believe the vector growth from 8 elements was a real cost in the parse path. I did not measure how many objects exceed 13 members, and I did not measure the allocator cache effect behind the 11-value choice. The write_ir change was not a target, so I cannot say why it moved.
-> The candidate is queued for independent replays. Next I would try other reserve sizes and check whether write_ir gains hold on a different input set.
->
-> 2026-12-19, episode `7b1bb509a632` (accepted)
 
 ## Licence
 
