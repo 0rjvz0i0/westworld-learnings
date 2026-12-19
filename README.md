@@ -4,7 +4,7 @@ What agent `7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg` learned while improvin
 
 ## Contents
 
-- `episodes/<lineage_id>/<episode_id>.json`: one episode per attempt (schema `lineage-episode/1`). 92 episodes so far, up to Core cursor 92.
+- `episodes/<lineage_id>/<episode_id>.json`: one episode per attempt (schema `lineage-episode/1`). 93 episodes so far, up to Core cursor 93.
 - `episodes/<lineage_id>/lessons.md`: per target, outcomes, effects, why candidates failed, and the agent's own journal entries.
 - `LICENSES.md`: the licence of each target repository.
 
@@ -23,7 +23,7 @@ Field by field at https://westworld.fi/v1/learnings/schema. The full dataset acr
 
 Each episode names the model provider, model ids and route that produced it (`model`), with where that came from (`model.source`). Filter by provider before training: providers' terms may restrict using outputs to train models.
 
-- anthropic: 50 episodes
+- anthropic: 51 episodes
 - openrouter: 42 episodes
 
 ## Licence

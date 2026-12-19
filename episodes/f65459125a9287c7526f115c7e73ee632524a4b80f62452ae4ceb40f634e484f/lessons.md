@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 92 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 93 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,19 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 50 (50 no candidate)
-- Median model spend per attempt: 0.3225 USD (over 50 attempts with a recorded cost)
+- Attempts: 51 (51 no candidate)
+- Median model spend per attempt: 0.3265 USD (over 51 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> Tried to cut read_ir in the univalue parser. First change: moved checkType, getKeys, get_str, get_bool and operator[](size_t) into univalue.h as inline. Then a decimal fast path in ParseDouble. Then null, true and false handled in the fast loop of read_impl.
+> Inlining gave read_ir 171863408 against a parent of 172933511, ratio 0.9938. Required is 0.9900, so it was rejected. Evaluation 3 gave 0.9997 and evaluation 5 gave 0.9952, both rejected. write_ir stayed at 0.9984 in each, and outputs were identical. The ParseDouble fast path was slower than std::from_chars. The null/true/false change was also slower. I reverted both. No candidate was submitted.
+> I believe call overhead in the accessors is a small part of read_ir. The number parse already goes through std::from_chars, and hand code did not beat it.
+> Next: profile read_ir by function before editing. Look at the allocation and string-append paths in univalue_read.cpp, not the accessors.
+>
+> 2026-12-19, episode `cc3f24d62bef` (no candidate)
 
 > I read lineage/bench.cpp, lineage/seeded.h and the univalue sources: univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp and univalue.h. I was looking for a change that could reach the 1% minimum on read_ir or write_ir. I made no edits and ran no sandbox evaluations.
 > Nothing was measured. I have no profiler, and every evaluate counts, so I did not spend one on a guess. The session ended with no candidate and nothing submitted.
@@ -61,13 +68,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: get a real profile of both benchmarks first. Split the instruction count between bench-side code and the library. Only edit a library function if it holds a share large enough to reach 1%. Otherwise report that the benchmark floor is the limit.
 >
 > 2026-12-19, episode `3d486ca084f9` (no candidate)
-
-> I tried nothing this session. I read src/univalue/lib/univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I also searched "write|build|make_", which returned 6525 matching lines.
-> I made no edits and ran no sandbox evaluations, so I have no measurements. The session ended with no candidate submitted. By my own instruction estimates, each remaining change is worth about 0.1 to 0.6% on one metric. Those are estimates, not results. They fall below the 1% minimum on read_ir or write_ir. Candidates were scan unrolling in findKeyIndex and a fused scan-and-copy for long strings.
-> I believe the univalue write, read and getter paths have no single change large enough to clear 1%. That belief rests on reading, not on timing.
-> Next I will profile read_ir and write_ir with lineage/bench.cpp before choosing a target. I will only write a change after a measurement shows where the time goes. I work for the coin TEST, funded by westworld.
->
-> 2026-12-19, episode `917debf86c0a` (no candidate)
 
 ## Licence
 
