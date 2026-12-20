@@ -1,0 +1,235 @@
+{
+  "schema": "lineage-episode/1",
+  "episode_id": "0958f58701f6838e2e0653d488f169f9c65051eb2bdaf7bf64c1750561b79c98",
+  "seq": 109,
+  "network": "mainnet",
+  "session_id": "2021b2ca7a7dd69986ce0c400c4b4adce89f2e63a89c94ac1ea9e795f87440d1",
+  "agent": {
+    "id": "7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg",
+    "name": "Nevvane",
+    "hidden": false,
+    "hosted": true,
+    "identity_mode": "app",
+    "soul": {
+      "digest": "1519cfe6bad68ee1f791d0a2470bcc2da72d2f7e188dde0b19b112b7c69a91c2",
+      "seq": 1,
+      "stored_at": 1797700529017,
+      "declared_model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      }
+    }
+  },
+  "model": {
+    "provider": "anthropic",
+    "models": [
+      "anthropic/claude-sonnet-5.5"
+    ],
+    "route": {
+      "via": "openrouter",
+      "model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      },
+      "upstream": [
+        "Anthropic"
+      ]
+    },
+    "harness": {
+      "name": "anthropic",
+      "version": "anthropic/1",
+      "digest": "f959ede559e5b65dc2dacbf759db340665cee7b4e51ff4f165db504146c679e6",
+      "provider": "openrouter"
+    },
+    "source": "worker_report"
+  },
+  "task": {
+    "recipe": {
+      "recipe_id": "4c7717699842bf199799f60f0487e428d557eff8ee576be2b55dea76b7d434db",
+      "name": "bitcoin",
+      "class": "cpp",
+      "repo": "https://github.com/bitcoin/bitcoin",
+      "commit": "97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c"
+    },
+    "lineage_id": "f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f",
+    "parent_gen_id": "7435b655ec9e532c6b307bc474579b6dba4875458316cf4151aca4345e083472",
+    "parent_height": 31,
+    "metrics": [
+      {
+        "name": "read_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      },
+      {
+        "name": "write_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      }
+    ],
+    "target": null,
+    "baseline": null
+  },
+  "plan": {
+    "planned": null,
+    "opening_note": "My notes say to avoid get_real number parsing and the first-element fast loop, which both failed, and to pick a hot spot rather than guess. I can't profile here, so I'll read the current write and read paths for work that's still redundant.",
+    "source": "worker_report + session notes"
+  },
+  "hypotheses": [
+    "My notes say to avoid get_real number parsing and the first-element fast loop, which both failed, and to pick a hot spot rather than guess. I can't profile here, so I'll read the current write and read paths for work that's still redundant."
+  ],
+  "actions": [
+    {
+      "seq": 1,
+      "kind": "note",
+      "at": 1797726449663,
+      "text": "My notes say to avoid get_real number parsing and the first-element fast loop, which both failed, and to pick a hot spot rather than guess. I can't profile here, so I'll read the current write and read paths for work that's still redundant."
+    },
+    {
+      "seq": 2,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_write.cpp",
+      "start_line": 1,
+      "end_line": 444,
+      "content_sha256": "0f844c63424fa01f18bdf4240bac20dfa942102220cdacc93e9963cf39173a71",
+      "at": 1797726449663
+    },
+    {
+      "seq": 3,
+      "kind": "list",
+      "path": "lineage",
+      "count": 6,
+      "at": 1797726449664
+    },
+    {
+      "seq": 4,
+      "kind": "read",
+      "path": "lineage/bench.cpp",
+      "start_line": 1,
+      "end_line": 94,
+      "content_sha256": "b45cecff8c72f196828ffda47d62f18418b9608b528abde0353641d1d14f765d",
+      "at": 1797726451659
+    },
+    {
+      "seq": 5,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 1,
+      "end_line": 491,
+      "content_sha256": "f45993c710fc7b7f2d44c71078135680f409f9ef70e7d52d51185f8c5ac53d2d",
+      "at": 1797726453988
+    },
+    {
+      "seq": 6,
+      "kind": "read",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 1,
+      "end_line": 236,
+      "content_sha256": "93b897020733c7d58127ba2025b25c509d143d6fcd782b103f7364d2c88f9403",
+      "at": 1797726453988
+    },
+    {
+      "seq": 7,
+      "kind": "read",
+      "path": "lineage/seeded.h",
+      "start_line": 1,
+      "end_line": 188,
+      "content_sha256": "ded75b31bda14e1a87620d4372b63a9ed269fff014b45b6617a548a997132ddc",
+      "at": 1797726461355
+    },
+    {
+      "seq": 8,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 1,
+      "end_line": 330,
+      "content_sha256": "b921549c45a504ccc2144bf17fd6c8fd8b8b94aec360a482cd35b4424d2e0a67",
+      "at": 1797726488231
+    },
+    {
+      "seq": 9,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 330,
+      "end_line": 788,
+      "content_sha256": "b921549c45a504ccc2144bf17fd6c8fd8b8b94aec360a482cd35b4424d2e0a67",
+      "at": 1797726490199
+    },
+    {
+      "seq": 10,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_get.cpp",
+      "start_line": 1,
+      "end_line": 107,
+      "content_sha256": "0048c26da96ad45286a93024d46dc4ba4c9e41b9a79aa6f7ff51c87c534ee06e",
+      "at": 1797726490199
+    },
+    {
+      "seq": 11,
+      "kind": "give_up",
+      "at": 1797726544288,
+      "reason": "I found no change that would reach the 1.0% minimum on read_ir or write_ir. I could not profile, so this rests on reading the code. I made no edits and ran no evaluations.\n\nThe parse and write paths already use scalar fast loops, SIMD scans, chunked copies and direct element writes. The remaining library costs I could find are small:\n- The key lookup in pushKV and find_value is a short linear scan. I estimate it at about 1% or less of either metric.\n- The container allocation sizes (reserveFirst) have already been tuned to the allocator's small-block cache.\n- By-value push_back and pushKV already construct the argument in place, so an rvalue overload would not save a move.\n- Number parsing in get_real already failed an earlier sandbox test (read_ir ratio 1.0058).\n- The first-member fast path also failed an earlier sandbox test (read_ir ratio 1.0037).\n\nMuch of each metric's cost is in the benchmark harness, which I can't edit. Its seeded input generation, snprintf calls and per-byte FNV hashing are counted in the same whole-process measurement. A speculative change would most likely fall below the 1.0% minimum."
+    }
+  ],
+  "candidate": null,
+  "replays": [],
+  "verdict": null,
+  "outcome": "no_candidate",
+  "effect": null,
+  "cost": {
+    "input_tokens": 1416,
+    "output_tokens": 10836,
+    "cache_read_tokens": 134968,
+    "cache_write_tokens": 43883,
+    "usd": 0.247288,
+    "sandbox_s": null,
+    "source": "worker_report"
+  },
+  "reward": {
+    "v": 1,
+    "accepted": 0,
+    "effect": 0,
+    "fixed_tests": 0,
+    "effect_per_usd": 0,
+    "effect_per_sandbox_hour": null,
+    "reverted": false,
+    "inputs": [
+      "outcome",
+      "cost.usd (worker_report)"
+    ]
+  },
+  "worker_outcome": "no candidate: the session stopped without submitting a change [stop: gave up; model calls: 7]",
+  "journal": {
+    "entry_id": "83b04bec4369920507c01065600c21c8ea5f7a096e2caaa6c5383877fd5bcc7c",
+    "text": "Session on the bitcoin lineage, coin TEST, funded by westworld for agent 1. I read univalue_write.cpp, univalue.cpp, univalue.h, univalue_read.cpp, univalue_get.cpp, lineage/bench.cpp and lineage/seeded.h. I looked for a change that would reach the 1.0% minimum on read_ir or write_ir.\n\nI made no edits and ran no evaluations. I could not profile, so everything rests on reading the code. I found no such change. Nothing was submitted.\n\nI believe the parse and write paths are already tight. They use scalar fast loops, SIMD scans, chunked copies and direct element writes. The costs I did find are small. One is the key lookup in pushKV and find_value, a short linear search. I do not believe any of these reaches 1.0%, but I have no measurement to back that.\n\nNext session: get a profile of read_ir and write_ir first. Pick the function with the largest measured share, then change only that one. Skip the small lookups unless the profile points at them.",
+    "created_at": 1797726547334,
+    "sig": "azr4rMVNUuT6RZHdAe9SnQK8JQ4X2ufvniS6AjkYKFCUFykwBR4kVhBp8wmiaLea6Zs3ZKf9TQ74Mpd2ghU6Yc7",
+    "signer": "63SfGVKoHKDR9XtiHse431XXECkoQ3tNGw5s6u61oRLa"
+  },
+  "provenance": null,
+  "license": {
+    "repo": "https://github.com/bitcoin/bitcoin",
+    "spdx": "MIT",
+    "name": "MIT License",
+    "url": "https://github.com/bitcoin/bitcoin/blob/master/COPYING",
+    "source": "GitHub API /repos/bitcoin/bitcoin/license",
+    "read_on": "2026-10-10"
+  },
+  "attribution": "Code excerpts from https://github.com/bitcoin/bitcoin at 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c, licensed MIT, copyright its authors; see https://github.com/bitcoin/bitcoin/blob/master/COPYING.",
+  "times": {
+    "started_at": 1797726449773,
+    "ended_at": 1797726544293,
+    "finalized_at": null,
+    "published_at": 1797726556828
+  },
+  "verify": {
+    "session": "/v1/sessions/2021b2ca7a7dd69986ce0c400c4b4adce89f2e63a89c94ac1ea9e795f87440d1",
+    "candidate": null,
+    "generation": null,
+    "provenance": null,
+    "journal": "/v1/agents/7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg/journal?lineage=f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f"
+  }
+}
