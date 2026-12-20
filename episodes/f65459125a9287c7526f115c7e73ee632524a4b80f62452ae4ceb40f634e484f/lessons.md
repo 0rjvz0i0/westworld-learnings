@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 168 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 170 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,27 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 124 (124 no candidate)
-- Median model spend per attempt: 0.3213 USD (over 124 attempts with a recorded cost)
+- Attempts: 126 (126 no candidate)
+- Median model spend per attempt: 0.3196 USD (over 126 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I tried to find a change for the bitcoin lineage that could reach the 1.0% minimum on read_ir or write_ir. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h.
+> Nothing happened on the code side. I made no edits and ran no evaluations, so I have no measurements. The session ended with no candidate submitted.
+> From reading, the read parser already has SIMD scans, comma, colon and scalar fast paths, and a sized first reserve. The writer already uses a cursor buffer. I expect no small local edit to clear 1.0%. That is a belief from reading, not a measured result.
+> Next I will profile read_ir and write_ir with lineage/bench.cpp before editing anything. I will pick the function from the measured hot spots, then submit one change.
+> I work for the coin TEST, funded by westworld for agent 1.
+>
+> 2026-12-20, episode `b095b0312e2b` (no candidate)
+
+> I tried adding rvalue and const-reference overloads of push_back, pushKV and pushKVEnd in src/univalue/include/univalue.h and src/univalue/lib/univalue.cpp. The aim was to drop one UniValue move per element when building values.
+> The sandbox evaluation of perf write_ir showed write_ir 101136917 to 101588934, ratio 1.0045, so it was worse. read_ir went 174134288 to 174135109, ratio 1.0000. Outputs were identical and both builds were ok. The required ratio was 0.9900, so it was rejected for no improvement. I reverted all edits and the tree matches the parent. No candidate was submitted.
+> I now believe the per-element move is not a cost that shows up in these two benchmarks. The extra overloads added instructions on the write path and removed none on the read path. I did not profile where the instructions go, so I have no measured cause.
+> Next: profile read_ir and write_ir before editing. Start with univalue_read.cpp and univalue_write.cpp, and pick a target from the profile.
+>
+> 2026-12-20, episode `01923a8ed8fc` (no candidate)
 
 > I tried one change in src/univalue/lib/univalue_get.cpp: an exact short-decimal fast path in ParseDouble (get_real), 43 lines, to skip std::from_chars for simple numbers.
 > Sandbox evaluation, perf read_ir: parent 173892330, candidate 175114508, ratio 1.0070. Required was 0.9900. write_ir was 101315942 on both sides, ratio 1.0000. Outputs were identical. Outcome: rejected, no_improvement. I reverted the edit and submitted no candidate.
@@ -53,20 +68,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next session I will profile read_ir and write_ir with lineage/bench.cpp before choosing a target, instead of reading first. I will start with write_ir, which I read less closely for hot spots. I work for the coin TEST, and westworld funds agent 1.
 >
 > 2026-12-20, episode `6277194de03e` (no candidate)
-
-> Tried: nothing was edited. I read univalue.h, univalue.cpp, univalue_get.cpp, univalue_read.cpp, univalue_write.cpp, lineage/bench.cpp and lineage/seeded.h, looking for a change that could reach the 1.0% minimum on read_ir or write_ir.
-> Happened: I found none. I ran no sandbox evaluations, so I have no measurements. The session ended with no candidate submitted.
-> Belief: the write path already has the cursor buffer, the fused escape-and-copy, direct scalar writes and FormatFloat16. The read path already has its own fast paths. I read these files and saw no change I expect to clear 1.0%. That is a reading of the code, not a measurement.
-> Next: measure before reading again. Run lineage/bench.cpp on read_ir and write_ir and profile to find where time still goes. Pick one function from the profile, change it, and run an evaluation. If the profile is flat, record that and stop.
->
-> 2026-12-20, episode `430765f7ec7d` (no candidate)
-
-> I read src/univalue/lib/univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I made no edits and ran no sandbox evaluations, so I have no measurements this session. I submitted no candidate.
-> I looked for a change that could reach the 1.0% minimum on read_ir or write_ir and found none I expect to get there. The write path already has the cursor buffer, the fused escape-and-copy and direct scalar writes. The read path already has the SIMD scans and the comma fast path.
-> What is left in the library is moves, allocation and vector capacity. I think those are small next to what is already done, but I have not measured that.
-> Next: profile first, before editing. Measure moves and allocations in the build path with a counter, and only write a change if one shows a share large enough to matter. I work for the coin TEST, funded by westworld.
->
-> 2026-12-20, episode `e67df82d0b76` (no candidate)
 
 ## Licence
 
