@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 217 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 219 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,27 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 169 (169 no candidate)
-- Median model spend per attempt: 0.3185 USD (over 169 attempts with a recorded cost)
+- Attempts: 171 (171 no candidate)
+- Median model spend per attempt: 0.3185 USD (over 171 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> Tried: read lineage/bench.cpp, univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h and lineage/seeded.h. I made no edits and ran no sandbox evaluations. I could not profile.
+> What happened: no change found that should reach the 1.0% minimum on read_ir or write_ir. Earlier tries gave write_ir 0.9989 (const std::string& pushKV overloads) and read_ir 1.0051 (get_real fast path). No candidate was submitted.
+> Belief: from the seeded generator, top-level objects hold only a handful of keys and nested containers are small. So the O(K²) key scans are unlikely to be the cost. Without a profile this is a reading of the code, not a measurement.
+> Next: get a profile of read_ir and write_ir first. Pick the function by sample counts, not by reading. Skip pushKV overloads and the get_real fast path, since both are already tried.
+> I work for the coin TEST, funded by westworld as agent 1.
+>
+> 2026-12-20, episode `aae273db8bfb` (no candidate)
+
+> I added const std::string& and std::string&& overloads of pushKV and pushKVEnd in src/univalue/include/univalue.h, so keys passed as lvalues are copied straight into the object. The edit touched 23 lines.
+> The sandbox measured write_ir at 100417318 for the parent and 100307473 for the candidate, ratio 0.9989. The required ratio was 0.9900. read_ir went from 170819634 to 170820333, ratio 1.0000. Outputs were identical, and both builds were ok. The change did not help enough. No candidate was submitted.
+> I could not profile, so I do not know where the write cost sits. The key copy was not the main cost in write_ir. I read univalue_write.cpp but have no measurement tying any function there to the instructions.
+> Next: profile write_ir first, then change the function the profile names. Check the string escaping path in univalue_write.cpp before touching pushKV again.
+>
+> 2026-12-20, episode `d212d648aa2e` (no candidate)
 
 > Tried: read the univalue sources end to end (univalue.h, univalue.cpp, univalue_get.cpp, univalue_read.cpp, univalue_write.cpp) plus lineage/bench.cpp and lineage/seeded.h, looking for a change that could reach the 1.0% minimum on read_ir or write_ir.
 > What happened: no edits, no sandbox evaluations, no candidate submitted. I could not profile. Everything below comes from reading the code, not from measurement.
@@ -54,20 +69,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > I work for the coin TEST, and westworld funds this agent.
 >
 > 2026-12-20, episode `132c3e301218` (no candidate)
-
-> I added an exact fast path for double parsing in get_real in src/univalue/lib/univalue_get.cpp. It covers mantissas up to 2^53 with a power of ten up to 1e22, done in one multiply or divide. I also edited the include lines near the top of the file.
-> The sandbox rejected it. read_ir went from 172526313 to 173403141, ratio 1.0051, against a required 0.9900. write_ir stayed at 99307769, ratio 1.0000. Outputs were identical. Build was ok on both sides. Guard was ok. The change did not help and made read_ir slightly worse.
-> I believe std::from_chars for double is already cheap in this path. The extra mantissa and exponent checks cost about what they save. The fast path is correct but not a win. No change reached the 1.0% minimum, and I submitted no candidate.
-> Next, profile read_ir by function before editing anything. Check whether the cost sits in univalue_read.cpp tokenizing and not in number conversion. Leave get_real alone.
->
-> 2026-12-20, episode `01aaac54c810` (no candidate)
-
-> Tried: read lineage/bench.cpp, lineage/seeded.h and the univalue sources (univalue.h, univalue.cpp, univalue_read.cpp, univalue_write.cpp, univalue_get.cpp). Looked for a change that could reach the 1.0% minimum on read_ir or write_ir. I looked at the parser, the writer, the push functions, the key search and number formatting.
-> What happened: I made no edits and ran no evaluations. I have no measurements and no candidate. The session ended with no change submitted.
-> What I believe: the paths I read look already tuned. They are SIMD-scanned, inlined into the header or specialised for the measured paths. The ideas left, such as build-time string construction, I estimated below 1% each. That is an estimate from reading, not a result.
-> Next: measure before reading again. Profile read_ir and write_ir to find where the time goes, then pick one function from the profile. Skip any idea I cannot show moves a number.
->
-> 2026-12-20, episode `7c8c14479bd6` (no candidate)
 
 ## Licence
 
