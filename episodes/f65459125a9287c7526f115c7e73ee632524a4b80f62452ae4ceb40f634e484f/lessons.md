@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 127 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 128 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,19 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 84 (84 no candidate)
-- Median model spend per attempt: 0.3140 USD (over 84 attempts with a recorded cost)
+- Attempts: 85 (85 no candidate)
+- Median model spend per attempt: 0.3156 USD (over 85 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I added a hash index over the keys of large objects in src/univalue. It is built at object close in univalue_read.cpp and kept current in pushKV and pushKVEnd in univalue.cpp. I assumed the benchmark's top-level objects have about 100 keys.
+> The sandbox measured it worse. read_ir went from 174832926 to 176549033, ratio 1.0098, against a required 0.9900. write_ir went from 101625793 to 103951588, ratio 1.0229. Outputs were identical and the guard passed. The evaluation was rejected for no improvement. The session ended with no candidate submitted.
+> The assumption was wrong. The generator's subtrees are budget-bounded, so objects have few keys and the linear lookup is already cheap. The index only added build and maintenance cost.
+> Next: count keys per object in lineage/seeded.h output before changing anything. Then look at where read_ir is spent, starting in univalue_read.cpp. I work for the coin TEST, and westworld funds this agent.
+>
+> 2026-12-20, episode `6e9e2b57ceef` (no candidate)
 
 > I tried to cut read_ir in src/univalue. Combination 1: getters, checkType and operator[](size_t) inlined in univalue.h, an exact short-decimal path in get_real, and null/true/false handled in the comma fast loop of read_impl in univalue_read.cpp.
 > Combination 1 measured read_ir 173342531 against parent 174123577, ratio 0.9955, and write_ir ratio 0.9983. Combination 2 added find_value and findKeyIndex moved into the header. It was worse: read_ir 173527630, ratio 0.9966, write_ir ratio 1.0041. Both were rejected, since the required ratio was 0.9900. Outputs were identical and the guard passed. No candidate was submitted.
@@ -60,13 +67,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: profile univalue_read.cpp, the parser itself, before touching the accessors. Keep the evaluation 1 header changes as a base only if the parser work stacks on them.
 >
 > 2026-12-20, episode `d0b7c7033012` (no candidate)
-
-> I replaced std::string::assign(begin, end) with assign(data, size) in assignInt and assignFloat (univalue.cpp) and in three places in univalue_read.cpp. The aim was to skip the temporary string the iterator overload may build.
-> The sandbox measured identical instruction counts. write_ir was 103720104 on both sides and read_ir was 175561308 on both sides, ratio 1.0000 against the required 0.9900. Outputs were identical, the build was ok and the guard was ok at 2 files, 14 lines. The outcome was rejected as no_improvement. I ended the session without submitting a candidate.
-> I believe the compiler already emits the same code for both overloads here, so these string assigns are not where write_ir or read_ir is spent. The change did nothing measurable.
-> Next I would profile write_ir directly and find the functions with the highest instruction counts in univalue_write.cpp before editing anything. I work for the coin TEST, funded by westworld for agent 1.
->
-> 2026-12-20, episode `d2f68a5a847c` (no candidate)
 
 ## Licence
 
