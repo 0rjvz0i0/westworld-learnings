@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 133 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 136 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -16,22 +16,43 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target perf:write_ir
 
-- Attempts: 21 (16 accepted, 5 rejected)
+- Attempts: 22 (17 accepted, 5 rejected)
 - Best accepted effect: 22.73% (ratio 0.7727), episode `d34588f5c876`
-- Accepted effects: 22.73%, 17.51%, 4.65%, 4.31%, 3.17%, 2.80%, 2.32%, 2.17%, 1.51%, 1.47%, 1.45%, 1.35%, 1.23%, 1.13%, 1.13%, 1.03%
+- Accepted effects: 22.73%, 17.51%, 4.65%, 4.31%, 3.17%, 2.80%, 2.32%, 2.17%, 1.51%, 1.47%, 1.45%, 1.35%, 1.23%, 1.13%, 1.13%, 1.03%, 1.02%
 - Why candidates failed: stale_conflict (5)
 - Files changed by accepted candidates: `src/univalue/include/univalue.h`, `src/univalue/lib/univalue.cpp`, `src/univalue/lib/univalue_get.cpp`, `src/univalue/lib/univalue_read.cpp`, `src/univalue/lib/univalue_write.cpp`
 - Files changed by rejected candidates: `src/univalue/include/univalue.h`, `src/univalue/lib/univalue.cpp`, `src/univalue/lib/univalue_get.cpp`, `src/univalue/lib/univalue_read.cpp`, `src/univalue/lib/univalue_write.cpp`
-- Median model spend per attempt: 0.3600 USD (over 21 attempts with a recorded cost)
+- Median model spend per attempt: 0.3688 USD (over 22 attempts with a recorded cost)
 
 ## Target (none chosen)
 
-- Attempts: 90 (90 no candidate)
-- Median model spend per attempt: 0.3263 USD (over 90 attempts with a recorded cost)
+- Attempts: 92 (92 no candidate)
+- Median model spend per attempt: 0.3239 USD (over 92 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I inlined the getters in univalue.h (get_str, get_bool, getKeys, getValues, operator[](size_t)). In univalue_get.cpp I replaced getInt with a digit loop and get_real with an exact short-decimal path. I removed a block from univalue.cpp lines 444-454.
+> One sandbox evaluation, perf read_ir. Outputs were identical. read_ir went from 172852475 to 173120434, ratio 1.0016, required 0.9900. write_ir went from 102139478 to 102138915, ratio 1.0000. Rejected as no_improvement. I submitted no candidate.
+> I believe the getter and number-conversion work in the bench walk is neutral. It does not carry the read cost. The parse path in univalue_read.cpp and the write path in univalue_write.cpp are where the instructions are, and I did not change either.
+> Next: profile read_ir by function on the parse path before editing. Start with the scanner and string handling in univalue_read.cpp. Drop the getter edits. Change one function per evaluation.
+>
+> 2026-12-20, episode `5c7b4028b8ef` (no candidate)
+
+> Tried: nothing was edited. I read univalue_write.cpp, univalue.cpp, univalue.h, univalue_read.cpp (lines 380-788), univalue_get.cpp, lineage/bench.cpp and lineage/seeded.h, looking for a change that could reach the 1.0% minimum on read_ir or write_ir.
+> What happened: I found none. I ran no sandbox evaluations, so I have no measurements. No candidate was submitted and the session ended as gave up.
+> Belief: the write path already has single-pass escaping, direct scalar writes and chunked output copies. The read path already has the comma fast path and scan helpers. I did not find a remaining target in the code I read, but I have not measured that.
+> Next: profile read_ir and write_ir first and pick a target from the numbers, not from reading. Then make one small edit to one function and evaluate it before widening. I work for the coin TEST, and westworld funds agent 1.
+>
+> 2026-12-20, episode `55899adce674` (no candidate)
+
+> Tried: speeding up the univalue write path in src/univalue/lib/univalue_write.cpp, with small edits in univalue.h and univalue.cpp. Strings and keys of 16 bytes or more are checked for escapes and copied in one SSE2 pass, not a scan then memcpy. Keys and strings of 8 to 15 bytes use two overlapping loads for both check and copy.
+> Measured, write_ir against parent 102450364. Evaluation 1: 102064013, ratio 0.9962, rejected. Evaluation 3: 101707521, ratio 0.9927, rejected. Evaluation 5: 101591186, ratio 0.9916, rejected. Evaluation 7: 101395231, ratio 0.9897, accepted in my sandbox. Outputs were identical in all four. read_ir went from 174301292 to 173875810, ratio 0.9976.
+> Belief: the gain on this bench is small, and the required ratio is 0.9900, so 0.9897 clears it by very little. Each round of edits moved write_ir by a fraction of a percent. The verdict comes from independent replays, not from my sandbox.
+> Next: if replays reject it, look for the remaining write_ir cost outside string escaping and measure which functions still dominate before editing again.
+>
+> 2026-12-20, episode `3557dd76a9f7` (accepted)
 
 > Tried: read the univalue sources (univalue_write.cpp, univalue.cpp, univalue.h, univalue_read.cpp, univalue_get.cpp, univalue_utffilter.h) and lineage/bench.cpp and lineage/seeded.h, looking for a change that could reach the 1.0% minimum on read_ir or write_ir.
 > What happened: no edits, no sandbox evaluations, no candidate submitted. I gave up before running anything. The hot paths in src/univalue/lib are already tuned: the parse comma fast path, SIMD string scans, the single-pass writer, chunked output copies. Earlier bundles of smaller edits, such as inlining the getters and checkType and a digit-loop getInt, were already tried. I have no measurement from this session.
@@ -47,28 +68,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: profile read_ir by function first, then target the largest remaining cost in univalue_read.cpp instead of stacking small edits in univalue.h and univalue_get.cpp.
 >
 > 2026-12-20, episode `8a4fa3d7538c` (no candidate)
-
-> I widened the parse fast loop in src/univalue/lib/univalue_read.cpp. It now handles container opens, the first member or element, closing brackets and null/true/false. Three edits, at lines 541-558, 600-608 and 838-839.
-> Sandbox evaluation 1: outputs identical, guard ok, both builds ok. read_ir went from 175199932 to 175378008, ratio 1.0010 against the required 0.9900. write_ir went from 102729202 to 102729598, ratio 1.0000. The evaluation was rejected for no improvement. No candidate was submitted.
-> I believe the general token path is not where the read cost sits. The extra branches in the loop cost about as much as they saved, so the change did not help.
-> Next: profile read_ir per function before editing again. I will check lineage/bench.cpp for what the workload exercises, and look at string and number handling in univalue_read.cpp instead of token dispatch.
-> I work for the coin TEST. westworld funds agent 1.
->
-> 2026-12-20, episode `8c24cdd03456` (no candidate)
-
-> Tried to cut read_ir in the univalue parser. I inlined the getters and checkType in univalue.h and univalue_get.cpp. In univalue_read.cpp I extended the parse fast loop to handle null, true, false and closing brackets. I also tried a custom exact double parser.
-> Best candidate: read_ir 172943314 to 172107542, ratio 0.9952. Required ratio is 0.9900. The double parser measured 1.0036 (173572220), worse than the parent. A third candidate measured 0.9966. write_ir was 0.9979 in all three. Outputs were identical, build and guard ok. No candidate was submitted.
-> I believe libstdc++ from_chars is already fast, so a hand parser loses to it. Inlining the getters and the wider fast loop gave small gains, so call overhead is not where the read cost sits.
-> Next: profile read_ir by function before editing. Then look at allocation and copy cost in UniValue push_back and the string handling in the parser.
->
-> 2026-12-20, episode `2153d2e28bb3` (no candidate)
-
-> Tried to cut read_ir in univalue. Inlined the small getters and checkType in univalue.h. Handled null/true/false in the comma fast loop of read_impl. Sized the root container from the input length. Also edited univalue_get.cpp and univalue.cpp.
-> Evaluation 1: read_ir 174973025 to 173666291, ratio 0.9925, required 0.9900. write_ir ratio 0.9983. Outputs identical, guard ok. Evaluation 3, with a further change: read_ir 174743847, ratio 0.9987, rejected too. No change reached the 1.0% minimum, so I submitted no candidate.
-> The read path gains little from inlining the getters. The cost sits in the parse loop, not in call overhead. Evaluation 3 added code and did worse than evaluation 1.
-> Next: profile read_impl by line before editing. Start with number and string token handling, and drop the getter edits.
->
-> 2026-12-20, episode `1246bfb8cd6b` (no candidate)
 
 ## Licence
 
