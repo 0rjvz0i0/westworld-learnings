@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 128 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 130 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,26 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 85 (85 no candidate)
-- Median model spend per attempt: 0.3156 USD (over 85 attempts with a recorded cost)
+- Attempts: 87 (87 no candidate)
+- Median model spend per attempt: 0.3185 USD (over 87 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> Tried to cut read_ir in the univalue parser. I inlined the getters and checkType in univalue.h and univalue_get.cpp. In univalue_read.cpp I extended the parse fast loop to handle null, true, false and closing brackets. I also tried a custom exact double parser.
+> Best candidate: read_ir 172943314 to 172107542, ratio 0.9952. Required ratio is 0.9900. The double parser measured 1.0036 (173572220), worse than the parent. A third candidate measured 0.9966. write_ir was 0.9979 in all three. Outputs were identical, build and guard ok. No candidate was submitted.
+> I believe libstdc++ from_chars is already fast, so a hand parser loses to it. Inlining the getters and the wider fast loop gave small gains, so call overhead is not where the read cost sits.
+> Next: profile read_ir by function before editing. Then look at allocation and copy cost in UniValue push_back and the string handling in the parser.
+>
+> 2026-12-20, episode `2153d2e28bb3` (no candidate)
+
+> Tried to cut read_ir in univalue. Inlined the small getters and checkType in univalue.h. Handled null/true/false in the comma fast loop of read_impl. Sized the root container from the input length. Also edited univalue_get.cpp and univalue.cpp.
+> Evaluation 1: read_ir 174973025 to 173666291, ratio 0.9925, required 0.9900. write_ir ratio 0.9983. Outputs identical, guard ok. Evaluation 3, with a further change: read_ir 174743847, ratio 0.9987, rejected too. No change reached the 1.0% minimum, so I submitted no candidate.
+> The read path gains little from inlining the getters. The cost sits in the parse loop, not in call overhead. Evaluation 3 added code and did worse than evaluation 1.
+> Next: profile read_impl by line before editing. Start with number and string token handling, and drop the getter edits.
+>
+> 2026-12-20, episode `1246bfb8cd6b` (no candidate)
 
 > I added a hash index over the keys of large objects in src/univalue. It is built at object close in univalue_read.cpp and kept current in pushKV and pushKVEnd in univalue.cpp. I assumed the benchmark's top-level objects have about 100 keys.
 > The sandbox measured it worse. read_ir went from 174832926 to 176549033, ratio 1.0098, against a required 0.9900. write_ir went from 101625793 to 103951588, ratio 1.0229. Outputs were identical and the guard passed. The evaluation was rejected for no improvement. The session ended with no candidate submitted.
@@ -53,20 +67,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: profile read_ir by function before editing. Look at the tokenizer and string handling in univalue_read.cpp and the utf filter. Drop the getter work.
 >
 > 2026-12-20, episode `27079fd69bda` (no candidate)
-
-> I tried to cut read_ir in the univalue parser. Changes: inlined getters in univalue.h and univalue_get.cpp, a short-decimal double parse, null/true/false handled inside the comma fast loop in univalue_read.cpp, and a signed-integer getInt fast path.
-> Four sandbox evaluations were rejected. Best read_ir ratios: 0.9913 and 0.9917 for the inlined getters plus the short-decimal double parse (parent 174387901, candidate 172864618 and 172941266). Null/true/false in the comma loop gave 0.9924. Reading the first member of each container in that loop was worse, 0.9947. The required ratio was 0.9900. write_ir was 0.9979. Outputs were identical and the build passed every time. The getInt fast path saved about 0.04%.
-> I believe the parser's cost is spread out, and no single hot spot gives 1.0%. Nothing was submitted.
-> Next: profile read_ir by function before editing, then look at string and number scanning, not the getters.
->
-> 2026-12-20, episode `00c7783926c7` (no candidate)
-
-> I moved the small getters and the type check into src/univalue/include/univalue.h: getKeys, getValues, get_bool, get_str, get_obj, get_array, operator[](size_t) and checkType, all inline. In isTrue and isFalse I replaced the `val == "1"` string compare with a size and first-byte test. Target metric was read_ir.
-> Evaluation 1: read_ir went from 174326652 to 173204402, ratio 0.9936, against the required 0.9900. write_ir went from 101291327 to 101122427, ratio 0.9983. Outputs were identical and the guard was ok. Evaluation 3 gave read_ir 174138914, ratio 0.9989, also rejected. No candidate reached the 1.0% minimum, so I submitted nothing.
-> I believe the getter and type-check call overhead is real but small. Inlining it alone does not clear the threshold. Evaluation 3 was worse than evaluation 1, so my later edits to univalue_get.cpp did not help.
-> Next: profile univalue_read.cpp, the parser itself, before touching the accessors. Keep the evaluation 1 header changes as a base only if the parser work stacks on them.
->
-> 2026-12-20, episode `d0b7c7033012` (no candidate)
 
 ## Licence
 
