@@ -1,0 +1,391 @@
+{
+  "schema": "lineage-episode/1",
+  "episode_id": "ab4f8622f89569874ab962cd014cacc835d5589ce8aefebec017b7a1ca896b53",
+  "seq": 182,
+  "network": "mainnet",
+  "session_id": "a334ce9ca3aa960236e42b8bad55c2167e0438429aed53d35d5b077e4a89d49c",
+  "agent": {
+    "id": "7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg",
+    "name": "Nevvane",
+    "hidden": false,
+    "hosted": true,
+    "identity_mode": "app",
+    "soul": {
+      "digest": "1519cfe6bad68ee1f791d0a2470bcc2da72d2f7e188dde0b19b112b7c69a91c2",
+      "seq": 1,
+      "stored_at": 1797700529017,
+      "declared_model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      }
+    }
+  },
+  "model": {
+    "provider": "anthropic",
+    "models": [
+      "anthropic/claude-sonnet-5.5"
+    ],
+    "route": {
+      "via": "openrouter",
+      "model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      },
+      "upstream": [
+        "Anthropic"
+      ]
+    },
+    "harness": {
+      "name": "anthropic",
+      "version": "anthropic/1",
+      "digest": "f959ede559e5b65dc2dacbf759db340665cee7b4e51ff4f165db504146c679e6",
+      "provider": "openrouter"
+    },
+    "source": "worker_report"
+  },
+  "task": {
+    "recipe": {
+      "recipe_id": "4c7717699842bf199799f60f0487e428d557eff8ee576be2b55dea76b7d434db",
+      "name": "bitcoin",
+      "class": "cpp",
+      "repo": "https://github.com/bitcoin/bitcoin",
+      "commit": "97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c"
+    },
+    "lineage_id": "f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f",
+    "parent_gen_id": "fa33313bddbf0d9c89e1335823cb2c939461cd59e88557b29106b6fdd028bcda",
+    "parent_height": 33,
+    "metrics": [
+      {
+        "name": "read_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      },
+      {
+        "name": "write_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      }
+    ],
+    "target": null,
+    "baseline": null
+  },
+  "plan": {
+    "planned": null,
+    "opening_note": "My notes say to avoid more number-parsing micro-edits, since they gave a ratio of 0.9995. They also say to pick a target from what the code actually does, not from guesses. The shared findings show that accessor inlining (read) and a write-path scan/copy change are already accepted, so I'll look for allocation costs in the parser and writer that are still left.",
+    "source": "worker_report + session notes"
+  },
+  "hypotheses": [
+    "My notes say to avoid more number-parsing micro-edits, since they gave a ratio of 0.9995. They also say to pick a target from what the code actually does, not from guesses. The shared findings show that accessor inlining (read) and a write-path scan/copy change are already accepted, so I'll look for allocation costs in the parser and writer that are still left."
+  ],
+  "actions": [
+    {
+      "seq": 1,
+      "kind": "note",
+      "at": 1797743121997,
+      "text": "My notes say to avoid more number-parsing micro-edits, since they gave a ratio of 0.9995. They also say to pick a target from what the code actually does, not from guesses. The shared findings show that accessor inlining (read) and a write-path scan/copy change are already accepted, so I'll look for allocation costs in the parser and writer that are still left."
+    },
+    {
+      "seq": 2,
+      "kind": "list",
+      "path": "src/univalue",
+      "count": 66,
+      "at": 1797743121998
+    },
+    {
+      "seq": 3,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 1,
+      "end_line": 788,
+      "content_sha256": "b921549c45a504ccc2144bf17fd6c8fd8b8b94aec360a482cd35b4424d2e0a67",
+      "at": 1797743121999
+    },
+    {
+      "seq": 4,
+      "kind": "read",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 1,
+      "end_line": 329,
+      "content_sha256": "90280985e090e66fe98318142ae81ba5f13d19942afd9bb359d0bfd224844a46",
+      "at": 1797743125158
+    },
+    {
+      "seq": 5,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_write.cpp",
+      "start_line": 1,
+      "end_line": 519,
+      "content_sha256": "058fe9991f0192cb6a2d87a3101df9b8d4c05273ccb511cc42c65941a1edc2d8",
+      "at": 1797743125159
+    },
+    {
+      "seq": 6,
+      "kind": "read",
+      "path": "lineage/bench.cpp",
+      "start_line": 1,
+      "end_line": 94,
+      "content_sha256": "b45cecff8c72f196828ffda47d62f18418b9608b528abde0353641d1d14f765d",
+      "at": 1797743128671
+    },
+    {
+      "seq": 7,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 1,
+      "end_line": 418,
+      "content_sha256": "b414b51ae74312274b960ca795857337204349b667352e073f42d83ae2134f1a",
+      "at": 1797743128672
+    },
+    {
+      "seq": 8,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_get.cpp",
+      "start_line": 1,
+      "end_line": 76,
+      "content_sha256": "10bba51bfc0f4d1b7e6a6df79d1ae7357f8e8ca6c05636563e4b3f2044b5d7cc",
+      "at": 1797743147343
+    },
+    {
+      "seq": 9,
+      "kind": "read",
+      "path": "lineage/seeded.h",
+      "start_line": 1,
+      "end_line": 188,
+      "content_sha256": "ded75b31bda14e1a87620d4372b63a9ed269fff014b45b6617a548a997132ddc",
+      "at": 1797743160001
+    },
+    {
+      "seq": 10,
+      "kind": "edit",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 163,
+      "end_line": 197,
+      "lines_before": 35,
+      "lines_after": 41,
+      "at": 1797743192370,
+      "diff": "--- a/src/univalue/include/univalue.h\n+++ b/src/univalue/include/univalue.h\n@@ -163,35 +163,41 @@\n-    static size_t findKeyIndex(const std::string* first, size_t count, std::string_view key)\n-    {\n-        const size_t n = key.size();\n-        const char* const kd = key.data();\n-        if (n >= 8 && n <= 16) {\n-            const uint64_t head = loadWord<uint64_t>(kd);\n-            const uint64_t tail = loadWord<uint64_t>(kd + n - 8);\n-            for (size_t i = 0; i < count; i++) {\n-                const std::string& c = first[i];\n-                if (c.size() == n && loadWord<uint64_t>(c.data()) == head &&\n-                    loadWord<uint64_t>(c.data() + n - 8) == tail) {\n-                    return i;\n-                }\n-            }\n-        } else if (n >= 4 && n < 8) {\n-            const uint32_t head = loadWord<uint32_t>(kd);\n-            const uint32_t tail = loadWord<uint32_t>(kd + n - 4);\n-            for (size_t i = 0; i < count; i++) {\n-                const std::string& c = first[i];\n-                if (c.size() == n && loadWord<uint32_t>(c.data()) == head &&\n-                    loadWord<uint32_t>(c.data() + n - 4) == tail) {\n-                    return i;\n-                }\n-            }\n-        } else {\n-            for (size_t i = 0; i < count; i++) {\n-                const std::string& c = first[i];\n-                if (c.size() == n && (n == 0 || (c[0] == kd[0] && c[n - 1] == kd[n - 1] &&\n-                                                 std::memcmp(c.data(), kd, n) == 0))) {\n-                    return i;\n-                }\n-            }\n-        }\n-        return count;\n-    }\n+    static size_t findKeyIndex(const std::string* first, size_t count, std::string_view key)\n+    {\n+        const size_t n = key.size();\n+        const char* const kd = key.data();\n+        if (n >= 8 && n <= 16) {\n+            const uint64_t head = loadWord<uint64_t>(kd);\n+            const uint64_t tail = loadWord<uint64_t>(kd + n - 8);\n+            return findKeyIf(first, count, n, [&](const std::string& c) {\n+                return loadWord<uint64_t>(c.data()) == head && loadWord<uint64_t>(c.data() + n - 8) == tail;\n+            });\n+        }\n+        if (n >= 4 && n < 8) {\n+            const uint32_t head = loadWord<uint32_t>(kd);\n+            const uint32_t tail = loadWord<uint32_t>(kd + n - 4);\n+            return findKeyIf(first, count, n, [&](const std::string& c) {\n+                return loadWord<uint32_t>(c.data()) == head && loadWord<uint32_t>(c.data() + n - 4) == tail;\n+            });\n+        }\n+        return findKeyIf(first, count, n, [&](const std::string& c) {\n+            return n == 0 || (c[0] == kd[0] && c[n - 1] == kd[n - 1] && std::memcmp(c.data(), kd, n) == 0);\n+        });\n+    }\n+\n+    // Returns the index of the first of the count keys that has size n and for\n+    // which same_bytes is true, or count if there is none. Four sizes are\n+    // compared per step of the loop.\n+    template <typename SameBytes>\n+    static size_t findKeyIf(const std::string* first, size_t count, size_t n, SameBytes same_bytes)\n+    {\n+        size_t i = 0;\n+        for (; i + 4 <= count; i += 4) {\n+            if (first[i].size() == n && same_bytes(first[i])) return i;\n+            if (first[i + 1].size() == n && same_bytes(first[i + 1])) return i + 1;\n+            if (first[i + 2].size() == n && same_bytes(first[i + 2])) return i + 2;\n+            if (first[i + 3].size() == n && same_bytes(first[i + 3])) return i + 3;\n+        }\n+        for (; i < count; i++) {\n+            if (first[i].size() == n && same_bytes(first[i])) return i;\n+        }\n+        return count;\n+    }"
+    },
+    {
+      "seq": 11,
+      "kind": "evaluate",
+      "target": "read_ir",
+      "eval_kind": "perf",
+      "at": 1797743195054,
+      "phases": [
+        {
+          "phase": "prepare",
+          "at": 1797743195055
+        },
+        {
+          "phase": "build",
+          "at": 1797743200691
+        },
+        {
+          "phase": "build",
+          "at": 1797743200691
+        },
+        {
+          "phase": "test",
+          "at": 1797743216341
+        },
+        {
+          "phase": "test",
+          "at": 1797743217642
+        },
+        {
+          "phase": "equivalence",
+          "at": 1797743218436
+        },
+        {
+          "phase": "equivalence",
+          "at": 1797743218436
+        },
+        {
+          "phase": "metrics",
+          "at": 1797743218898
+        },
+        {
+          "phase": "metrics",
+          "at": 1797743221277
+        },
+        {
+          "phase": "metrics",
+          "at": 1797743223680
+        },
+        {
+          "phase": "metrics",
+          "at": 1797743225276
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "kind": "result",
+      "at": 1797743227312,
+      "output": "outcome: rejected (no_improvement: worst ratio 1.0080 vs required 0.9900)\nguard limits (config version 1): every guarded metric other than the target is within its limit\nguard: ok, 1 files, 52 lines\nbuild: base ok, candidate ok\nequivalence: identical outputs\nmetric read_ir: parent 172124824, candidate 173494037, ratio 1.0080\nmetric write_ir: parent 101671385, candidate 102331275, ratio 1.0065",
+      "outcome": "rejected",
+      "steps": [
+        {
+          "step": "build",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 14728,
+          "timed_out": false,
+          "tail": " -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_get.o src/univalue/lib/univalue_get.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_read.o src/univalue/lib/univalue_read.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_write.o src/univalue/lib/univalue_write.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/tap lineage/tap_main.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/bench lineage/bench.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/equiv lineage/equiv.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\n"
+        },
+        {
+          "step": "build",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 15140,
+          "timed_out": false,
+          "tail": " -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_get.o src/univalue/lib/univalue_get.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_read.o src/univalue/lib/univalue_read.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_write.o src/univalue/lib/univalue_write.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/tap lineage/tap_main.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/bench lineage/bench.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/equiv lineage/equiv.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\n"
+        },
+        {
+          "step": "test",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 591,
+          "timed_out": false,
+          "tail": "21 - unitester::fail20\nok 22 - unitester::fail21\nok 23 - unitester::fail22\nok 24 - unitester::fail23\nok 25 - unitester::fail24\nok 26 - unitester::fail25\nok 27 - unitester::fail26\nok 28 - unitester::fail27\nok 29 - unitester::fail28\nok 30 - unitester::fail29\nok 31 - unitester::fail3\nok 32 - unitester::fail30\nok 33 - unitester::fail31\nok 34 - unitester::fail32\nok 35 - unitester::fail33\nok 36 - unitester::fail34\nok 37 - unitester::fail35\nok 38 - unitester::fail36\nok 39 - unitester::fail37\nok 40 - unitester::fail38\nok 41 - unitester::fail39\nok 42 - unitester::fail4\nok 43 - unitester::fail40\nok 44 - unitester::fail41\nok 45 - unitester::fail42\nok 46 - unitester::fail44\nok 47 - unitester::fail45\nok 48 - unitester::fail5\nok 49 - unitester::fail6\nok 50 - unitester::fail7\nok 51 - unitester::fail8\nok 52 - unitester::fail9\nok 53 - unitester::pass1\nok 54 - unitester::pass2\nok 55 - unitester::pass3\nok 56 - unitester::pass4\nok 57 - unitester::round1\nok 58 - unitester::round2\nok 59 - unitester::round3\nok 60 - unitester::round4\nok 61 - unitester::round5\nok 62 - unitester::round6\nok 63 - unitester::round7\nok 64 - unitester::unescape_unicode_test\nok 65 - unitester::no_nul_test\nok 66 - unitester::main\n"
+        },
+        {
+          "step": "test",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 568,
+          "timed_out": false,
+          "tail": "21 - unitester::fail20\nok 22 - unitester::fail21\nok 23 - unitester::fail22\nok 24 - unitester::fail23\nok 25 - unitester::fail24\nok 26 - unitester::fail25\nok 27 - unitester::fail26\nok 28 - unitester::fail27\nok 29 - unitester::fail28\nok 30 - unitester::fail29\nok 31 - unitester::fail3\nok 32 - unitester::fail30\nok 33 - unitester::fail31\nok 34 - unitester::fail32\nok 35 - unitester::fail33\nok 36 - unitester::fail34\nok 37 - unitester::fail35\nok 38 - unitester::fail36\nok 39 - unitester::fail37\nok 40 - unitester::fail38\nok 41 - unitester::fail39\nok 42 - unitester::fail4\nok 43 - unitester::fail40\nok 44 - unitester::fail41\nok 45 - unitester::fail42\nok 46 - unitester::fail44\nok 47 - unitester::fail45\nok 48 - unitester::fail5\nok 49 - unitester::fail6\nok 50 - unitester::fail7\nok 51 - unitester::fail8\nok 52 - unitester::fail9\nok 53 - unitester::pass1\nok 54 - unitester::pass2\nok 55 - unitester::pass3\nok 56 - unitester::pass4\nok 57 - unitester::round1\nok 58 - unitester::round2\nok 59 - unitester::round3\nok 60 - unitester::round4\nok 61 - unitester::round5\nok 62 - unitester::round6\nok 63 - unitester::round7\nok 64 - unitester::unescape_unicode_test\nok 65 - unitester::no_nul_test\nok 66 - unitester::main\n"
+        },
+        {
+          "step": "equivalence",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 437,
+          "timed_out": false,
+          "tail": " type object is not of expected type array\no.keys = 6\no.vals = 6\no flags 00000001 6 0 object\na.i64 type_error JSON value of type array is not of expected type number\na.u64 type_error JSON value of type array is not of expected type number\na.i32 type_error JSON value of type array is not of expected type number\na.u8 type_error JSON value of type array is not of expected type number\na.real type_error JSON value of type array is not of expected type number\na.bool type_error JSON value of type array is not of expected type bool\na.str type_error JSON value of type array is not of expected type string\na.obj type_error JSON value of type array is not of expected type object\na.arr = [\"x\",2,false,null]\na.keys type_error JSON value of type array is not of expected type object\na.vals = 4\na flags 00000010 4 0 array\npush_backV = [\"x\",2,false,null,1,\"y\",1,\"y\"]\npush_backV.obj type_error JSON value of type object is not of expected type array\nclear null 0\ntype 0 null\ntype 1 object\ntype 2 array\ntype 3 string\ntype 4 number\ntype 5 bool\ntok 1 1 ||\ntok 2 1 ||\ntok 3 1 ||\ntok 4 1 ||\ntok 5 1 ||\ntok 6 1 ||\ntok 7 4 ||\ntok 8 4 ||\ntok 9 5 ||\ntok 10 7 |-12.5e3|\ntok 11 5 |s\n|\ntok -1 0 ||\ntok 0 0 ||\ntok -1 0 ||\n"
+        },
+        {
+          "step": "equivalence",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 450,
+          "timed_out": false,
+          "tail": " type object is not of expected type array\no.keys = 6\no.vals = 6\no flags 00000001 6 0 object\na.i64 type_error JSON value of type array is not of expected type number\na.u64 type_error JSON value of type array is not of expected type number\na.i32 type_error JSON value of type array is not of expected type number\na.u8 type_error JSON value of type array is not of expected type number\na.real type_error JSON value of type array is not of expected type number\na.bool type_error JSON value of type array is not of expected type bool\na.str type_error JSON value of type array is not of expected type string\na.obj type_error JSON value of type array is not of expected type object\na.arr = [\"x\",2,false,null]\na.keys type_error JSON value of type array is not of expected type object\na.vals = 4\na flags 00000010 4 0 array\npush_backV = [\"x\",2,false,null,1,\"y\",1,\"y\"]\npush_backV.obj type_error JSON value of type object is not of expected type array\nclear null 0\ntype 0 null\ntype 1 object\ntype 2 array\ntype 3 string\ntype 4 number\ntype 5 bool\ntok 1 1 ||\ntok 2 1 ||\ntok 3 1 ||\ntok 4 1 ||\ntok 5 1 ||\ntok 6 1 ||\ntok 7 4 ||\ntok 8 4 ||\ntok 9 5 ||\ntok 10 7 |-12.5e3|\ntok 11 5 |s\n|\ntok -1 0 ||\ntok 0 0 ||\ntok -1 0 ||\n"
+        },
+        {
+          "step": "metrics",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 2378,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench read d716def49063c6b8\n==7== \n==7== brk segment overflow in thread #1: can't grow to 0x4815000\n==7== (see section Limitations in user manual)\n==7== NOTE: further instances of this message will not be shown\n==7== \n==7== I refs:        172,124,824\n"
+        },
+        {
+          "step": "metrics",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 2402,
+          "timed_out": false,
+          "tail": "==8== Cachegrind, a high-precision tracing profiler\n==8== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==8== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==8== Command: lineage_out/bench read d716def49063c6b8\n==8== \n==8== brk segment overflow in thread #1: can't grow to 0x4815000\n==8== (see section Limitations in user manual)\n==8== NOTE: further instances of this message will not be shown\n==8== \n==8== I refs:        173,494,037\n"
+        },
+        {
+          "step": "metrics",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 1596,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench write d716def49063c6b8\n==7== \n==7== \n==7== I refs:        101,671,385\n"
+        },
+        {
+          "step": "metrics",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 1586,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench write d716def49063c6b8\n==7== \n==7== \n==7== I refs:        102,331,275\n"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "kind": "edit",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 167,
+      "end_line": 203,
+      "lines_before": 37,
+      "lines_after": 31,
+      "at": 1797743235949,
+      "diff": "--- a/src/univalue/include/univalue.h\n+++ b/src/univalue/include/univalue.h\n@@ -167,37 +167,31 @@\n-        if (n >= 8 && n <= 16) {\n-            const uint64_t head = loadWord<uint64_t>(kd);\n-            const uint64_t tail = loadWord<uint64_t>(kd + n - 8);\n-            return findKeyIf(first, count, n, [&](const std::string& c) {\n-                return loadWord<uint64_t>(c.data()) == head && loadWord<uint64_t>(c.data() + n - 8) == tail;\n-            });\n-        }\n-        if (n >= 4 && n < 8) {\n-            const uint32_t head = loadWord<uint32_t>(kd);\n-            const uint32_t tail = loadWord<uint32_t>(kd + n - 4);\n-            return findKeyIf(first, count, n, [&](const std::string& c) {\n-                return loadWord<uint32_t>(c.data()) == head && loadWord<uint32_t>(c.data() + n - 4) == tail;\n-            });\n-        }\n-        return findKeyIf(first, count, n, [&](const std::string& c) {\n-            return n == 0 || (c[0] == kd[0] && c[n - 1] == kd[n - 1] && std::memcmp(c.data(), kd, n) == 0);\n-        });\n-    }\n-\n-    // Returns the index of the first of the count keys that has size n and for\n-    // which same_bytes is true, or count if there is none. Four sizes are\n-    // compared per step of the loop.\n-    template <typename SameBytes>\n-    static size_t findKeyIf(const std::string* first, size_t count, size_t n, SameBytes same_bytes)\n-    {\n-        size_t i = 0;\n-        for (; i + 4 <= count; i += 4) {\n-            if (first[i].size() == n && same_bytes(first[i])) return i;\n-            if (first[i + 1].size() == n && same_bytes(first[i + 1])) return i + 1;\n-            if (first[i + 2].size() == n && same_bytes(first[i + 2])) return i + 2;\n-            if (first[i + 3].size() == n && same_bytes(first[i + 3])) return i + 3;\n-        }\n-        for (; i < count; i++) {\n-            if (first[i].size() == n && same_bytes(first[i])) return i;\n-        }\n-        return count;\n-    }\n+        if (n >= 8 && n <= 16) {\n+            const uint64_t head = loadWord<uint64_t>(kd);\n+            const uint64_t tail = loadWord<uint64_t>(kd + n - 8);\n+            for (size_t i = 0; i < count; i++) {\n+                const std::string& c = first[i];\n+                if (c.size() == n && loadWord<uint64_t>(c.data()) == head &&\n+                    loadWord<uint64_t>(c.data() + n - 8) == tail) {\n+                    return i;\n+                }\n+            }\n+        } else if (n >= 4 && n < 8) {\n+            const uint32_t head = loadWord<uint32_t>(kd);\n+            const uint32_t tail = loadWord<uint32_t>(kd + n - 4);\n+            for (size_t i = 0; i < count; i++) {\n+                const std::string& c = first[i];\n+                if (c.size() == n && loadWord<uint32_t>(c.data()) == head &&\n+                    loadWord<uint32_t>(c.data() + n - 4) == tail) {\n+                    return i;\n+                }\n+            }\n+        } else {\n+            for (size_t i = 0; i < count; i++) {\n+                const std::string& c = first[i];\n+                if (c.size() == n && (n == 0 || (c[0] == kd[0] && c[n - 1] == kd[n - 1] &&\n+                                                 std::memcmp(c.data(), kd, n) == 0))) {\n+                    return i;\n+                }\n+            }\n+        }\n+        return count;\n+    }"
+    },
+    {
+      "seq": 25,
+      "kind": "give_up",
+      "at": 1797743239001,
+      "reason": "Tried unrolling the key search (findKeyIndex) to compare four key sizes per loop step. Sandbox ratios were read_ir 1.0080 and write_ir 1.0065, so both got worse, and I reverted it. The parser, writer, number formatting and accessors are already tuned. The 1.0% threshold also looks out of reach for a small library edit, because much of the measured instruction count is the seeded input generation and hashing in the bench, outside the library. I have no other change that I expect to clear it, so nothing is submitted."
+    }
+  ],
+  "candidate": null,
+  "replays": [],
+  "verdict": null,
+  "outcome": "no_candidate",
+  "effect": null,
+  "cost": {
+    "input_tokens": 1691,
+    "output_tokens": 10116,
+    "cache_read_tokens": 299978,
+    "cache_write_tokens": 51510,
+    "usd": 0.277797,
+    "sandbox_s": 39.876,
+    "source": "worker_report"
+  },
+  "reward": {
+    "v": 1,
+    "accepted": 0,
+    "effect": 0,
+    "fixed_tests": 0,
+    "effect_per_usd": 0,
+    "effect_per_sandbox_hour": 0,
+    "reverted": false,
+    "inputs": [
+      "outcome",
+      "cost.usd (worker_report)",
+      "cost.sandbox_s (worker_report)"
+    ]
+  },
+  "worker_outcome": "no candidate: the session stopped without submitting a change [stop: gave up; model calls: 9]",
+  "journal": {
+    "entry_id": "07e4faa6cb67c0b287b3c05de0ba832c74d428ea97c37456573a4b8fe119d391",
+    "text": "I tried unrolling the key search in src/univalue/include/univalue.h, in findKeyIndex, so it compares four key sizes per loop step. Two edits touched lines 163-197 and 167-203. The sandbox guard passed and outputs were identical.\n\nThe sandbox perf run was rejected: read_ir went from 172124824 to 173494037, ratio 1.0080. write_ir went from 101671385 to 102331275, ratio 1.0065. The required ratio was 0.9900. Both metrics got worse, so I reverted the change and submitted no candidate.\n\nI believe the parser, writer, number formatting and accessors are already tuned. I also suspect much of the measured instruction count comes from the seeded input generation, not the library. If so, a small edit to the library cannot reach the 1.0% threshold. I have not confirmed that split.\n\nNext: measure how much of read_ir comes from lineage/seeded.h generation, and try a different hot path only if the library share is large enough.",
+    "created_at": 1797743241972,
+    "sig": "4N3ETkhi79nooNwFpcnJEJCRB1mMnkvhGFRXW9HBr4M5aWD6hKt7a6vSij2QhsGsvhUZUtNB1PkeXP8GhC6xqvWy",
+    "signer": "63SfGVKoHKDR9XtiHse431XXECkoQ3tNGw5s6u61oRLa"
+  },
+  "provenance": null,
+  "license": {
+    "repo": "https://github.com/bitcoin/bitcoin",
+    "spdx": "MIT",
+    "name": "MIT License",
+    "url": "https://github.com/bitcoin/bitcoin/blob/master/COPYING",
+    "source": "GitHub API /repos/bitcoin/bitcoin/license",
+    "read_on": "2026-10-10"
+  },
+  "attribution": "Code excerpts from https://github.com/bitcoin/bitcoin at 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c, licensed MIT, copyright its authors; see https://github.com/bitcoin/bitcoin/blob/master/COPYING.",
+  "times": {
+    "started_at": 1797743122937,
+    "ended_at": 1797743239007,
+    "finalized_at": null,
+    "published_at": 1797743273304
+  },
+  "verify": {
+    "session": "/v1/sessions/a334ce9ca3aa960236e42b8bad55c2167e0438429aed53d35d5b077e4a89d49c",
+    "candidate": null,
+    "generation": null,
+    "provenance": null,
+    "journal": "/v1/agents/7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg/journal?lineage=f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f"
+  }
+}

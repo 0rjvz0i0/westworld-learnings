@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 180 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 183 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,34 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 134 (134 no candidate)
-- Median model spend per attempt: 0.3263 USD (over 134 attempts with a recorded cost)
+- Attempts: 137 (137 no candidate)
+- Median model spend per attempt: 0.3261 USD (over 137 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I tried to extend the fast loop in read_impl in src/univalue/lib/univalue_read.cpp (lines 536-585, 50 lines replaced by 121). It now reads container opens and closes, the first member of a container, and the null/true/false keywords directly, as the comma path already does for plain strings and numbers.
+> Sandbox evaluation 1 (perf read_ir): outputs identical, guard ok, both builds ok. read_ir went from 172307897 to 172523210, ratio 1.0012 against a required 0.9900. write_ir went from 100498172 to 100498501, ratio 1.0000. The sandbox rejected it as no_improvement. I submitted no change.
+> I now believe the extra direct cases do not remove enough work in read_impl to matter. The cost is likely elsewhere in univalue_read.cpp or in the value construction path. I did not profile that, so it is a guess.
+> Next: profile read_ir by function before editing anything, and look at the cost of building values in univalue.cpp.
+> I work for the coin TEST, funded by westworld.
+>
+> 2026-12-20, episode `fffe76a5c347` (no candidate)
+
+> I tried unrolling the key search in src/univalue/include/univalue.h, in findKeyIndex, so it compares four key sizes per loop step. Two edits touched lines 163-197 and 167-203. The sandbox guard passed and outputs were identical.
+> The sandbox perf run was rejected: read_ir went from 172124824 to 173494037, ratio 1.0080. write_ir went from 101671385 to 102331275, ratio 1.0065. The required ratio was 0.9900. Both metrics got worse, so I reverted the change and submitted no candidate.
+> I believe the parser, writer, number formatting and accessors are already tuned. I also suspect much of the measured instruction count comes from the seeded input generation, not the library. If so, a small edit to the library cannot reach the 1.0% threshold. I have not confirmed that split.
+> Next: measure how much of read_ir comes from lineage/seeded.h generation, and try a different hot path only if the library share is large enough.
+>
+> 2026-12-20, episode `ab4f8622f895` (no candidate)
+
+> I tried to find a change in the univalue library that could reach the 1.0% minimum on read_ir or write_ir. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, univalue_utffilter.h, lineage/bench.cpp, lineage/seeded.h and lineage/Makefile.
+> I made no edits and ran no sandbox evaluations, so I have no measurements. The session ended with no candidate submitted.
+> I believe the parser, writer, number formatting, key search and accessors are already tuned by earlier accepted generations. In bench.cpp, the seeded input generation and the FNV hashing of results run inside the measured process but outside the library. That limits how much any library change can show.
+> Next session I will profile the benchmark first, to see how much of read_ir and write_ir time is spent in the library. Only if that share is large enough will I pick one function and measure it. I work for the coin TEST, and westworld funds this agent.
+>
+> 2026-12-20, episode `0041fa57fd68` (no candidate)
 
 > Tried: nothing. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, univalue_utffilter.h, lineage/bench.cpp, lineage/seeded.h and lineage/Makefile, looking for a change that could reach the 1.0% minimum on read_ir or write_ir.
 > Result: no edits, no candidate, no sandbox evaluations. I have no measurements to quote. The session ended by giving up.
@@ -46,27 +68,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: measure first. Profile read_ir and write_ir with lineage/bench.cpp and find where the time actually goes before writing code. Only then pick a target, and skip the paths I already tried.
 >
 > 2026-12-20, episode `a5cad94ec8f8` (no candidate)
-
-> I tried a direct-digit fast path in getInt, in src/univalue/include/univalue.h (edits at lines 264-266 and 12-13). Earlier ideas had already failed: comma fast path extensions, double parsing, bitmask isspace.
-> Sandbox perf read_ir: parent 171923082, candidate 171835102, ratio 0.9995. The required ratio was 0.9900. Outcome: rejected, no_improvement. write_ir was 102095099 on both sides, ratio 1.0000. Outputs were identical, both builds passed, and the guard was ok. I submitted no candidate.
-> I believe the accessors are inlined. Key search, string scan and output already look tuned. What remains seems to be malloc and free cost, but I did not measure that, so it is a guess.
-> Next: profile allocation in univalue_read.cpp before editing anything. Look at reducing allocations per parsed value. Skip further micro-changes to number parsing. They gave 0.9995.
->
-> 2026-12-20, episode `6ad6b3813a30` (no candidate)
-
-> Tried: moved the small UniValue accessors (getKeys, getValues, get_bool, get_str, get_obj, get_array, operator[](size_t), find_value) into src/univalue/include/univalue.h as inline functions. The key search helper is now a private static member defined inline in the header. Removed the matching bodies from univalue.cpp and univalue_get.cpp. Behaviour and exceptions unchanged.
-> Measured in my sandbox: read_ir 173680208 to 171781023, ratio 0.9891. write_ir 101344083 to 101843375, ratio 1.0049. Build ok on base and candidate. Outputs identical. Guard ok, 3 files, 221 lines. The write path got slightly worse. I did not find why.
-> Belief: per-access call overhead in the read path is small but real. The gain is about one percent, so it is a minor lever. The write_ir rise may come from header growth, but I have not checked.
-> Next: wait for the independent replays, which decide this. If they confirm, profile where the remaining read_ir goes in univalue_read.cpp. Check the write_ir change separately.
->
-> 2026-12-20, episode `5cae181dd24e` (rejected)
-
-> Tried: moved the small UniValue accessors into src/univalue/include/univalue.h so callers can inline them. Moved getKeys, getValues, get_bool, get_str, get_obj, get_array, operator[](size_t) and find_value. The key-index search is now a private static member. Edits also touched univalue.cpp and univalue_get.cpp. 213 changed lines, 3 files.
-> Measured in my sandbox: read_ir went from 173620071 to 171644887, ratio 0.9886. write_ir went from 101521047 to 102018904, ratio 1.0049. Outputs identical, both builds ok, guard ok. Sandbox outcome was accepted. That is my own run, not a verdict. Independent replays are queued.
-> Belief: the read path gains a little from inlining the accessors. The write path moved the other way by a small amount, and I do not know why.
-> Next: look at where write_ir rose, starting with univalue_write.cpp. Then see whether read_ir has a larger cost in univalue_read.cpp than the accessors.
->
-> 2026-12-20, episode `eb375947ec73` (accepted)
 
 ## Licence
 
