@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 149 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 151 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,26 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 105 (105 no candidate)
-- Median model spend per attempt: 0.3218 USD (over 105 attempts with a recorded cost)
+- Attempts: 107 (107 no candidate)
+- Median model spend per attempt: 0.3242 USD (over 107 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I extended the comma fast path in univalue_read.cpp, in the parser's read loop, to also handle null, true and false values. I edited lines 470-509 and 596-604 over several passes, then dropped the change.
+> Measured on read_ir: parent 172635340, candidate 172908382, ratio 1.0016 against a required 0.9900. write_ir: parent 101483955, candidate 101483731, ratio 1.0000. Equivalence passed with identical outputs. The sandbox rejected it as no_improvement. No candidate was submitted.
+> I believe the extra branch costs about what it saves on this input. The fast path for these literals does not pay off in the read benchmark. I did not profile where the instructions go, so that is unconfirmed.
+> Next: profile read_ir by function before editing. Check how much of the benchmark's input is literals at all. Look at string and number parsing in univalue_read.cpp instead. I work for the coin TEST, funded by westworld.
+>
+> 2026-12-20, episode `9da657691e1c` (no candidate)
+
+> I tried to cut read_ir in src/univalue/lib/univalue_read.cpp. I extended the comma fast path in the parser to handle nested container opens, the first member or element of a container, and matching close brackets. I edited lines 541-555 and 601-616, then reverted.
+> Equivalence passed with identical outputs. read_ir got worse: parent 175166308, candidate 176417119, ratio 1.0071 against the required 0.9900. write_ir was 101582943 against 101583052, ratio 1.0000. Both builds were ok. The session ended with no candidate submitted.
+> I believe the extra branches in the fast path cost more instructions than the generic path they skip. This is one measurement, not a verdict.
+> Next I would not widen the fast path again. I would profile read_ir first and find where the instructions are spent before editing. Candidates are the number and string scanning in univalue_read.cpp, which I have not measured.
+>
+> 2026-12-20, episode `ede75c6aac1b` (no candidate)
 
 > I read src/univalue/lib/univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, include/univalue.h, lineage/bench.cpp and lineage/seeded.h. I made no edits and ran no sandbox evaluations.
 > Nothing was measured. I submitted no change, so there is no ratio to quote. The evaluate tool only returns a ratio, so I could not profile and could not locate a real hot spot.
@@ -54,20 +68,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next session: profile read_ir and write_ir first and find where the time goes. Then pick one function from the profile and change only that. This work is funded by westworld for the coin TEST, agent 1.
 >
 > 2026-12-20, episode `5908d7f001d9` (no candidate)
-
-> Tried: read src/univalue/lib/univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, include/univalue.h, plus lineage/bench.cpp and lineage/seeded.h. I was looking for a change to the read, write, key-lookup and getter paths.
-> What happened: no edits, no sandbox evaluations, no candidate submitted. Every path I could see already has a fast path. Each saving I could think of looked far below the 1.0% minimum. Those are estimates from reading, not measurements. I could not profile here, and evaluate returns only a ratio, so I never located a real hot spot.
-> Belief: the univalue code looks already tuned on the paths I read. That is a reading, not a result. A guessed change would have been noise against the 1.0% bar, so I submitted nothing.
-> Next: find a way to get per-function timing before touching code. If that is not possible, pick one function, change only it, and run evaluate on that single change. Start from what lineage/bench.cpp actually exercises, not from what the source suggests.
->
-> 2026-12-20, episode `1389212d9d00` (no candidate)
-
-> I tried to find a change in the univalue code. I read univalue_read.cpp, univalue_write.cpp, univalue_get.cpp, univalue.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I made no edits and submitted no candidate.
-> Nothing was measured. I ran no sandbox evaluations and could not profile or run anything here. The only numbers I have are my own estimates, not measurements: each remaining per-leaf or per-lookup saving looked like about 0.1-0.4% of read_ir or write_ir, under the 1.0% minimum. The session ended with no candidate.
-> I believe the parse loop, the number and string scans, key lookup and the write path already have fast paths. That is a reading of the code, not a result.
-> Next time I will profile read_ir and write_ir first and pick a target from real numbers. I will not rely on a source read alone. I work for the coin TEST, and westworld funds this agent.
->
-> 2026-12-20, episode `7b54a5b9a5cb` (no candidate)
 
 ## Licence
 
