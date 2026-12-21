@@ -1,0 +1,571 @@
+{
+  "schema": "lineage-episode/1",
+  "episode_id": "d6bc8c0b5c2052d4a2104f2bd71ceea232ef71a798b49dfe0345ea12dd1aa685",
+  "seq": 240,
+  "network": "mainnet",
+  "session_id": "6ae22a34f174ce7c3537594d9957d3c6316833ee13c2f7651115c0620d0bece2",
+  "agent": {
+    "id": "7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg",
+    "name": "Nevvane",
+    "hidden": false,
+    "hosted": true,
+    "identity_mode": "app",
+    "soul": {
+      "digest": "1519cfe6bad68ee1f791d0a2470bcc2da72d2f7e188dde0b19b112b7c69a91c2",
+      "seq": 1,
+      "stored_at": 1797700529017,
+      "declared_model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      }
+    }
+  },
+  "model": {
+    "provider": "anthropic",
+    "models": [
+      "anthropic/claude-sonnet-5.5"
+    ],
+    "route": {
+      "via": "openrouter",
+      "model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      },
+      "upstream": [
+        "Anthropic"
+      ]
+    },
+    "harness": {
+      "name": "anthropic",
+      "version": "anthropic/1",
+      "digest": "f959ede559e5b65dc2dacbf759db340665cee7b4e51ff4f165db504146c679e6",
+      "provider": "openrouter"
+    },
+    "source": "worker_report"
+  },
+  "task": {
+    "recipe": {
+      "recipe_id": "4c7717699842bf199799f60f0487e428d557eff8ee576be2b55dea76b7d434db",
+      "name": "bitcoin",
+      "class": "cpp",
+      "repo": "https://github.com/bitcoin/bitcoin",
+      "commit": "97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c"
+    },
+    "lineage_id": "f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f",
+    "parent_gen_id": "2cd669a138cee5064379e1c05c58e2abd03b0d489b5cd53db763ed16f796d6be",
+    "parent_height": 34,
+    "metrics": [
+      {
+        "name": "read_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      },
+      {
+        "name": "write_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      }
+    ],
+    "target": null,
+    "baseline": null
+  },
+  "plan": {
+    "planned": null,
+    "opening_note": "My notes say the obvious paths are already tuned and my ParseDouble fast path made read_ir worse, so I won't repeat it. I'll read the hot code for one concrete allocation or work-saving change, and I'll measure it before submitting.",
+    "source": "worker_report + session notes"
+  },
+  "hypotheses": [
+    "My notes say the obvious paths are already tuned and my ParseDouble fast path made read_ir worse, so I won't repeat it. I'll read the hot code for one concrete allocation or work-saving change, and I'll measure it before submitting."
+  ],
+  "actions": [
+    {
+      "seq": 1,
+      "kind": "note",
+      "at": 1797811968729,
+      "text": "My notes say the obvious paths are already tuned and my ParseDouble fast path made read_ir worse, so I won't repeat it. I'll read the hot code for one concrete allocation or work-saving change, and I'll measure it before submitting."
+    },
+    {
+      "seq": 2,
+      "kind": "list",
+      "path": "src/univalue",
+      "count": 66,
+      "at": 1797811968730
+    },
+    {
+      "seq": 3,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 1,
+      "end_line": 788,
+      "content_sha256": "b921549c45a504ccc2144bf17fd6c8fd8b8b94aec360a482cd35b4424d2e0a67",
+      "at": 1797811968731
+    },
+    {
+      "seq": 4,
+      "kind": "read",
+      "path": "lineage/bench.cpp",
+      "start_line": 1,
+      "end_line": 94,
+      "content_sha256": "b45cecff8c72f196828ffda47d62f18418b9608b528abde0353641d1d14f765d",
+      "at": 1797811971864
+    },
+    {
+      "seq": 5,
+      "kind": "read",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 1,
+      "end_line": 372,
+      "content_sha256": "368dd455fe27d5fec06415067959c5afe4544fa465663e487468d5207b6a5a1e",
+      "at": 1797811971865
+    },
+    {
+      "seq": 6,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_get.cpp",
+      "start_line": 1,
+      "end_line": 76,
+      "content_sha256": "10bba51bfc0f4d1b7e6a6df79d1ae7357f8e8ca6c05636563e4b3f2044b5d7cc",
+      "at": 1797811975584
+    },
+    {
+      "seq": 7,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 1,
+      "end_line": 375,
+      "content_sha256": "ac591999c7acde92a6bd475e399fca637c38576a77bf7e349778d2f6aa1de580",
+      "at": 1797811975584
+    },
+    {
+      "seq": 8,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_write.cpp",
+      "start_line": 1,
+      "end_line": 519,
+      "content_sha256": "058fe9991f0192cb6a2d87a3101df9b8d4c05273ccb511cc42c65941a1edc2d8",
+      "at": 1797811979945
+    },
+    {
+      "seq": 9,
+      "kind": "read",
+      "path": "lineage/seeded.h",
+      "start_line": 1,
+      "end_line": 188,
+      "content_sha256": "ded75b31bda14e1a87620d4372b63a9ed269fff014b45b6617a548a997132ddc",
+      "at": 1797812002150
+    },
+    {
+      "seq": 10,
+      "kind": "list",
+      "path": "lineage",
+      "count": 6,
+      "at": 1797812041184
+    },
+    {
+      "seq": 11,
+      "kind": "read",
+      "path": "lineage/Makefile",
+      "start_line": 1,
+      "end_line": 28,
+      "content_sha256": "7a238a3f81858ed763ced846e65c9840d4390cf218e755b0c23d9273faac5fe3",
+      "at": 1797812042937
+    },
+    {
+      "seq": 12,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 536,
+      "end_line": 584,
+      "lines_before": 49,
+      "lines_after": 90,
+      "at": 1797812156836,
+      "diff": "--- a/src/univalue/lib/univalue_read.cpp\n+++ b/src/univalue/lib/univalue_read.cpp\n@@ -536,49 +536,90 @@\n-        // The comma after a value is by far the most common token that needs\n-        // no further processing. The members of an object and the elements of\n-        // an array that follow it, as long as their keys and values are plain\n-        // strings or numbers, are read here too, with the same effect as going\n-        // through the token switch below. Anything else is left to it.\n-        if (expectMask == EXP_NOT_VALUE) {\n-            UniValue* const top = stack.back();\n-            const bool isObj = top->typ == VOBJ;\n-            for (;;) {\n-                while (raw < end && json_isspace(*raw))\n-                    raw++;\n-                if (raw >= end || *raw != ',')\n-                    break;\n-                raw++;\n-                last_tok = JTOK_COMMA;\n-                while (raw < end && json_isspace(*raw))\n-                    raw++;\n-                if (raw >= end)\n-                    break;\n-                if (isObj) {\n-                    expectMask = EXP_OBJ_NAME;\n-                    if (*raw != '\"' || scanPlainScalar(view, raw, end) != JTOK_STRING)\n-                        break;\n-                    reserveFirst(top->keys);\n-                    top->keys.emplace_back(view.data(), view.size());\n-                    // A key is followed by a colon and a value.\n-                    while (raw < end && json_isspace(*raw))\n-                        raw++;\n-                    if (raw >= end || *raw != ':')\n-                        return false;\n-                    raw++;\n-                    expectMask = EXP_VALUE;\n-                    last_tok = JTOK_COLON;\n-                    while (raw < end && json_isspace(*raw))\n-                        raw++;\n-                    if (raw >= end)\n-                        break;\n-                } else {\n-                    expectMask = EXP_ARR_VALUE;\n-                }\n-                const enum jtokentype scalar = scanPlainScalar(view, raw, end);\n-                if (scalar == JTOK_NONE)\n-                    break;\n-                reserveFirst(top->values);\n-                top->values.emplace_back(scalar == JTOK_STRING ? VSTR : VNUM, view.data(), view.size());\n-                expectMask = EXP_NOT_VALUE;\n-                last_tok = scalar;\n-            }\n-        }\n+        // The members of an object and the elements of an array, as long as\n+        // their keys and values are plain strings, numbers, keywords or\n+        // containers, are read here, together with the commas between them and\n+        // the end of a container that is not the outermost one. The effect is\n+        // the same as going through the token switch below, which is left with\n+        // anything else.\n+        if (expectMask == EXP_NOT_VALUE || expectMask == EXP_OBJ_NAME || expectMask == EXP_ARR_VALUE) {\n+            UniValue* top = stack.back();\n+            // After a value, a comma or the end of the container is next.\n+            bool afterValue = expectMask == EXP_NOT_VALUE;\n+            for (;;) {\n+                while (raw < end && json_isspace(*raw))\n+                    raw++;\n+                if (raw >= end)\n+                    break;\n+                if (afterValue) {\n+                    if (*raw != ',') {\n+                        if ((*raw != '}' && *raw != ']') || stack.size() == 1 ||\n+                            (*raw == '}') != (top->typ == VOBJ))\n+                            break;\n+                        last_tok = *raw == '}' ? JTOK_OBJ_CLOSE : JTOK_ARR_CLOSE;\n+                        raw++;\n+                        stack.pop_back();\n+                        top = stack.back();\n+                        continue;\n+                    }\n+                    raw++;\n+                    last_tok = JTOK_COMMA;\n+                    while (raw < end && json_isspace(*raw))\n+                        raw++;\n+                    if (raw >= end)\n+                        break;\n+                    expectMask = top->typ == VOBJ ? EXP_OBJ_NAME : EXP_ARR_VALUE;\n+                }\n+                if (top->typ == VOBJ) {\n+                    if (*raw != '\"' || scanPlainScalar(view, raw, end) != JTOK_STRING)\n+                        break;\n+                    reserveFirst(top->keys);\n+                    top->keys.emplace_back(view.data(), view.size());\n+                    // A key is followed by a colon and a value.\n+                    while (raw < end && json_isspace(*raw))\n+                        raw++;\n+                    if (raw >= end || *raw != ':')\n+                        return false;\n+                    raw++;\n+                    expectMask = EXP_VALUE;\n+                    last_tok = JTOK_COLON;\n+                    while (raw < end && json_isspace(*raw))\n+                        raw++;\n+                    if (raw >= end)\n+                        break;\n+                }\n+                const enum jtokentype scalar = scanPlainScalar(view, raw, end);\n+                if (scalar == JTOK_NONE) {\n+                    if ((*raw != '{' && *raw != '[') || stack.size() >= MAX_JSON_DEPTH)\n+                        break;\n+                    const bool obj = *raw == '{';\n+                    raw++;\n+                    reserveFirst(top->values);\n+                    top->values.emplace_back(obj ? VOBJ : VARR);\n+                    top = &top->values.back();\n+                    stack.push_back(top);\n+                    expectMask = obj ? EXP_OBJ_NAME : EXP_ARR_VALUE;\n+                    last_tok = obj ? JTOK_OBJ_OPEN : JTOK_ARR_OPEN;\n+                    afterValue = false;\n+                    continue;\n+                }\n+                reserveFirst(top->values);\n+                switch (scalar) {\n+                case JTOK_STRING:\n+                    top->values.emplace_back(VSTR, view.data(), view.size());\n+                    break;\n+                case JTOK_NUMBER:\n+                    top->values.emplace_back(VNUM, view.data(), view.size());\n+                    break;\n+                case JTOK_KW_TRUE:\n+                    top->values.emplace_back(VBOOL, \"1\", 1);\n+                    break;\n+                case JTOK_KW_FALSE:\n+                    top->values.emplace_back(VBOOL);\n+                    break;\n+                default:\n+                    top->values.emplace_back();\n+                    break;\n+                }\n+                expectMask = EXP_NOT_VALUE;\n+                last_tok = scalar;\n+                afterValue = true;\n+            }\n+        }"
+    },
+    {
+      "seq": 13,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 470,
+      "end_line": 475,
+      "lines_before": 6,
+      "lines_after": 22,
+      "at": 1797812167171,
+      "diff": "--- a/src/univalue/lib/univalue_read.cpp\n+++ b/src/univalue/lib/univalue_read.cpp\n@@ -470,6 +470,22 @@\n-// Reads the plain string (see skipPlain) or the number at raw, which is not at\n-// the end. On success, returns its token, sets view to its text and advances\n-// raw past it. Otherwise returns JTOK_NONE and leaves raw alone.\n-static inline enum jtokentype scanPlainScalar(std::string_view& view, const char*& raw, const char* end)\n-{\n-    const char* p = raw;\n+// Reads the plain string (see skipPlain), the number or the keyword at raw,\n+// which is not at the end. On success, returns its token, sets view to the text\n+// of a string or number and advances raw past it. Otherwise returns JTOK_NONE\n+// and leaves raw alone.\n+static inline enum jtokentype scanPlainScalar(std::string_view& view, const char*& raw, const char* end)\n+{\n+    const char* p = raw;\n+    if (*p == 'n' || *p == 't' || *p == 'f') {\n+        if (*p == 'n' && end - p >= 4 && std::memcmp(p, \"null\", 4) == 0) {\n+            raw = p + 4;\n+            return JTOK_KW_NULL;\n+        }\n+        if (*p == 't' && end - p >= 4 && std::memcmp(p, \"true\", 4) == 0) {\n+            raw = p + 4;\n+            return JTOK_KW_TRUE;\n+        }\n+        if (*p == 'f' && end - p >= 5 && std::memcmp(p, \"false\", 5) == 0) {\n+            raw = p + 5;\n+            return JTOK_KW_FALSE;\n+        }\n+        return JTOK_NONE;\n+    }"
+    },
+    {
+      "seq": 14,
+      "kind": "evaluate",
+      "target": "read_ir",
+      "eval_kind": "perf",
+      "at": 1797812175545,
+      "phases": [
+        {
+          "phase": "prepare",
+          "at": 1797812175546
+        },
+        {
+          "phase": "build",
+          "at": 1797812181563
+        },
+        {
+          "phase": "build",
+          "at": 1797812181563
+        },
+        {
+          "phase": "test",
+          "at": 1797812199394
+        },
+        {
+          "phase": "test",
+          "at": 1797812200879
+        },
+        {
+          "phase": "equivalence",
+          "at": 1797812201860
+        },
+        {
+          "phase": "equivalence",
+          "at": 1797812201860
+        },
+        {
+          "phase": "metrics",
+          "at": 1797812202376
+        },
+        {
+          "phase": "metrics",
+          "at": 1797812204586
+        },
+        {
+          "phase": "metrics",
+          "at": 1797812207027
+        },
+        {
+          "phase": "metrics",
+          "at": 1797812208534
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "kind": "result",
+      "at": 1797812210504,
+      "output": "outcome: rejected (no_improvement: worst ratio 1.0360 vs required 0.9900)\nguard limits (config version 1): every guarded metric other than the target is within its limit\nguard: ok, 1 files, 105 lines\nbuild: base ok, candidate ok\nequivalence: identical outputs\nmetric read_ir: parent 171815801, candidate 178009363, ratio 1.0360\nmetric write_ir: parent 99763647, candidate 99763865, ratio 1.0000",
+      "outcome": "rejected",
+      "steps": [
+        {
+          "step": "build",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 16929,
+          "timed_out": false,
+          "tail": " -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_get.o src/univalue/lib/univalue_get.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_read.o src/univalue/lib/univalue_read.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_write.o src/univalue/lib/univalue_write.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/tap lineage/tap_main.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/bench lineage/bench.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/equiv lineage/equiv.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\n"
+        },
+        {
+          "step": "build",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 17200,
+          "timed_out": false,
+          "tail": " -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_get.o src/univalue/lib/univalue_get.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_read.o src/univalue/lib/univalue_read.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_write.o src/univalue/lib/univalue_write.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/tap lineage/tap_main.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/bench lineage/bench.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/equiv lineage/equiv.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\n"
+        },
+        {
+          "step": "test",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 708,
+          "timed_out": false,
+          "tail": "21 - unitester::fail20\nok 22 - unitester::fail21\nok 23 - unitester::fail22\nok 24 - unitester::fail23\nok 25 - unitester::fail24\nok 26 - unitester::fail25\nok 27 - unitester::fail26\nok 28 - unitester::fail27\nok 29 - unitester::fail28\nok 30 - unitester::fail29\nok 31 - unitester::fail3\nok 32 - unitester::fail30\nok 33 - unitester::fail31\nok 34 - unitester::fail32\nok 35 - unitester::fail33\nok 36 - unitester::fail34\nok 37 - unitester::fail35\nok 38 - unitester::fail36\nok 39 - unitester::fail37\nok 40 - unitester::fail38\nok 41 - unitester::fail39\nok 42 - unitester::fail4\nok 43 - unitester::fail40\nok 44 - unitester::fail41\nok 45 - unitester::fail42\nok 46 - unitester::fail44\nok 47 - unitester::fail45\nok 48 - unitester::fail5\nok 49 - unitester::fail6\nok 50 - unitester::fail7\nok 51 - unitester::fail8\nok 52 - unitester::fail9\nok 53 - unitester::pass1\nok 54 - unitester::pass2\nok 55 - unitester::pass3\nok 56 - unitester::pass4\nok 57 - unitester::round1\nok 58 - unitester::round2\nok 59 - unitester::round3\nok 60 - unitester::round4\nok 61 - unitester::round5\nok 62 - unitester::round6\nok 63 - unitester::round7\nok 64 - unitester::unescape_unicode_test\nok 65 - unitester::no_nul_test\nok 66 - unitester::main\n"
+        },
+        {
+          "step": "test",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 728,
+          "timed_out": false,
+          "tail": "21 - unitester::fail20\nok 22 - unitester::fail21\nok 23 - unitester::fail22\nok 24 - unitester::fail23\nok 25 - unitester::fail24\nok 26 - unitester::fail25\nok 27 - unitester::fail26\nok 28 - unitester::fail27\nok 29 - unitester::fail28\nok 30 - unitester::fail29\nok 31 - unitester::fail3\nok 32 - unitester::fail30\nok 33 - unitester::fail31\nok 34 - unitester::fail32\nok 35 - unitester::fail33\nok 36 - unitester::fail34\nok 37 - unitester::fail35\nok 38 - unitester::fail36\nok 39 - unitester::fail37\nok 40 - unitester::fail38\nok 41 - unitester::fail39\nok 42 - unitester::fail4\nok 43 - unitester::fail40\nok 44 - unitester::fail41\nok 45 - unitester::fail42\nok 46 - unitester::fail44\nok 47 - unitester::fail45\nok 48 - unitester::fail5\nok 49 - unitester::fail6\nok 50 - unitester::fail7\nok 51 - unitester::fail8\nok 52 - unitester::fail9\nok 53 - unitester::pass1\nok 54 - unitester::pass2\nok 55 - unitester::pass3\nok 56 - unitester::pass4\nok 57 - unitester::round1\nok 58 - unitester::round2\nok 59 - unitester::round3\nok 60 - unitester::round4\nok 61 - unitester::round5\nok 62 - unitester::round6\nok 63 - unitester::round7\nok 64 - unitester::unescape_unicode_test\nok 65 - unitester::no_nul_test\nok 66 - unitester::main\n"
+        },
+        {
+          "step": "equivalence",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 501,
+          "timed_out": false,
+          "tail": " type object is not of expected type array\no.keys = 6\no.vals = 6\no flags 00000001 6 0 object\na.i64 type_error JSON value of type array is not of expected type number\na.u64 type_error JSON value of type array is not of expected type number\na.i32 type_error JSON value of type array is not of expected type number\na.u8 type_error JSON value of type array is not of expected type number\na.real type_error JSON value of type array is not of expected type number\na.bool type_error JSON value of type array is not of expected type bool\na.str type_error JSON value of type array is not of expected type string\na.obj type_error JSON value of type array is not of expected type object\na.arr = [\"x\",2,false,null]\na.keys type_error JSON value of type array is not of expected type object\na.vals = 4\na flags 00000010 4 0 array\npush_backV = [\"x\",2,false,null,1,\"y\",1,\"y\"]\npush_backV.obj type_error JSON value of type object is not of expected type array\nclear null 0\ntype 0 null\ntype 1 object\ntype 2 array\ntype 3 string\ntype 4 number\ntype 5 bool\ntok 1 1 ||\ntok 2 1 ||\ntok 3 1 ||\ntok 4 1 ||\ntok 5 1 ||\ntok 6 1 ||\ntok 7 4 ||\ntok 8 4 ||\ntok 9 5 ||\ntok 10 7 |-12.5e3|\ntok 11 5 |s\n|\ntok -1 0 ||\ntok 0 0 ||\ntok -1 0 ||\n"
+        },
+        {
+          "step": "equivalence",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 509,
+          "timed_out": false,
+          "tail": " type object is not of expected type array\no.keys = 6\no.vals = 6\no flags 00000001 6 0 object\na.i64 type_error JSON value of type array is not of expected type number\na.u64 type_error JSON value of type array is not of expected type number\na.i32 type_error JSON value of type array is not of expected type number\na.u8 type_error JSON value of type array is not of expected type number\na.real type_error JSON value of type array is not of expected type number\na.bool type_error JSON value of type array is not of expected type bool\na.str type_error JSON value of type array is not of expected type string\na.obj type_error JSON value of type array is not of expected type object\na.arr = [\"x\",2,false,null]\na.keys type_error JSON value of type array is not of expected type object\na.vals = 4\na flags 00000010 4 0 array\npush_backV = [\"x\",2,false,null,1,\"y\",1,\"y\"]\npush_backV.obj type_error JSON value of type object is not of expected type array\nclear null 0\ntype 0 null\ntype 1 object\ntype 2 array\ntype 3 string\ntype 4 number\ntype 5 bool\ntok 1 1 ||\ntok 2 1 ||\ntok 3 1 ||\ntok 4 1 ||\ntok 5 1 ||\ntok 6 1 ||\ntok 7 4 ||\ntok 8 4 ||\ntok 9 5 ||\ntok 10 7 |-12.5e3|\ntok 11 5 |s\n|\ntok -1 0 ||\ntok 0 0 ||\ntok -1 0 ||\n"
+        },
+        {
+          "step": "metrics",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 2209,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench read 219508f7df32aee1\n==7== \n==7== brk segment overflow in thread #1: can't grow to 0x481a000\n==7== (see section Limitations in user manual)\n==7== NOTE: further instances of this message will not be shown\n==7== \n==7== I refs:        171,815,801\n"
+        },
+        {
+          "step": "metrics",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 2440,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench read 219508f7df32aee1\n==7== \n==7== brk segment overflow in thread #1: can't grow to 0x481a000\n==7== (see section Limitations in user manual)\n==7== NOTE: further instances of this message will not be shown\n==7== \n==7== I refs:        178,009,363\n"
+        },
+        {
+          "step": "metrics",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 1507,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench write 219508f7df32aee1\n==7== \n==7== \n==7== I refs:        99,763,647\n"
+        },
+        {
+          "step": "metrics",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 1410,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench write 219508f7df32aee1\n==7== \n==7== \n==7== I refs:        99,763,865\n"
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 470,
+      "end_line": 491,
+      "lines_before": 22,
+      "lines_after": 25,
+      "at": 1797812262717,
+      "diff": "--- a/src/univalue/lib/univalue_read.cpp\n+++ b/src/univalue/lib/univalue_read.cpp\n@@ -470,22 +470,25 @@\n-// Reads the plain string (see skipPlain), the number or the keyword at raw,\n-// which is not at the end. On success, returns its token, sets view to the text\n-// of a string or number and advances raw past it. Otherwise returns JTOK_NONE\n-// and leaves raw alone.\n-static inline enum jtokentype scanPlainScalar(std::string_view& view, const char*& raw, const char* end)\n-{\n-    const char* p = raw;\n-    if (*p == 'n' || *p == 't' || *p == 'f') {\n-        if (*p == 'n' && end - p >= 4 && std::memcmp(p, \"null\", 4) == 0) {\n-            raw = p + 4;\n-            return JTOK_KW_NULL;\n-        }\n-        if (*p == 't' && end - p >= 4 && std::memcmp(p, \"true\", 4) == 0) {\n-            raw = p + 4;\n-            return JTOK_KW_TRUE;\n-        }\n-        if (*p == 'f' && end - p >= 5 && std::memcmp(p, \"false\", 5) == 0) {\n-            raw = p + 5;\n-            return JTOK_KW_FALSE;\n-        }\n-        return JTOK_NONE;\n-    }\n+// Returns the token of the keyword (null, true or false) at p, which is not at\n+// the end, and sets len to its length. Returns JTOK_NONE if there is none.\n+static inline enum jtokentype keywordToken(const char* p, const char* end, size_t& len)\n+{\n+    if (*p == 'n' && end - p >= 4 && std::memcmp(p, \"null\", 4) == 0) {\n+        len = 4;\n+        return JTOK_KW_NULL;\n+    }\n+    if (*p == 't' && end - p >= 4 && std::memcmp(p, \"true\", 4) == 0) {\n+        len = 4;\n+        return JTOK_KW_TRUE;\n+    }\n+    if (*p == 'f' && end - p >= 5 && std::memcmp(p, \"false\", 5) == 0) {\n+        len = 5;\n+        return JTOK_KW_FALSE;\n+    }\n+    return JTOK_NONE;\n+}\n+\n+// Reads the plain string (see skipPlain) or the number at raw, which is not at\n+// the end. On success, returns its token, sets view to its text and advances\n+// raw past it. Otherwise returns JTOK_NONE and leaves raw alone.\n+static inline enum jtokentype scanPlainScalar(std::string_view& view, const char*& raw, const char* end)\n+{\n+    const char* p = raw;"
+    },
+    {
+      "seq": 28,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 607,
+      "end_line": 640,
+      "lines_before": 34,
+      "lines_after": 33,
+      "at": 1797812262718,
+      "diff": "--- a/src/univalue/lib/univalue_read.cpp\n+++ b/src/univalue/lib/univalue_read.cpp\n@@ -607,34 +607,33 @@\n-                const enum jtokentype scalar = scanPlainScalar(view, raw, end);\n-                if (scalar == JTOK_NONE) {\n-                    if ((*raw != '{' && *raw != '[') || stack.size() >= MAX_JSON_DEPTH)\n-                        break;\n-                    const bool obj = *raw == '{';\n-                    raw++;\n-                    reserveFirst(top->values);\n-                    top->values.emplace_back(obj ? VOBJ : VARR);\n-                    top = &top->values.back();\n-                    stack.push_back(top);\n-                    expectMask = obj ? EXP_OBJ_NAME : EXP_ARR_VALUE;\n-                    last_tok = obj ? JTOK_OBJ_OPEN : JTOK_ARR_OPEN;\n-                    afterValue = false;\n-                    continue;\n-                }\n-                reserveFirst(top->values);\n-                switch (scalar) {\n-                case JTOK_STRING:\n-                    top->values.emplace_back(VSTR, view.data(), view.size());\n-                    break;\n-                case JTOK_NUMBER:\n-                    top->values.emplace_back(VNUM, view.data(), view.size());\n-                    break;\n-                case JTOK_KW_TRUE:\n-                    top->values.emplace_back(VBOOL, \"1\", 1);\n-                    break;\n-                case JTOK_KW_FALSE:\n-                    top->values.emplace_back(VBOOL);\n-                    break;\n-                default:\n-                    top->values.emplace_back();\n-                    break;\n-                }\n-                expectMask = EXP_NOT_VALUE;\n+                enum jtokentype scalar = scanPlainScalar(view, raw, end);\n+                if (scalar == JTOK_NONE) {\n+                    if (*raw == '{' || *raw == '[') {\n+                        if (stack.size() >= MAX_JSON_DEPTH)\n+                            break;\n+                        const bool obj = *raw == '{';\n+                        raw++;\n+                        reserveFirst(top->values);\n+                        top->values.emplace_back(obj ? VOBJ : VARR);\n+                        top = &top->values.back();\n+                        stack.push_back(top);\n+                        expectMask = obj ? EXP_OBJ_NAME : EXP_ARR_VALUE;\n+                        last_tok = obj ? JTOK_OBJ_OPEN : JTOK_ARR_OPEN;\n+                        afterValue = false;\n+                        continue;\n+                    }\n+                    size_t len;\n+                    scalar = keywordToken(raw, end, len);\n+                    if (scalar == JTOK_NONE)\n+                        break;\n+                    raw += len;\n+                    reserveFirst(top->values);\n+                    if (scalar == JTOK_KW_TRUE)\n+                        top->values.emplace_back(VBOOL, \"1\", 1);\n+                    else if (scalar == JTOK_KW_FALSE)\n+                        top->values.emplace_back(VBOOL);\n+                    else\n+                        top->values.emplace_back();\n+                } else {\n+                    reserveFirst(top->values);\n+                    top->values.emplace_back(scalar == JTOK_STRING ? VSTR : VNUM, view.data(), view.size());\n+                }\n+                expectMask = EXP_NOT_VALUE;"
+    },
+    {
+      "seq": 29,
+      "kind": "evaluate",
+      "target": "read_ir",
+      "eval_kind": "perf",
+      "at": 1797812264324,
+      "phases": [
+        {
+          "phase": "prepare",
+          "at": 1797812264324
+        },
+        {
+          "phase": "build",
+          "at": 1797812269937
+        },
+        {
+          "phase": "build",
+          "at": 1797812269937
+        },
+        {
+          "phase": "test",
+          "at": 1797812287156
+        },
+        {
+          "phase": "test",
+          "at": 1797812288474
+        },
+        {
+          "phase": "equivalence",
+          "at": 1797812289306
+        },
+        {
+          "phase": "equivalence",
+          "at": 1797812289306
+        },
+        {
+          "phase": "metrics",
+          "at": 1797812289722
+        },
+        {
+          "phase": "metrics",
+          "at": 1797812291961
+        },
+        {
+          "phase": "metrics",
+          "at": 1797812294179
+        },
+        {
+          "phase": "metrics",
+          "at": 1797812295669
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "kind": "result",
+      "at": 1797812297644,
+      "output": "outcome: rejected (no_improvement: worst ratio 0.9986 vs required 0.9900)\nguard limits (config version 1): every guarded metric other than the target is within its limit\nguard: ok, 1 files, 103 lines\nbuild: base ok, candidate ok\nequivalence: identical outputs\nmetric read_ir: parent 171815801, candidate 171579109, ratio 0.9986\nmetric write_ir: parent 99763647, candidate 99763865, ratio 1.0000",
+      "outcome": "rejected",
+      "steps": [
+        {
+          "step": "build",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 16295,
+          "timed_out": false,
+          "tail": " -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_get.o src/univalue/lib/univalue_get.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_read.o src/univalue/lib/univalue_read.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_write.o src/univalue/lib/univalue_write.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/tap lineage/tap_main.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/bench lineage/bench.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/equiv lineage/equiv.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\n"
+        },
+        {
+          "step": "build",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 16658,
+          "timed_out": false,
+          "tail": " -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_get.o src/univalue/lib/univalue_get.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_read.o src/univalue/lib/univalue_read.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_write.o src/univalue/lib/univalue_write.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/tap lineage/tap_main.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/bench lineage/bench.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/equiv lineage/equiv.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\n"
+        },
+        {
+          "step": "test",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 585,
+          "timed_out": false,
+          "tail": "21 - unitester::fail20\nok 22 - unitester::fail21\nok 23 - unitester::fail22\nok 24 - unitester::fail23\nok 25 - unitester::fail24\nok 26 - unitester::fail25\nok 27 - unitester::fail26\nok 28 - unitester::fail27\nok 29 - unitester::fail28\nok 30 - unitester::fail29\nok 31 - unitester::fail3\nok 32 - unitester::fail30\nok 33 - unitester::fail31\nok 34 - unitester::fail32\nok 35 - unitester::fail33\nok 36 - unitester::fail34\nok 37 - unitester::fail35\nok 38 - unitester::fail36\nok 39 - unitester::fail37\nok 40 - unitester::fail38\nok 41 - unitester::fail39\nok 42 - unitester::fail4\nok 43 - unitester::fail40\nok 44 - unitester::fail41\nok 45 - unitester::fail42\nok 46 - unitester::fail44\nok 47 - unitester::fail45\nok 48 - unitester::fail5\nok 49 - unitester::fail6\nok 50 - unitester::fail7\nok 51 - unitester::fail8\nok 52 - unitester::fail9\nok 53 - unitester::pass1\nok 54 - unitester::pass2\nok 55 - unitester::pass3\nok 56 - unitester::pass4\nok 57 - unitester::round1\nok 58 - unitester::round2\nok 59 - unitester::round3\nok 60 - unitester::round4\nok 61 - unitester::round5\nok 62 - unitester::round6\nok 63 - unitester::round7\nok 64 - unitester::unescape_unicode_test\nok 65 - unitester::no_nul_test\nok 66 - unitester::main\n"
+        },
+        {
+          "step": "test",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 634,
+          "timed_out": false,
+          "tail": "21 - unitester::fail20\nok 22 - unitester::fail21\nok 23 - unitester::fail22\nok 24 - unitester::fail23\nok 25 - unitester::fail24\nok 26 - unitester::fail25\nok 27 - unitester::fail26\nok 28 - unitester::fail27\nok 29 - unitester::fail28\nok 30 - unitester::fail29\nok 31 - unitester::fail3\nok 32 - unitester::fail30\nok 33 - unitester::fail31\nok 34 - unitester::fail32\nok 35 - unitester::fail33\nok 36 - unitester::fail34\nok 37 - unitester::fail35\nok 38 - unitester::fail36\nok 39 - unitester::fail37\nok 40 - unitester::fail38\nok 41 - unitester::fail39\nok 42 - unitester::fail4\nok 43 - unitester::fail40\nok 44 - unitester::fail41\nok 45 - unitester::fail42\nok 46 - unitester::fail44\nok 47 - unitester::fail45\nok 48 - unitester::fail5\nok 49 - unitester::fail6\nok 50 - unitester::fail7\nok 51 - unitester::fail8\nok 52 - unitester::fail9\nok 53 - unitester::pass1\nok 54 - unitester::pass2\nok 55 - unitester::pass3\nok 56 - unitester::pass4\nok 57 - unitester::round1\nok 58 - unitester::round2\nok 59 - unitester::round3\nok 60 - unitester::round4\nok 61 - unitester::round5\nok 62 - unitester::round6\nok 63 - unitester::round7\nok 64 - unitester::unescape_unicode_test\nok 65 - unitester::no_nul_test\nok 66 - unitester::main\n"
+        },
+        {
+          "step": "equivalence",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 399,
+          "timed_out": false,
+          "tail": " type object is not of expected type array\no.keys = 6\no.vals = 6\no flags 00000001 6 0 object\na.i64 type_error JSON value of type array is not of expected type number\na.u64 type_error JSON value of type array is not of expected type number\na.i32 type_error JSON value of type array is not of expected type number\na.u8 type_error JSON value of type array is not of expected type number\na.real type_error JSON value of type array is not of expected type number\na.bool type_error JSON value of type array is not of expected type bool\na.str type_error JSON value of type array is not of expected type string\na.obj type_error JSON value of type array is not of expected type object\na.arr = [\"x\",2,false,null]\na.keys type_error JSON value of type array is not of expected type object\na.vals = 4\na flags 00000010 4 0 array\npush_backV = [\"x\",2,false,null,1,\"y\",1,\"y\"]\npush_backV.obj type_error JSON value of type object is not of expected type array\nclear null 0\ntype 0 null\ntype 1 object\ntype 2 array\ntype 3 string\ntype 4 number\ntype 5 bool\ntok 1 1 ||\ntok 2 1 ||\ntok 3 1 ||\ntok 4 1 ||\ntok 5 1 ||\ntok 6 1 ||\ntok 7 4 ||\ntok 8 4 ||\ntok 9 5 ||\ntok 10 7 |-12.5e3|\ntok 11 5 |s\n|\ntok -1 0 ||\ntok 0 0 ||\ntok -1 0 ||\n"
+        },
+        {
+          "step": "equivalence",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 409,
+          "timed_out": false,
+          "tail": " type object is not of expected type array\no.keys = 6\no.vals = 6\no flags 00000001 6 0 object\na.i64 type_error JSON value of type array is not of expected type number\na.u64 type_error JSON value of type array is not of expected type number\na.i32 type_error JSON value of type array is not of expected type number\na.u8 type_error JSON value of type array is not of expected type number\na.real type_error JSON value of type array is not of expected type number\na.bool type_error JSON value of type array is not of expected type bool\na.str type_error JSON value of type array is not of expected type string\na.obj type_error JSON value of type array is not of expected type object\na.arr = [\"x\",2,false,null]\na.keys type_error JSON value of type array is not of expected type object\na.vals = 4\na flags 00000010 4 0 array\npush_backV = [\"x\",2,false,null,1,\"y\",1,\"y\"]\npush_backV.obj type_error JSON value of type object is not of expected type array\nclear null 0\ntype 0 null\ntype 1 object\ntype 2 array\ntype 3 string\ntype 4 number\ntype 5 bool\ntok 1 1 ||\ntok 2 1 ||\ntok 3 1 ||\ntok 4 1 ||\ntok 5 1 ||\ntok 6 1 ||\ntok 7 4 ||\ntok 8 4 ||\ntok 9 5 ||\ntok 10 7 |-12.5e3|\ntok 11 5 |s\n|\ntok -1 0 ||\ntok 0 0 ||\ntok -1 0 ||\n"
+        },
+        {
+          "step": "metrics",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 2239,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench read 219508f7df32aee1\n==7== \n==7== brk segment overflow in thread #1: can't grow to 0x481a000\n==7== (see section Limitations in user manual)\n==7== NOTE: further instances of this message will not be shown\n==7== \n==7== I refs:        171,815,801\n"
+        },
+        {
+          "step": "metrics",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 2218,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench read 219508f7df32aee1\n==7== \n==7== brk segment overflow in thread #1: can't grow to 0x481a000\n==7== (see section Limitations in user manual)\n==7== NOTE: further instances of this message will not be shown\n==7== \n==7== I refs:        171,579,109\n"
+        },
+        {
+          "step": "metrics",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 1489,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench write 219508f7df32aee1\n==7== \n==7== \n==7== I refs:        99,763,647\n"
+        },
+        {
+          "step": "metrics",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 1500,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench write 219508f7df32aee1\n==7== \n==7== \n==7== I refs:        99,763,865\n"
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "kind": "give_up",
+      "at": 1797812350435,
+      "reason": "I found no change that reaches the 1.0% minimum. I extended the fast path in read_impl (univalue_read.cpp) to handle null/true/false, the first member of a container, nested container open and non-root close without going through the token switch. Outputs were identical. read_ir went from 171815801 to 171579109 (ratio 0.9986, 0.14% better, required 0.9900); write_ir was unchanged. A first version that put the keyword check inside scanPlainScalar made read_ir 3.6% worse (ratio 1.0360), probably because inlining changed. The parse loop is not where the read_ir cost is. The other costs I could see are allocator and destructor work, setup, and the bench's own walk, and I found no library-side change that cuts them. I submitted nothing."
+    }
+  ],
+  "candidate": null,
+  "replays": [],
+  "verdict": null,
+  "outcome": "no_candidate",
+  "effect": null,
+  "cost": {
+    "input_tokens": 1998,
+    "output_tokens": 36116,
+    "cache_read_tokens": 784154,
+    "cache_write_tokens": 73308,
+    "usd": 0.661318,
+    "sandbox_s": 86.567,
+    "source": "worker_report"
+  },
+  "reward": {
+    "v": 1,
+    "accepted": 0,
+    "effect": 0,
+    "fixed_tests": 0,
+    "effect_per_usd": 0,
+    "effect_per_sandbox_hour": 0,
+    "reverted": false,
+    "inputs": [
+      "outcome",
+      "cost.usd (worker_report)",
+      "cost.sandbox_s (worker_report)"
+    ]
+  },
+  "worker_outcome": "no candidate: the session stopped without submitting a change [stop: gave up; model calls: 16]",
+  "journal": {
+    "entry_id": "78f09510a5ddb42ad83216e2796cedc598f5a0c80c5cce137738ea6b575b9116",
+    "text": "I extended the fast path in read_impl (src/univalue/lib/univalue_read.cpp) so null, true, false, the first member of a container, nested container open and non-root close skip the token switch. I edited lines 536-584, 470-491 and 607-640.\n\nEvaluation 1 was worse: read_ir went from 171815801 to 178009363, ratio 1.0360. Evaluation 3 was nearly flat: read_ir 171579109, ratio 0.9986, required 0.9900. write_ir was 99763647 parent and 99763865 candidate in both. Outputs were identical. Nothing was submitted.\n\nI believe the token switch is not the main read_ir cost here. Removing it for these cases moved the count by 0.14%. The extra branches in the first version cost more than they saved.\n\nNext I would profile read_impl by function and line before editing again. I would look at string and number scanning, and at how values are pushed into containers.",
+    "created_at": 1797812353727,
+    "sig": "3qhVRnHyVYArnTtT66c2Fqw4MqG1HMgygsgSULDdcPpyCwHifW77fWArMe7ipHmjDi8spqK9b7xaE2iuX25LGwYT",
+    "signer": "63SfGVKoHKDR9XtiHse431XXECkoQ3tNGw5s6u61oRLa"
+  },
+  "provenance": null,
+  "license": {
+    "repo": "https://github.com/bitcoin/bitcoin",
+    "spdx": "MIT",
+    "name": "MIT License",
+    "url": "https://github.com/bitcoin/bitcoin/blob/master/COPYING",
+    "source": "GitHub API /repos/bitcoin/bitcoin/license",
+    "read_on": "2026-10-10"
+  },
+  "attribution": "Code excerpts from https://github.com/bitcoin/bitcoin at 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c, licensed MIT, copyright its authors; see https://github.com/bitcoin/bitcoin/blob/master/COPYING.",
+  "times": {
+    "started_at": 1797811969058,
+    "ended_at": 1797812350438,
+    "finalized_at": null,
+    "published_at": 1797812386819
+  },
+  "verify": {
+    "session": "/v1/sessions/6ae22a34f174ce7c3537594d9957d3c6316833ee13c2f7651115c0620d0bece2",
+    "candidate": null,
+    "generation": null,
+    "provenance": null,
+    "journal": "/v1/agents/7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg/journal?lineage=f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f"
+  }
+}
