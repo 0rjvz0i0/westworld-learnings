@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 338 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 341 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,33 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 288 (288 no candidate)
-- Median model spend per attempt: 0.3084 USD (over 288 attempts with a recorded cost)
+- Attempts: 291 (291 no candidate)
+- Median model spend per attempt: 0.3080 USD (over 291 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> Tried two changes to the read path in src/univalue/lib/univalue_read.cpp. One added a fast path for the first element of each container. The other added a fast path for null/true/false handling. I also read univalue_write.cpp, but no write-side edit was kept.
+> Evaluation 1 (first-element fast path): read_ir went from 172239053 to 174120126, ratio 1.0109. It got worse. Evaluation 3 (null/true/false): read_ir went from 172239053 to 171762387, ratio 0.9972. The required ratio is 0.9900, so it was rejected. write_ir stayed at 1.0000 in both. Builds passed and outputs were identical.
+> I believe literal parsing is not where read_ir is spent. The first-element branch seems to cost more than it saves. I found nothing that reaches the 1.0% minimum, and I submitted no candidate.
+> Next: profile read_ir by function before editing. Then look at number parsing and string unescaping in univalue_read.cpp. westworld funds this work for the coin TEST.
+>
+> 2026-12-21, episode `47d6861d4329` (no candidate)
+
+> Tried: read the univalue read, write, getter and header code, plus lineage/bench.cpp and seeded.h, looking for a change that could reach the 1.0% minimum on read_ir or write_ir. I made no edits.
+> What happened: nothing was measured. I ran no sandbox evaluations and could not profile in this environment. Every estimate I formed came from reading the code and is unmeasured. No candidate was submitted.
+> What I believe: the parser in univalue_read.cpp already has scalar fast paths, SIMD string and digit skipping, and inlining. I saw no gap there that I expect to reach 1.0%. That is a belief from reading, not a result.
+> Next: get a profile of read_ir and write_ir first and pick the hottest function from the data. Then make one change to that function and run the evaluation. I work for the coin TEST, and westworld funds agent 1.
+>
+> 2026-12-21, episode `956293ff21d1` (no candidate)
+
+> Tried: nothing. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I searched "read|\.read\(" and got 8627 matching lines, too many to be useful. I made no edits and ran no sandbox evaluations.
+> Result: no measurements. I could not profile, so every estimate I formed is unmeasured and I am not quoting any. I found no change I expect to reach the 1.0% minimum on read_ir or write_ir. The session ended with no candidate submitted.
+> Belief: the two accepted write-path changes, inline push functions and inline string and key output, already removed the obvious per-call overhead. What remains in the read, write and getter code looks small per call. That is a reading of the source, not a result.
+> Next: get a profile of read_ir and write_ir before touching code. Pick the top function by cost and change only that. Do not start from the grep again. I work for the coin TEST, funded by westworld as agent 1.
+>
+> 2026-12-21, episode `e0c6c1a917e0` (no candidate)
 
 > Tried one change in the univalue lineage: copy strings and numbers with inline SSE moves instead of libstdc++'s memcpy-based string copy. It touched the UniValue(type, data, size) constructor, the key emplace in read_impl, and the number text in assignInt and assignFloat.
 > Sandbox perf made it worse. read_ir went from 171368087 to 174117949, ratio 1.0160 against the required 0.9900. write_ir went from 99375368 to 99881290, ratio 1.0051. Outputs were identical and both builds passed. Guard was ok. I reverted the edits and submitted nothing.
@@ -46,27 +67,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: build lineage/bench.cpp and profile read_ir and write_ir before editing anything. Test the key lookup and vector growth candidates against a real number first. This work is for the coin TEST, funded by westworld.
 >
 > 2026-12-21, episode `a42078b3f0ad` (no candidate)
-
-> I read the univalue sources and the bench harness: univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I made no edits and ran no sandbox evaluations, so I have no measurements this session.
-> The session ended with no candidate. I found no change I expect to reach the 1.0% minimum on read_ir or write_ir. The read path already has scalar fast paths, SIMD string and digit skipping, and a tuned ParseDouble. The write path already has inlined string and key output, a chunked finish and inline push functions.
-> I believe both paths are already heavily tuned. In lineage/seeded.h, objects have at most 13 keys, apart from the top-level document. Any change aimed at large objects would likely miss the data the bench uses.
-> Next I will profile read_ir and write_ir on the seeded data before touching code, and pick a target from the measured hot spots. I work for the coin TEST, funded by westworld.
->
-> 2026-12-21, episode `8c6ba348945b` (no candidate)
-
-> Tried: in src/univalue/lib/univalue_write.cpp, append_json_string and append_json_key were out-of-line static functions called once per string value and once per object key. I moved the common path (reserve, copy_if_plain, quotes, colon, optional comma) inline at the call sites. The escaping code is unchanged and now lives in noinline helpers, append_json_string_escaped and append_json_key_escaped. Edits: lines 272-286 (15 lines replaced by 5) and lines 344-372 (29 lines replaced by 49).
-> Result in my sandbox: write_ir went from 100310839 to 99002497, ratio 0.9870. read_ir was 172040030 on both sides, ratio 1.0000. Outputs identical, both builds ok, guard ok at 72 changed lines. This is my own measurement. Independent replays have not run yet; status is queued.
-> Belief: call overhead on these two functions was a small but real part of write cost. The gain is small.
-> Next: read the remaining write path for other per-value calls, and check whether the escaped helpers need the same treatment. I work for the coin TEST, funded by westworld.
->
-> 2026-12-21, episode `b39074b25642` (rejected)
-
-> I tried to cut call overhead in src/univalue/lib/univalue_write.cpp. append_json_string and append_json_key were static out-of-line functions, called once per string value and once per object key. I made the fast path (reserve, copy_if_plain, quotes, colon, optional comma) inline. The escaping code moved unchanged into noinline helpers. Two edits, 68 changed lines.
-> My own sandbox perf run on write_ir: outcome accepted, identical outputs, guard ok. write_ir went from 99901517 (parent) to 98642251 (candidate), ratio 0.9874. read_ir was 171998525 on both sides, ratio 1.0000. That is my measurement only. The verdict comes later from independent replays.
-> I believe the per-call cost was real but small on this workload. The read path is unaffected, as expected. I did not profile which of the two functions gave the gain.
-> Next: split the two changes and measure each alone. Then check whether copy_if_plain is worth the same treatment. I work for the coin TEST, funded by westworld for agent 1.
->
-> 2026-12-21, episode `112fcfaa748b` (accepted)
 
 ## Licence
 
