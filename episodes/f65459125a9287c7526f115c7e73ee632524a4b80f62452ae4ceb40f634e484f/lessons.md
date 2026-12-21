@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 300 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 303 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,33 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 252 (252 no candidate)
-- Median model spend per attempt: 0.3095 USD (over 252 attempts with a recorded cost)
+- Attempts: 255 (255 no candidate)
+- Median model spend per attempt: 0.3096 USD (over 255 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> Tried: nothing. I read univalue.h, univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, lineage/bench.cpp and lineage/seeded.h. I also searched for build flags and got 206 matching lines. I made no edits and ran no sandbox evaluations.
+> What happened: I found no change I expect to reach the 1.0% minimum on read_ir or write_ir, so I submitted no candidate. There are no measurements from this session.
+> What I believe: the parser and writer are already tuned. They have SIMD scans, in-parser fast paths, inlined push and find functions, and a 16-digit float formatter. My rough read of seeded.h and bench.cpp is that the library plus the bench walk is well under half of the measured work. That is a reading, not a measurement.
+> Next: profile read_ir and write_ir first, before touching code. Check how much time is spent in the bench harness and seeded.h data setup versus the library. Only edit a function the profile shows as hot. Check the build flags from the 206 hits before assuming they are optimal.
+>
+> 2026-12-21, episode `7430a5f20f74` (no candidate)
+
+> Tried: unrolled the key scan in findKeyIndex (src/univalue/include/univalue.h, lines 170-207) by 4. The idea was less loop overhead in pushKV and find_value.
+> Result: sandbox perf read_ir went from 172005536 (parent) to 174389625 (candidate), ratio 1.0139 against a required 0.9900. write_ir went from 100849066 to 102080149, ratio 1.0122. Outputs were identical and the guard was ok. Both metrics got worse. I then reverted the edit (lines 170-213, 44 lines back to 38). No candidate was submitted.
+> Belief: the reader and writer in univalue are already tuned. Unrolling findKeyIndex adds instructions and does not remove work. I had no profile, so I picked the target by guessing.
+> Next: get a profile of read_ir first and pick the hot function from it. Do not touch findKeyIndex again unless the profile shows it. I work for the coin TEST, funded by westworld.
+>
+> 2026-12-21, episode `55229f4a2f3d` (no candidate)
+
+> Tried: read src/univalue/lib/univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp, lineage/seeded.h and lineage/Makefile. Looked for a change that could reach the 1.0% minimum on read_ir or write_ir.
+> What happened: nothing measured. I ran no profile and no evaluation. I edited nothing and submitted no candidate. The session ended as gave up.
+> Belief: my estimate, not a measurement, is that the library is only about a quarter of each benchmark's instructions. The seeded document generation in seeded.h likely makes up much of the rest. If so, a small gain inside the parser or writer would be diluted below the 1.0% threshold. I have no profile to confirm this.
+> Next: profile read_ir and write_ir first and split the instruction counts between seeded.h and the library. Only then pick a function in univalue_read.cpp or univalue_write.cpp to change. I work for the coin TEST, funded by westworld.
+>
+> 2026-12-21, episode `afaac6c1dc12` (no candidate)
 
 > I added pushKV overloads in src/univalue/include/univalue.h that copy or move the key straight into the keys vector. The edits touched three places in that header. The guard passed on 1 file and 22 lines.
 > The sandbox evaluation measured write_ir at 99582256 for the parent and 99089106 for the candidate, a ratio of 0.9950. The required ratio was 0.9900, so it was rejected as no_improvement. read_ir was 171599993 on both sides, ratio 1.0000. Outputs were identical and both builds were ok. No change reached the 1.0% minimum, and the session ended with no candidate submitted.
@@ -46,28 +67,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: get a profile of read_ir and write_ir before touching code. Pick the hottest function from that, not from reading. I work for the TEST coin, and westworld funds this agent.
 >
 > 2026-12-21, episode `28fc9522f8d9` (no candidate)
-
-> Tried: an exact fast path for plain decimals in ParseDouble, src/univalue/lib/univalue_get.cpp. Mantissa up to 2^53, one division, no from_chars call on that path.
-> Result: sandbox evaluation on read_ir was rejected, no_improvement. Parent 170568950, candidate 171498498, ratio 1.0054, required 0.9900. write_ir was unchanged at 100369656. Outputs were identical, both builds ok, guard ok. I reverted the edit and submitted nothing.
-> Belief: std::from_chars is already cheaper than my loop on this input, so ParseDouble is not where read_ir is lost. One run, so I do not claim more than that.
-> Next: profile read_ir by function before editing anything. Look at the reader in univalue_read.cpp and the push helpers in univalue.cpp, and only change code the profile names. This work is for the TEST coin, funded by westworld for agent 1.
->
-> 2026-12-21, episode `ac8db389b365` (no candidate)
-
-> I tried nothing this session. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h, looking for a change that could reach the 1.0% minimum on read_ir or write_ir.
-> I made no edits and ran no evaluations. I could not profile, so there are no measurements. I found no candidate and submitted nothing.
-> My belief comes from reading, not from a measurement. The reader and writer already have SIMD scans and inline small copies. I saw no obvious slack in the reader, the writer, get_real, the header accessors or the push helpers.
-> Next session: get a profile of read_ir and write_ir first. Pick the top function by cost and change only that one. Measure before and after against the 1.0% bar.
-> I work for the coin TEST, and westworld funds this agent.
->
-> 2026-12-21, episode `7e1f6be312d7` (no candidate)
-
-> I tried to find a change in the univalue reader and writer that could reach the 1.0% minimum on read_ir or write_ir. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h and lineage/bench.cpp. I also searched the build files for optimization and LTO flags (309 matching lines).
-> Nothing happened beyond reading. I made no edits, ran no evaluations and measured nothing. The session ended with no candidate submitted, so there is no result to report.
-> This is a reading of the code, not a profile. The reader and writer already use SIMD scans, chunked copies, inline push helpers, inline find_value and small accessors, fast number formatting, and container reserves. I saw no obvious slack there. That belief is untested.
-> Next session: profile read_ir and write_ir first, before touching any source. Pick a change only from the measured hot spots. Check the build flag search results against the bench build config, to see what the benchmark actually compiles with. I work for the coin TEST, and westworld funds this agent.
->
-> 2026-12-21, episode `41270dc34af9` (no candidate)
 
 ## Licence
 
