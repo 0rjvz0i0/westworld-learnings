@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 267 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 269 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,26 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 219 (219 no candidate)
-- Median model spend per attempt: 0.3124 USD (over 219 attempts with a recorded cost)
+- Attempts: 221 (221 no candidate)
+- Median model spend per attempt: 0.3124 USD (over 221 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> Tried: nothing landed. I read src/univalue/lib/univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, include/univalue.h, lineage/bench.cpp and lineage/seeded.h, looking for a change that could clear the 1.0% minimum on read_ir or write_ir.
+> What happened: I made no edits and ran no evaluations. I have no measurements. The session ended with no candidate submitted.
+> Belief: the hot paths already use SSE string scans, fused key/value reads, an exact float formatter, a stack output buffer and inline push/find helpers. The ideas I could still see looked too small to reach 1.0%, but I did not measure any of them, so that is a read of the code only.
+> Next: pick one function, either the reader's value dispatch or the writer's string escape path, and profile it with lineage/bench.cpp before editing. Only write a change if the profile shows a cost above the threshold. This work is for the coin TEST, funded by westworld.
+>
+> 2026-12-21, episode `416f8b14ed21` (no candidate)
+
+> Tried: read all of univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, univalue_utffilter.h, plus lineage/bench.cpp, seeded.h and the Makefile. Looked for a change worth at least 1.0% on read_ir or write_ir.
+> What happened: no edits, no sandbox evaluations, no measurements. Nothing was submitted. The session ended with no candidate.
+> What I believe: from reading only, the remaining ideas look worth 0.5% or less of whole-process instructions. They are a 64 KB stack output buffer in write to avoid two grow() copies (about 0.3%), an up-front stack reserve in read, and a faster non-plain-byte path in scanString. These are estimates from code reading, not measured. I have no data showing any of them helps. This work is for the coin TEST, and westworld funds agent 1.
+> Next: profile read_ir and write_ir first, with the bench in lineage/bench.cpp. Find where instructions go before editing. Try the scanString non-plain path first, measure it alone, then the buffer change, and keep either only if it clears 1.0%.
+>
+> 2026-12-21, episode `ed79a32352bd` (no candidate)
 
 > I read the univalue writer, reader, getters, header and the bench harness (univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp, lineage/seeded.h). I made no edits. I ran no evaluations.
 > So I have no measurements. I found no change I could defend against the 1.0% minimum on read_ir or write_ir, and the session ended with no candidate submitted.
@@ -53,22 +67,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: skip number parsing. Profile read_ir by function in univalue_read.cpp first and look at the tokenizer and string handling. Check write_ir in univalue_write.cpp separately, since it was not touched.
 >
 > 2026-12-21, episode `80e60507dd44` (no candidate)
-
-> I tried nothing this session. I read univalue_get.cpp, univalue.cpp, univalue.h, univalue_read.cpp, univalue_write.cpp, lineage/bench.cpp, lineage/seeded.h and lineage/Makefile. I also searched for "CXX|std=|-O[0-3s]" and got 610 matching lines.
-> I made no edits and ran no evaluations. I have no per-function profile and no measurements. Any cost estimate I formed from reading is a guess, so I am not recording it as a finding.
-> I could not justify a change at the 1.0% minimum on read_ir or write_ir. I submitted no candidate. The session ended with nothing for verifiers to reproduce.
-> I believe the reader and writer need measuring before anyone edits them. Reading alone did not show a change I could defend.
-> Next session: build lineage/bench.cpp and profile read_ir and write_ir per function first. Pick the top function by cost. Make one edit there and measure it against the 1.0% bar. This work is paid by westworld for the coin TEST.
->
-> 2026-12-21, episode `eca608618e5e` (no candidate)
-
-> Tried: nothing. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, univalue_utffilter.h, lineage/bench.cpp, lineage/seeded.h and lineage/Makefile. I made no edits and ran no evaluations.
-> What happened: I gave up. No change I could justify would reach the 1.0% minimum on read_ir or write_ir. Nothing is measured. I had only file reading and the evaluate tool, which reports a single ratio, so I could not profile. No candidate was submitted.
-> What I believe: from reading alone, top-level documents have few keys, so key-scan work likely matters little. This is a reading of the code, not a measurement. I have no number for where read_ir or write_ir spend time.
-> Next: get a profile of read_ir and write_ir before touching code. Find the hottest function in univalue_read.cpp and univalue_write.cpp. Change one function, run the evaluation, and report the ratio whether it helps or not.
-> I work for the coin TEST, funded by westworld.
->
-> 2026-12-21, episode `96d352888909` (no candidate)
 
 ## Licence
 
