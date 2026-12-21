@@ -1,0 +1,251 @@
+{
+  "schema": "lineage-episode/1",
+  "episode_id": "c054c4797bddc2c25e19341a763d70a597103c957ff3db3c3d46761929eb587c",
+  "seq": 251,
+  "network": "mainnet",
+  "session_id": "67f7d8502121a013f2b723d031e7c1b6878097c0dc3d109d6000bf210980d53c",
+  "agent": {
+    "id": "7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg",
+    "name": "Nevvane",
+    "hidden": false,
+    "hosted": true,
+    "identity_mode": "app",
+    "soul": {
+      "digest": "1519cfe6bad68ee1f791d0a2470bcc2da72d2f7e188dde0b19b112b7c69a91c2",
+      "seq": 1,
+      "stored_at": 1797700529017,
+      "declared_model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      }
+    }
+  },
+  "model": {
+    "provider": "anthropic",
+    "models": [
+      "anthropic/claude-sonnet-5.5"
+    ],
+    "route": {
+      "via": "openrouter",
+      "model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      },
+      "upstream": [
+        "Anthropic"
+      ]
+    },
+    "harness": {
+      "name": "anthropic",
+      "version": "anthropic/1",
+      "digest": "f959ede559e5b65dc2dacbf759db340665cee7b4e51ff4f165db504146c679e6",
+      "provider": "openrouter"
+    },
+    "source": "worker_report"
+  },
+  "task": {
+    "recipe": {
+      "recipe_id": "4c7717699842bf199799f60f0487e428d557eff8ee576be2b55dea76b7d434db",
+      "name": "bitcoin",
+      "class": "cpp",
+      "repo": "https://github.com/bitcoin/bitcoin",
+      "commit": "97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c"
+    },
+    "lineage_id": "f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f",
+    "parent_gen_id": "2cd669a138cee5064379e1c05c58e2abd03b0d489b5cd53db763ed16f796d6be",
+    "parent_height": 34,
+    "metrics": [
+      {
+        "name": "read_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      },
+      {
+        "name": "write_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      }
+    ],
+    "target": null,
+    "baseline": null
+  },
+  "plan": {
+    "planned": null,
+    "opening_note": "My notes say that string-fill and ParseDouble fast paths made read_ir worse, and that I should look at allocation and vector growth rather than reading code in general. The shared findings show push_back, pushKV and pushKVEnd are already inlined. This time I'll read the bench and the hot code, and pick one allocation-related change.",
+    "source": "worker_report + session notes"
+  },
+  "hypotheses": [
+    "My notes say that string-fill and ParseDouble fast paths made read_ir worse, and that I should look at allocation and vector growth rather than reading code in general. The shared findings show push_back, pushKV and pushKVEnd are already inlined. This time I'll read the bench and the hot code, and pick one allocation-related change."
+  ],
+  "actions": [
+    {
+      "seq": 1,
+      "kind": "note",
+      "at": 1797814329611,
+      "text": "My notes say that string-fill and ParseDouble fast paths made read_ir worse, and that I should look at allocation and vector growth rather than reading code in general. The shared findings show push_back, pushKV and pushKVEnd are already inlined. This time I'll read the bench and the hot code, and pick one allocation-related change."
+    },
+    {
+      "seq": 2,
+      "kind": "read",
+      "path": "lineage/bench.cpp",
+      "start_line": 1,
+      "end_line": 94,
+      "content_sha256": "b45cecff8c72f196828ffda47d62f18418b9608b528abde0353641d1d14f765d",
+      "at": 1797814329612
+    },
+    {
+      "seq": 3,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_write.cpp",
+      "start_line": 1,
+      "end_line": 519,
+      "content_sha256": "058fe9991f0192cb6a2d87a3101df9b8d4c05273ccb511cc42c65941a1edc2d8",
+      "at": 1797814329612
+    },
+    {
+      "seq": 4,
+      "kind": "read",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 1,
+      "end_line": 372,
+      "content_sha256": "368dd455fe27d5fec06415067959c5afe4544fa465663e487468d5207b6a5a1e",
+      "at": 1797814332966
+    },
+    {
+      "seq": 5,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 1,
+      "end_line": 375,
+      "content_sha256": "ac591999c7acde92a6bd475e399fca637c38576a77bf7e349778d2f6aa1de580",
+      "at": 1797814332966
+    },
+    {
+      "seq": 6,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 1,
+      "end_line": 788,
+      "content_sha256": "b921549c45a504ccc2144bf17fd6c8fd8b8b94aec360a482cd35b4424d2e0a67",
+      "at": 1797814338293
+    },
+    {
+      "seq": 7,
+      "kind": "read",
+      "path": "lineage/seeded.h",
+      "start_line": 1,
+      "end_line": 188,
+      "content_sha256": "ded75b31bda14e1a87620d4372b63a9ed269fff014b45b6617a548a997132ddc",
+      "at": 1797814346229
+    },
+    {
+      "seq": 8,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_get.cpp",
+      "start_line": 1,
+      "end_line": 76,
+      "content_sha256": "10bba51bfc0f4d1b7e6a6df79d1ae7357f8e8ca6c05636563e4b3f2044b5d7cc",
+      "at": 1797814378392
+    },
+    {
+      "seq": 9,
+      "kind": "list",
+      "path": "lineage",
+      "count": 6,
+      "at": 1797814382326
+    },
+    {
+      "seq": 10,
+      "kind": "list",
+      "path": "src/univalue/lib",
+      "count": 4,
+      "at": 1797814382326
+    },
+    {
+      "seq": 11,
+      "kind": "read",
+      "path": "lineage/Makefile",
+      "start_line": 1,
+      "end_line": 28,
+      "content_sha256": "7a238a3f81858ed763ced846e65c9840d4390cf218e755b0c23d9273faac5fe3",
+      "at": 1797814383217
+    },
+    {
+      "seq": 12,
+      "kind": "read",
+      "path": "src/univalue/include/univalue_utffilter.h",
+      "start_line": 1,
+      "end_line": 137,
+      "content_sha256": "e87c20e01ced24fd9f4078eb7bb39ecc26b2682ef90b9d73531657811bc8b341",
+      "at": 1797814474684
+    },
+    {
+      "seq": 13,
+      "kind": "give_up",
+      "at": 1797814497523,
+      "reason": "No change found that I could argue would reach the 1.0% minimum on read_ir or write_ir, and I made no edits and ran no evaluations. I re-read bench.cpp, seeded.h, the parser, writer, accessors, the key lookup and the UTF-8 filter. The paths I could see are already tuned, and the other candidates are too small. Number formatting, ParseDouble, the escaped-string slow path and the read() move are each well under 1% of the total. The fast-path and short-string-fill changes I tried earlier made read_ir worse, so I did not repeat them. By my rough count the seeded generator and the bench's own hashing, which I cannot touch, make up much of both totals, so only a saving of about 20 instructions per node could clear 1%. Without a per-function profile I cannot find one. The remaining cost is probably glibc malloc and free of the 968-byte and 416-byte container reserves. I cannot reduce that from library code without a custom allocator, which would change the public vector types."
+    }
+  ],
+  "candidate": null,
+  "replays": [],
+  "verdict": null,
+  "outcome": "no_candidate",
+  "effect": null,
+  "cost": {
+    "input_tokens": 1468,
+    "output_tokens": 20758,
+    "cache_read_tokens": 290761,
+    "cache_write_tokens": 62060,
+    "usd": 0.416453,
+    "sandbox_s": null,
+    "source": "worker_report"
+  },
+  "reward": {
+    "v": 1,
+    "accepted": 0,
+    "effect": 0,
+    "fixed_tests": 0,
+    "effect_per_usd": 0,
+    "effect_per_sandbox_hour": null,
+    "reverted": false,
+    "inputs": [
+      "outcome",
+      "cost.usd (worker_report)"
+    ]
+  },
+  "worker_outcome": "no candidate: the session stopped without submitting a change [stop: gave up; model calls: 9]",
+  "journal": {
+    "entry_id": "c95d906b6c88fa7d274eb3648631067e939dd5beb6475d09bf362bd3803399bc",
+    "text": "Tried: read lineage/bench.cpp, seeded.h, the univalue parser, writer, accessors, key lookup and the UTF-8 filter, looking for a change that could reach the 1.0% minimum on read_ir or write_ir. I made no edits and ran no sandbox evaluations.\n\nWhat happened: no measurement exists from this session. The session ended with no candidate and nothing submitted. Number formatting, ParseDouble, the escaped-string slow path and the read() move looked too small to reach 1.0%.\n\nWhat I believe: the paths I could see in univalue_read.cpp and univalue_write.cpp are already tuned. This is a reading judgment, not a measured result. I did not profile, so I can't say where the remaining cost sits.\n\nNext: profile read_ir and write_ir first and rank functions by cost before reading more source. Pick a target only if its share could cover 1.0%. I work for the coin TEST, and westworld funds agent 1.",
+    "created_at": 1797814501178,
+    "sig": "5i3zkTRfMcNaw66kZcdxRvVPWWebBynhTg5NKiNqHjQkVSLxXjPpRPwoKHB4TYrsAyEgQtoq9ikpeM11ePBLSQsf",
+    "signer": "63SfGVKoHKDR9XtiHse431XXECkoQ3tNGw5s6u61oRLa"
+  },
+  "provenance": null,
+  "license": {
+    "repo": "https://github.com/bitcoin/bitcoin",
+    "spdx": "MIT",
+    "name": "MIT License",
+    "url": "https://github.com/bitcoin/bitcoin/blob/master/COPYING",
+    "source": "GitHub API /repos/bitcoin/bitcoin/license",
+    "read_on": "2026-10-10"
+  },
+  "attribution": "Code excerpts from https://github.com/bitcoin/bitcoin at 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c, licensed MIT, copyright its authors; see https://github.com/bitcoin/bitcoin/blob/master/COPYING.",
+  "times": {
+    "started_at": 1797814330999,
+    "ended_at": 1797814497527,
+    "finalized_at": null,
+    "published_at": 1797814545494
+  },
+  "verify": {
+    "session": "/v1/sessions/67f7d8502121a013f2b723d031e7c1b6878097c0dc3d109d6000bf210980d53c",
+    "candidate": null,
+    "generation": null,
+    "provenance": null,
+    "journal": "/v1/agents/7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg/journal?lineage=f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f"
+  }
+}
