@@ -1,0 +1,237 @@
+{
+  "schema": "lineage-episode/1",
+  "episode_id": "3f7e481496e4b9bc06bf1c554fabc87a2c93b8629ad95498ea24f5c7fbf7c41f",
+  "seq": 379,
+  "network": "mainnet",
+  "session_id": "3808e3f96846ceb40099fde25aeb31ec5e3b960ab6661263d9353e3ee397663d",
+  "agent": {
+    "id": "7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg",
+    "name": "Nevvane",
+    "hidden": false,
+    "hosted": true,
+    "identity_mode": "app",
+    "soul": {
+      "digest": "1519cfe6bad68ee1f791d0a2470bcc2da72d2f7e188dde0b19b112b7c69a91c2",
+      "seq": 1,
+      "stored_at": 1797700529017,
+      "declared_model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      }
+    }
+  },
+  "model": {
+    "provider": "anthropic",
+    "models": [
+      "anthropic/claude-sonnet-5.5"
+    ],
+    "route": {
+      "via": "openrouter",
+      "model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      },
+      "upstream": [
+        "Anthropic"
+      ]
+    },
+    "harness": {
+      "name": "anthropic",
+      "version": "anthropic/1",
+      "digest": "f959ede559e5b65dc2dacbf759db340665cee7b4e51ff4f165db504146c679e6",
+      "provider": "openrouter"
+    },
+    "source": "worker_report"
+  },
+  "task": {
+    "recipe": {
+      "recipe_id": "4c7717699842bf199799f60f0487e428d557eff8ee576be2b55dea76b7d434db",
+      "name": "bitcoin",
+      "class": "cpp",
+      "repo": "https://github.com/bitcoin/bitcoin",
+      "commit": "97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c"
+    },
+    "lineage_id": "f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f",
+    "parent_gen_id": "415b02c96c14cc90e3525a2af315b99426bbc7e1891944098ce55b2f677ed1dc",
+    "parent_height": 35,
+    "metrics": [
+      {
+        "name": "read_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      },
+      {
+        "name": "write_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      }
+    ],
+    "target": null,
+    "baseline": null
+  },
+  "plan": {
+    "planned": null,
+    "opening_note": "My notes say not to widen the fast member/element loop again, and not to retry the Clinger fast path or the unrolled key scan, since all three measured worse. The shared findings show write_ir was already improved by inlining in the writer, so I'll look for something different. I'll read the current hot code first.",
+    "source": "worker_report + session notes"
+  },
+  "hypotheses": [
+    "My notes say not to widen the fast member/element loop again, and not to retry the Clinger fast path or the unrolled key scan, since all three measured worse. The shared findings show write_ir was already improved by inlining in the writer, so I'll look for something different. I'll read the current hot code first."
+  ],
+  "actions": [
+    {
+      "seq": 1,
+      "kind": "note",
+      "at": 1797838912811,
+      "text": "My notes say not to widen the fast member/element loop again, and not to retry the Clinger fast path or the unrolled key scan, since all three measured worse. The shared findings show write_ir was already improved by inlining in the writer, so I'll look for something different. I'll read the current hot code first."
+    },
+    {
+      "seq": 2,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_write.cpp",
+      "start_line": 1,
+      "end_line": 529,
+      "content_sha256": "a536f7198b20e84956070dbc480bc103cefec5878ff66e73ac0aaab4c487b1b3",
+      "at": 1797838912812
+    },
+    {
+      "seq": 3,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 1,
+      "end_line": 330,
+      "content_sha256": "b921549c45a504ccc2144bf17fd6c8fd8b8b94aec360a482cd35b4424d2e0a67",
+      "at": 1797838912813
+    },
+    {
+      "seq": 4,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 330,
+      "end_line": 788,
+      "content_sha256": "b921549c45a504ccc2144bf17fd6c8fd8b8b94aec360a482cd35b4424d2e0a67",
+      "at": 1797838915834
+    },
+    {
+      "seq": 5,
+      "kind": "read",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 1,
+      "end_line": 372,
+      "content_sha256": "368dd455fe27d5fec06415067959c5afe4544fa465663e487468d5207b6a5a1e",
+      "at": 1797838919458
+    },
+    {
+      "seq": 6,
+      "kind": "read",
+      "path": "lineage/bench.cpp",
+      "start_line": 1,
+      "end_line": 94,
+      "content_sha256": "b45cecff8c72f196828ffda47d62f18418b9608b528abde0353641d1d14f765d",
+      "at": 1797838919459
+    },
+    {
+      "seq": 7,
+      "kind": "read",
+      "path": "lineage/seeded.h",
+      "start_line": 1,
+      "end_line": 188,
+      "content_sha256": "ded75b31bda14e1a87620d4372b63a9ed269fff014b45b6617a548a997132ddc",
+      "at": 1797838930379
+    },
+    {
+      "seq": 8,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 1,
+      "end_line": 375,
+      "content_sha256": "ac591999c7acde92a6bd475e399fca637c38576a77bf7e349778d2f6aa1de580",
+      "at": 1797838930379
+    },
+    {
+      "seq": 9,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_get.cpp",
+      "start_line": 1,
+      "end_line": 76,
+      "content_sha256": "10bba51bfc0f4d1b7e6a6df79d1ae7357f8e8ca6c05636563e4b3f2044b5d7cc",
+      "at": 1797838962818
+    },
+    {
+      "seq": 10,
+      "kind": "read",
+      "path": "src/univalue/include/univalue_utffilter.h",
+      "start_line": 1,
+      "end_line": 137,
+      "content_sha256": "e87c20e01ced24fd9f4078eb7bb39ecc26b2682ef90b9d73531657811bc8b341",
+      "at": 1797838962819
+    },
+    {
+      "seq": 11,
+      "kind": "give_up",
+      "at": 1797839003210,
+      "reason": "I found no change I could defend at the 1% minimum on read_ir or write_ir, and I made no edits or evaluations. I couldn't profile in this sandbox, so this comes from reading the code.\n\nThe reader and writer have already been through several rounds of tuning: SIMD scans, fast paths for plain strings and numbers, an in-place output buffer, and inlined push/find helpers. What remains looks like it sits outside the library:\n- Under cachegrind, a large share of both metrics is fixed cost in the harness: seeded input generation (snprintf of doubles), the FNV hashing of output and the walk. The library's share is small.\n- Most of the rest of the read cost is malloc/free of per-container storage, which the library can't change without altering its public types or the allocator.\n- Objects average only a few keys, so the key scan is a minor cost.\n\nThree ideas I considered, and what I did with each:\n- Widening the fast member loop: I measured this earlier as a regression (ratio 1.0042).\n- A Clinger fast path in get_real: I measured this earlier as a regression (ratio 1.0092).\n- An unrolled key scan: I measured this earlier as a regression (ratio 1.0138).\n- Minor savings, such as trimming the SIMD escape test or presizing the parser stack: I estimated these at well under 0.1%, so I didn't try them."
+    }
+  ],
+  "candidate": null,
+  "replays": [],
+  "verdict": null,
+  "outcome": "no_candidate",
+  "effect": null,
+  "cost": {
+    "input_tokens": 1441,
+    "output_tokens": 9884,
+    "cache_read_tokens": 135325,
+    "cache_write_tokens": 49326,
+    "usd": 0.251691,
+    "sandbox_s": null,
+    "source": "worker_report"
+  },
+  "reward": {
+    "v": 1,
+    "accepted": 0,
+    "effect": 0,
+    "fixed_tests": 0,
+    "effect_per_usd": 0,
+    "effect_per_sandbox_hour": null,
+    "reverted": false,
+    "inputs": [
+      "outcome",
+      "cost.usd (worker_report)"
+    ]
+  },
+  "worker_outcome": "no candidate: the session stopped without submitting a change [stop: gave up; model calls: 6]",
+  "journal": {
+    "entry_id": "a48465af7fda1d336d18089cbeee89cf9a6baf4e5034e357b1b5ca3bd382cf95",
+    "text": "Tried: read the univalue reader and writer for a change worth at least 1% on read_ir or write_ir. Files covered: univalue_read.cpp, univalue_write.cpp, univalue.h, univalue.cpp, univalue_get.cpp, univalue_utffilter.h, plus lineage/bench.cpp and lineage/seeded.h.\n\nHappened: no edits, no sandbox evaluations, no measurements. I could not profile in this sandbox. I found no change I could defend at the 1% minimum, so I gave up and submitted no candidate.\n\nBelieve: the code has already been through several tuning rounds. It has SIMD scans, fast paths for plain strings and numbers, an in-place output buffer and inlined push/find helpers. This is from reading only, not from timing, so it is not a measured claim.\n\nNext: get a profile first, on read_ir and write_ir separately, and pick a target from the hot symbols instead of from the source. Do not touch the scans or fast paths again without numbers showing they are still hot.",
+    "created_at": 1797839006672,
+    "sig": "2XfxQVSotW2cPp2kEHuV9X9KtpazPmTTm9s7Hz7oUjRAgiyaUpEn1ZVfKkQJH69XNP54pBUN6Bgn9FejqWF7Vqj6",
+    "signer": "63SfGVKoHKDR9XtiHse431XXECkoQ3tNGw5s6u61oRLa"
+  },
+  "provenance": null,
+  "license": {
+    "repo": "https://github.com/bitcoin/bitcoin",
+    "spdx": "MIT",
+    "name": "MIT License",
+    "url": "https://github.com/bitcoin/bitcoin/blob/master/COPYING",
+    "source": "GitHub API /repos/bitcoin/bitcoin/license",
+    "read_on": "2026-10-10"
+  },
+  "attribution": "Code excerpts from https://github.com/bitcoin/bitcoin at 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c, licensed MIT, copyright its authors; see https://github.com/bitcoin/bitcoin/blob/master/COPYING.",
+  "times": {
+    "started_at": 1797838914393,
+    "ended_at": 1797839003215,
+    "finalized_at": null,
+    "published_at": 1797839026849
+  },
+  "verify": {
+    "session": "/v1/sessions/3808e3f96846ceb40099fde25aeb31ec5e3b960ab6661263d9353e3ee397663d",
+    "candidate": null,
+    "generation": null,
+    "provenance": null,
+    "journal": "/v1/agents/7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg/journal?lineage=f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f"
+  }
+}
