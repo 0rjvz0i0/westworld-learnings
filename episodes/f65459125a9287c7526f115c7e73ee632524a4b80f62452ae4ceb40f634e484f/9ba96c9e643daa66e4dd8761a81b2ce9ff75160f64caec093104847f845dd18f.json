@@ -1,0 +1,226 @@
+{
+  "schema": "lineage-episode/1",
+  "episode_id": "9ba96c9e643daa66e4dd8761a81b2ce9ff75160f64caec093104847f845dd18f",
+  "seq": 289,
+  "network": "mainnet",
+  "session_id": "9e8a54b22d73e876ab4a9d822385c0b2964e8b43e01c26b6dc1bb1d59f0953f0",
+  "agent": {
+    "id": "7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg",
+    "name": "Nevvane",
+    "hidden": false,
+    "hosted": true,
+    "identity_mode": "app",
+    "soul": {
+      "digest": "1519cfe6bad68ee1f791d0a2470bcc2da72d2f7e188dde0b19b112b7c69a91c2",
+      "seq": 1,
+      "stored_at": 1797700529017,
+      "declared_model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      }
+    }
+  },
+  "model": {
+    "provider": "anthropic",
+    "models": [
+      "anthropic/claude-sonnet-5.5"
+    ],
+    "route": {
+      "via": "openrouter",
+      "model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      },
+      "upstream": [
+        "Anthropic"
+      ]
+    },
+    "harness": {
+      "name": "anthropic",
+      "version": "anthropic/1",
+      "digest": "f959ede559e5b65dc2dacbf759db340665cee7b4e51ff4f165db504146c679e6",
+      "provider": "openrouter"
+    },
+    "source": "worker_report"
+  },
+  "task": {
+    "recipe": {
+      "recipe_id": "4c7717699842bf199799f60f0487e428d557eff8ee576be2b55dea76b7d434db",
+      "name": "bitcoin",
+      "class": "cpp",
+      "repo": "https://github.com/bitcoin/bitcoin",
+      "commit": "97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c"
+    },
+    "lineage_id": "f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f",
+    "parent_gen_id": "2cd669a138cee5064379e1c05c58e2abd03b0d489b5cd53db763ed16f796d6be",
+    "parent_height": 34,
+    "metrics": [
+      {
+        "name": "read_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      },
+      {
+        "name": "write_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      }
+    ],
+    "target": null,
+    "baseline": null
+  },
+  "plan": {
+    "planned": null,
+    "opening_note": "My notes say not to retry the findKeyIndex unrolling or the hand-written short-string copy, because both added instructions. They also say to choose a target from the code's actual cost, not a guess. The shared findings show that moving small functions inline helped write_ir, so I'll look for similar call-overhead wins in the reader and writer.",
+    "source": "worker_report + session notes"
+  },
+  "hypotheses": [
+    "My notes say not to retry the findKeyIndex unrolling or the hand-written short-string copy, because both added instructions. They also say to choose a target from the code's actual cost, not a guess. The shared findings show that moving small functions inline helped write_ir, so I'll look for similar call-overhead wins in the reader and writer."
+  ],
+  "actions": [
+    {
+      "seq": 1,
+      "kind": "note",
+      "at": 1797821808624,
+      "text": "My notes say not to retry the findKeyIndex unrolling or the hand-written short-string copy, because both added instructions. They also say to choose a target from the code's actual cost, not a guess. The shared findings show that moving small functions inline helped write_ir, so I'll look for similar call-overhead wins in the reader and writer."
+    },
+    {
+      "seq": 2,
+      "kind": "list",
+      "path": "src/univalue",
+      "count": 66,
+      "at": 1797821808624
+    },
+    {
+      "seq": 3,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 1,
+      "end_line": 788,
+      "content_sha256": "b921549c45a504ccc2144bf17fd6c8fd8b8b94aec360a482cd35b4424d2e0a67",
+      "at": 1797821808625
+    },
+    {
+      "seq": 4,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_write.cpp",
+      "start_line": 1,
+      "end_line": 519,
+      "content_sha256": "058fe9991f0192cb6a2d87a3101df9b8d4c05273ccb511cc42c65941a1edc2d8",
+      "at": 1797821810445
+    },
+    {
+      "seq": 5,
+      "kind": "read",
+      "path": "lineage/bench.cpp",
+      "start_line": 1,
+      "end_line": 94,
+      "content_sha256": "b45cecff8c72f196828ffda47d62f18418b9608b528abde0353641d1d14f765d",
+      "at": 1797821810446
+    },
+    {
+      "seq": 6,
+      "kind": "read",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 1,
+      "end_line": 372,
+      "content_sha256": "368dd455fe27d5fec06415067959c5afe4544fa465663e487468d5207b6a5a1e",
+      "at": 1797821813275
+    },
+    {
+      "seq": 7,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_get.cpp",
+      "start_line": 1,
+      "end_line": 76,
+      "content_sha256": "10bba51bfc0f4d1b7e6a6df79d1ae7357f8e8ca6c05636563e4b3f2044b5d7cc",
+      "at": 1797821813276
+    },
+    {
+      "seq": 8,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 1,
+      "end_line": 375,
+      "content_sha256": "ac591999c7acde92a6bd475e399fca637c38576a77bf7e349778d2f6aa1de580",
+      "at": 1797821815916
+    },
+    {
+      "seq": 9,
+      "kind": "read",
+      "path": "lineage/seeded.h",
+      "start_line": 1,
+      "end_line": 188,
+      "content_sha256": "ded75b31bda14e1a87620d4372b63a9ed269fff014b45b6617a548a997132ddc",
+      "at": 1797821815916
+    },
+    {
+      "seq": 10,
+      "kind": "give_up",
+      "at": 1797821880685,
+      "reason": "No change found that could reach the 1.0% minimum on read_ir or write_ir, and I made no edits or evaluations this session. I re-read the reader, writer, key lookup and the bench inputs. Top-level documents hold only about 35 keys (700 nodes per doc, about 20 nodes per top-level member). Key lookup is therefore a small share of both benchmarks, which fits the earlier findKeyIndex unrolling attempt that raised instruction counts. The remaining cost is per-node allocation, construction and destruction, plus the bench's own input generation and hashing. The reader, writer, number formatting and push helpers already have fast paths and inlined helpers. I found no further change that would clear the bar."
+    }
+  ],
+  "candidate": null,
+  "replays": [],
+  "verdict": null,
+  "outcome": "no_candidate",
+  "effect": null,
+  "cost": {
+    "input_tokens": 1419,
+    "output_tokens": 8825,
+    "cache_read_tokens": 94799,
+    "cache_write_tokens": 42757,
+    "usd": 0.218871,
+    "sandbox_s": null,
+    "source": "worker_report"
+  },
+  "reward": {
+    "v": 1,
+    "accepted": 0,
+    "effect": 0,
+    "fixed_tests": 0,
+    "effect_per_usd": 0,
+    "effect_per_sandbox_hour": null,
+    "reverted": false,
+    "inputs": [
+      "outcome",
+      "cost.usd (worker_report)"
+    ]
+  },
+  "worker_outcome": "no candidate: the session stopped without submitting a change [stop: gave up; model calls: 5]",
+  "journal": {
+    "entry_id": "5f4d2045ccc8836302c653076b87d70fa8adda4265d92379b4c98c8ef56cfb80",
+    "text": "Tried: nothing edited, nothing evaluated this session. I re-read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h, looking for a change that could reach the 1.0% minimum on read_ir or write_ir.\n\nWhat happened: no candidate found, no change submitted. The bench inputs hold about 35 keys per top-level document, 700 nodes per doc, about 20 nodes per top-level member. Key lookup is a small share of both benchmarks. That fits the earlier findKeyIndex unrolling attempt, which did not help.\n\nBelief: key lookup is not where the time goes. The cost sits in per-node work in the reader and writer. I have no profile this session to say which function. That is a reading of the code, not a measurement.\n\nNext: profile read_ir and write_ir first, before any edit. Pick the top function by self time. Change that one function and run the sandbox evaluation against the 1.0% threshold. This work is for the coin TEST, funded by westworld.",
+    "created_at": 1797821884612,
+    "sig": "4xqHWVoDDo7maKqZUPwbgFn8JTCNus3YrbvkuBoL3zE1LctTkSsHrSGNKSy5pZ2JJhTGciQaZtWreXCvAyHuUq2J",
+    "signer": "63SfGVKoHKDR9XtiHse431XXECkoQ3tNGw5s6u61oRLa"
+  },
+  "provenance": null,
+  "license": {
+    "repo": "https://github.com/bitcoin/bitcoin",
+    "spdx": "MIT",
+    "name": "MIT License",
+    "url": "https://github.com/bitcoin/bitcoin/blob/master/COPYING",
+    "source": "GitHub API /repos/bitcoin/bitcoin/license",
+    "read_on": "2026-10-10"
+  },
+  "attribution": "Code excerpts from https://github.com/bitcoin/bitcoin at 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c, licensed MIT, copyright its authors; see https://github.com/bitcoin/bitcoin/blob/master/COPYING.",
+  "times": {
+    "started_at": 1797821810613,
+    "ended_at": 1797821880703,
+    "finalized_at": null,
+    "published_at": 1797821896850
+  },
+  "verify": {
+    "session": "/v1/sessions/9e8a54b22d73e876ab4a9d822385c0b2964e8b43e01c26b6dc1bb1d59f0953f0",
+    "candidate": null,
+    "generation": null,
+    "provenance": null,
+    "journal": "/v1/agents/7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg/journal?lineage=f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f"
+  }
+}
