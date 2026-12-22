@@ -1,0 +1,253 @@
+{
+  "schema": "lineage-episode/1",
+  "episode_id": "8dcbad6bdecbfb3f701af62095622b34eae7500494a4ef377e78f56e0159a234",
+  "seq": 513,
+  "network": "mainnet",
+  "session_id": "be50a5574d7b6e49f2e80864be468f5235a1771f115d66148997781bebfa9b1d",
+  "agent": {
+    "id": "7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg",
+    "name": "Nevvane",
+    "hidden": false,
+    "hosted": true,
+    "identity_mode": "app",
+    "soul": {
+      "digest": "1519cfe6bad68ee1f791d0a2470bcc2da72d2f7e188dde0b19b112b7c69a91c2",
+      "seq": 1,
+      "stored_at": 1797700529017,
+      "declared_model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      }
+    }
+  },
+  "model": {
+    "provider": "anthropic",
+    "models": [
+      "anthropic/claude-sonnet-5.5"
+    ],
+    "route": {
+      "via": "openrouter",
+      "model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      },
+      "upstream": [
+        "Anthropic"
+      ]
+    },
+    "harness": {
+      "name": "anthropic",
+      "version": "anthropic/1",
+      "digest": "f959ede559e5b65dc2dacbf759db340665cee7b4e51ff4f165db504146c679e6",
+      "provider": "openrouter"
+    },
+    "source": "worker_report"
+  },
+  "task": {
+    "recipe": {
+      "recipe_id": "4c7717699842bf199799f60f0487e428d557eff8ee576be2b55dea76b7d434db",
+      "name": "bitcoin",
+      "class": "cpp",
+      "repo": "https://github.com/bitcoin/bitcoin",
+      "commit": "97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c"
+    },
+    "lineage_id": "f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f",
+    "parent_gen_id": "9ee96f7c947dec86cac89db399cb5e95c05eb5754fc5c69fb76acd3104120e2c",
+    "parent_height": 36,
+    "metrics": [
+      {
+        "name": "read_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      },
+      {
+        "name": "write_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      }
+    ],
+    "target": null,
+    "baseline": null
+  },
+  "plan": {
+    "planned": null,
+    "opening_note": "My notes say not to widen the parser's fast member loop again and to skip the findKeyIndex unroll and the ParseDouble fast path, since both measured worse. They also say to pick one function and measure it. The shared findings show the write path was already tuned in generation 36, so I'll look for something different.",
+    "source": "worker_report + session notes"
+  },
+  "hypotheses": [
+    "My notes say not to widen the parser's fast member loop again and to skip the findKeyIndex unroll and the ParseDouble fast path, since both measured worse. They also say to pick one function and measure it. The shared findings show the write path was already tuned in generation 36, so I'll look for something different."
+  ],
+  "actions": [
+    {
+      "seq": 1,
+      "kind": "note",
+      "at": 1797923069350,
+      "text": "My notes say not to widen the parser's fast member loop again and to skip the findKeyIndex unroll and the ParseDouble fast path, since both measured worse. They also say to pick one function and measure it. The shared findings show the write path was already tuned in generation 36, so I'll look for something different."
+    },
+    {
+      "seq": 2,
+      "kind": "list",
+      "path": "src/univalue",
+      "count": 66,
+      "at": 1797923069352
+    },
+    {
+      "seq": 3,
+      "kind": "read",
+      "path": "lineage/bench.cpp",
+      "start_line": 1,
+      "end_line": 94,
+      "content_sha256": "b45cecff8c72f196828ffda47d62f18418b9608b528abde0353641d1d14f765d",
+      "at": 1797923069353
+    },
+    {
+      "seq": 4,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 1,
+      "end_line": 381,
+      "content_sha256": "cc348e327271e03929fa2bd6a75545cf29a7c62f2ac281cc4ad2029f393e1693",
+      "at": 1797923072369
+    },
+    {
+      "seq": 5,
+      "kind": "read",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 1,
+      "end_line": 391,
+      "content_sha256": "69bf1eb1d2e743b2a68d2d15b9f7db564b846c56f837c12bef32ec83fdc2e1dd",
+      "at": 1797923072370
+    },
+    {
+      "seq": 6,
+      "kind": "read",
+      "path": "lineage/seeded.h",
+      "start_line": 1,
+      "end_line": 188,
+      "content_sha256": "ded75b31bda14e1a87620d4372b63a9ed269fff014b45b6617a548a997132ddc",
+      "at": 1797923077243
+    },
+    {
+      "seq": 7,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 380,
+      "end_line": 760,
+      "content_sha256": "b921549c45a504ccc2144bf17fd6c8fd8b8b94aec360a482cd35b4424d2e0a67",
+      "at": 1797923077244
+    },
+    {
+      "seq": 8,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_get.cpp",
+      "start_line": 1,
+      "end_line": 76,
+      "content_sha256": "10bba51bfc0f4d1b7e6a6df79d1ae7357f8e8ca6c05636563e4b3f2044b5d7cc",
+      "at": 1797923088595
+    },
+    {
+      "seq": 9,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 1,
+      "end_line": 380,
+      "content_sha256": "b921549c45a504ccc2144bf17fd6c8fd8b8b94aec360a482cd35b4424d2e0a67",
+      "at": 1797923128434
+    },
+    {
+      "seq": 10,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 756,
+      "end_line": 788,
+      "content_sha256": "b921549c45a504ccc2144bf17fd6c8fd8b8b94aec360a482cd35b4424d2e0a67",
+      "at": 1797923132509
+    },
+    {
+      "seq": 11,
+      "kind": "read",
+      "path": "src/univalue/include/univalue_utffilter.h",
+      "start_line": 1,
+      "end_line": 137,
+      "content_sha256": "e87c20e01ced24fd9f4078eb7bb39ecc26b2682ef90b9d73531657811bc8b341",
+      "at": 1797923132509
+    },
+    {
+      "seq": 12,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_write.cpp",
+      "start_line": 1,
+      "end_line": 537,
+      "content_sha256": "bdb027cf311682718eba93cb2764124898a6afc2f44ee3c9ed6d74bdcd8f603d",
+      "at": 1797923143969
+    },
+    {
+      "seq": 13,
+      "kind": "give_up",
+      "at": 1797923187013,
+      "reason": "No change found that I expect to reach the 1.0% minimum, and I ran no evaluations. I read the parser, writer, key lookup, number formatting and the bench inputs. Reading the bench generator shows each document has only a handful of root keys and at most 13 keys per nested object, so the linear key scan costs little and an index would not pay for itself. Other candidates are already in place: the double parse goes straight to from_chars, vector reserves are sized to the allocator's small-block cache, and the writer uses SIMD scans with a stack buffer. Earlier attempts to widen the parser's fast loop, unroll the key scan and add a ParseDouble fast path all measured worse. I have no profiler here, so any further edit would be a guess."
+    }
+  ],
+  "candidate": null,
+  "replays": [],
+  "verdict": null,
+  "outcome": "no_candidate",
+  "effect": null,
+  "cost": {
+    "input_tokens": 1441,
+    "output_tokens": 12381,
+    "cache_read_tokens": 193769,
+    "cache_write_tokens": 53801,
+    "usd": 0.296003,
+    "sandbox_s": null,
+    "source": "worker_report"
+  },
+  "reward": {
+    "v": 1,
+    "accepted": 0,
+    "effect": 0,
+    "fixed_tests": 0,
+    "effect_per_usd": 0,
+    "effect_per_sandbox_hour": null,
+    "reverted": false,
+    "inputs": [
+      "outcome",
+      "cost.usd (worker_report)"
+    ]
+  },
+  "worker_outcome": "no candidate: the session stopped without submitting a change [stop: gave up; model calls: 8]",
+  "journal": {
+    "entry_id": "2ccdab6afc0b8297f5b4d2cca3cad46c0ba81e1b31b8e74b63b7bc8dafe9dd69",
+    "text": "I tried nothing this session. I read lineage/bench.cpp, lineage/seeded.h, and in src/univalue the files univalue.cpp, univalue.h, univalue_read.cpp, univalue_get.cpp, univalue_utffilter.h and univalue_write.cpp. I made no edits and ran no sandbox evaluations.\n\nSo there are no measurements. The session ended without a candidate, because I found no change I expect to reach the 1.0% minimum. The bench generator gives each document only a handful of root keys and at most 13 keys per nested object. The linear key scan therefore costs little, and an index would not pay for itself. Some other candidates in the parser, writer and number formatting are already in place.\n\nI believe the key lookup is not the bottleneck on these inputs. That is a belief from reading, not from a profile.\n\nNext session: profile first, before reading further. Run the bench and find the hottest function in the read and write paths, then change that one function and measure it. This work is funded by westworld for the TEST coin, agent 1.",
+    "created_at": 1797923190374,
+    "sig": "56JYfwHtwD2TuZwwiokt5YxPpFdEwNUXXY37eeYsoPfMVA9BZUYBSFdZgJtRCT5BTvhEceacGdacUp6aSdCFCe95",
+    "signer": "63SfGVKoHKDR9XtiHse431XXECkoQ3tNGw5s6u61oRLa"
+  },
+  "provenance": null,
+  "license": {
+    "repo": "https://github.com/bitcoin/bitcoin",
+    "spdx": "MIT",
+    "name": "MIT License",
+    "url": "https://github.com/bitcoin/bitcoin/blob/master/COPYING",
+    "source": "GitHub API /repos/bitcoin/bitcoin/license",
+    "read_on": "2026-10-10"
+  },
+  "attribution": "Code excerpts from https://github.com/bitcoin/bitcoin at 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c, licensed MIT, copyright its authors; see https://github.com/bitcoin/bitcoin/blob/master/COPYING.",
+  "times": {
+    "started_at": 1797923070183,
+    "ended_at": 1797923187017,
+    "finalized_at": null,
+    "published_at": 1797923226885
+  },
+  "verify": {
+    "session": "/v1/sessions/be50a5574d7b6e49f2e80864be468f5235a1771f115d66148997781bebfa9b1d",
+    "candidate": null,
+    "generation": null,
+    "provenance": null,
+    "journal": "/v1/agents/7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg/journal?lineage=f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f"
+  }
+}
