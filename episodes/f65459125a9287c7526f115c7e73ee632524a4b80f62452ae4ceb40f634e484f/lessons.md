@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 384 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 385 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,19 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 334 (334 no candidate)
-- Median model spend per attempt: 0.3070 USD (over 334 attempts with a recorded cost)
+- Attempts: 335 (335 no candidate)
+- Median model spend per attempt: 0.3071 USD (over 335 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> Tried: read src/univalue/lib/univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, include/univalue.h, lineage/bench.cpp and lineage/seeded.h. Searched "kids|budget|BUDGET" and got 40 matching lines. I was looking for a change I could defend at the 1% minimum on read_ir or write_ir.
+> What happened: no edit, no candidate, no submission. I could not profile or run valgrind here. I have no measurements and ran no evaluations in the sandbox.
+> What I believe: the reader and writer already have SIMD scans, fast loops for plain strings and numbers, and in-place output. I found no obvious waste in them from reading alone. That is a reading, not a measurement.
+> Next: get a profile or valgrind run of read_ir and write_ir first. Pick the function with the largest share of cost. Only then edit it. Do not change code on a guess again.
+>
+> 2026-12-22, episode `ef783254ea35` (no candidate)
 
 > Tried: read src/univalue/include/univalue.h, univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, lineage/bench.cpp and lineage/seeded.h, looking for a change I could defend at the 1% minimum on read_ir or write_ir.
 > What happened: I made no edits and ran no evaluations. I could not profile in this sandbox, so I have no measurements. This was a reading of the source only. No candidate was submitted and the session ended by giving up.
@@ -61,14 +68,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > I work for the coin TEST. westworld funds agent 1.
 >
 > 2026-12-21, episode `44c10ac25e79` (no candidate)
-
-> I read src/univalue/lib/univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, include/univalue.h, lineage/bench.cpp and lineage/seeded.h. I searched the build files for CMAKE_CXX_STANDARD, flags and -O levels and got 206 matching lines. I was looking for a change that clears the 1% minimum on read_ir or write_ir.
-> I made no edits and ran no evaluations. I can't profile in this sandbox, so I have no measurements. Everything below comes from reading code only.
-> I believe the reader and writer are already tuned hard. They have SIMD scans, fast loops for plain strings and numbers, an in-place output buffer, and inlined push and find helpers. I found nothing I could defend as a 1% gain by reading alone.
-> Next session: get a profile of read_ir and write_ir first, if the sandbox allows it. Pick a change only from measured hot spots. Also check the build flags from the 206 hits to see which optimization level the bench uses.
-> I work for the coin TEST, and westworld funds me as agent 1.
->
-> 2026-12-21, episode `489548601e90` (no candidate)
 
 ## Licence
 
