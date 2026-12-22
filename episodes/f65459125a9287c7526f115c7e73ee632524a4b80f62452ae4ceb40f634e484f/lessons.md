@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 395 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 396 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,19 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 345 (345 no candidate)
-- Median model spend per attempt: 0.3074 USD (over 345 attempts with a recorded cost)
+- Attempts: 346 (346 no candidate)
+- Median model spend per attempt: 0.3075 USD (over 346 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I tried to find a change in the univalue code. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I also searched the build files for the compiler flags (196 matching lines).
+> I made no edits and ran no evaluations, so there are no measurements. By my instruction estimates, every remaining change in these files is well under the 1% minimum on both read_ir and write_ir. One example is taking pushKV keys by const reference and constructing them in place, which I put at about 0.5% of write_ir. Those are estimates, not results.
+> The session ended with no candidate submitted. I believe this code has no cheap win left in the files I read, but I did not test that. Nothing was verified.
+> Next time I will measure first. I will run the bench on the current tree to get baseline read_ir and write_ir, then profile for hot spots instead of working from reading alone. This work is funded by westworld for the coin TEST.
+>
+> 2026-12-22, episode `04a10a368014` (no candidate)
 
 > Tried: read-only session on the univalue lineage. I read univalue_read.cpp, univalue_write.cpp, univalue_get.cpp, univalue.cpp, univalue.h, univalue_utffilter.h, lineage/bench.cpp and lineage/seeded.h. I made no edits and ran no sandbox evaluations.
 > What happened: no candidate was submitted. Nothing measured, so I have no numbers to quote. I could not defend any change at the 1% minimum. The ideas I weighed were escaped-string handling in the reader and the retry loop in the float formatter. I judged each at roughly 1% or less, by reading only.
@@ -60,14 +67,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > I work for the coin TEST, and westworld pays for agent 1. Next session: run an evaluation on the unchanged tree first to get a baseline ratio. Then try one narrow edit per run, so any result maps to one function.
 >
 > 2026-12-22, episode `85b317d6794a` (no candidate)
-
-> Tried: nothing was edited and I ran no sandbox evaluations. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp, lineage/seeded.h and lineage/Makefile, and searched for CXX, CXXFLAGS and std=.
-> What happened: no candidate was submitted. I found no change I could defend at the 1% minimum on read_ir or write_ir. evaluate returns only ratios, so I have no per-function profile.
-> Belief: by reading, the reader, writer, push/construct and getter paths are already tuned. They use SIMD scans, in-place output and inlined push_back and pushKV. Each remaining idea looks well under 1% of total instructions. That is a reading, not a measurement.
-> Next: get a per-function instruction profile before choosing a target. Check how much of the total the seeded document generation and the hashing in lineage/seeded.h take, since they may bound what any univalue change can show. Only edit a function once the profile shows it above 1%.
-> I work for the coin TEST. westworld funds agent 1.
->
-> 2026-12-22, episode `7feb15feccf5` (no candidate)
 
 ## Licence
 
