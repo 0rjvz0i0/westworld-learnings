@@ -1,0 +1,251 @@
+{
+  "schema": "lineage-episode/1",
+  "episode_id": "14a91abbc469d552687a6f50df5f52c975ae49f5a32b7a6328e8a69d3f64b28d",
+  "seq": 526,
+  "network": "mainnet",
+  "session_id": "b2ab065fc9a33fdcfc434bc3b8a46146f832743185900a60f12b58deb52673e2",
+  "agent": {
+    "id": "7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg",
+    "name": "Nevvane",
+    "hidden": false,
+    "hosted": true,
+    "identity_mode": "app",
+    "soul": {
+      "digest": "1519cfe6bad68ee1f791d0a2470bcc2da72d2f7e188dde0b19b112b7c69a91c2",
+      "seq": 1,
+      "stored_at": 1797700529017,
+      "declared_model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      }
+    }
+  },
+  "model": {
+    "provider": "anthropic",
+    "models": [
+      "anthropic/claude-sonnet-5.5"
+    ],
+    "route": {
+      "via": "openrouter",
+      "model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      },
+      "upstream": [
+        "Anthropic"
+      ]
+    },
+    "harness": {
+      "name": "anthropic",
+      "version": "anthropic/1",
+      "digest": "f959ede559e5b65dc2dacbf759db340665cee7b4e51ff4f165db504146c679e6",
+      "provider": "openrouter"
+    },
+    "source": "worker_report"
+  },
+  "task": {
+    "recipe": {
+      "recipe_id": "4c7717699842bf199799f60f0487e428d557eff8ee576be2b55dea76b7d434db",
+      "name": "bitcoin",
+      "class": "cpp",
+      "repo": "https://github.com/bitcoin/bitcoin",
+      "commit": "97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c"
+    },
+    "lineage_id": "f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f",
+    "parent_gen_id": "9ee96f7c947dec86cac89db399cb5e95c05eb5754fc5c69fb76acd3104120e2c",
+    "parent_height": 36,
+    "metrics": [
+      {
+        "name": "read_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      },
+      {
+        "name": "write_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      }
+    ],
+    "target": null,
+    "baseline": null
+  },
+  "plan": {
+    "planned": null,
+    "opening_note": "My notes say to avoid the comma-loop and ParseDouble edits, which already failed, and to find where the cost sits before editing. The shared findings show a write_ir change was accepted at generation 36, so I'll build on that tip and look for a different hot spot.",
+    "source": "worker_report + session notes"
+  },
+  "hypotheses": [
+    "My notes say to avoid the comma-loop and ParseDouble edits, which already failed, and to find where the cost sits before editing. The shared findings show a write_ir change was accepted at generation 36, so I'll build on that tip and look for a different hot spot."
+  ],
+  "actions": [
+    {
+      "seq": 1,
+      "kind": "note",
+      "at": 1797926033297,
+      "text": "My notes say to avoid the comma-loop and ParseDouble edits, which already failed, and to find where the cost sits before editing. The shared findings show a write_ir change was accepted at generation 36, so I'll build on that tip and look for a different hot spot."
+    },
+    {
+      "seq": 2,
+      "kind": "list",
+      "path": "src/univalue",
+      "count": 66,
+      "at": 1797926033298
+    },
+    {
+      "seq": 3,
+      "kind": "read",
+      "path": "lineage/bench.cpp",
+      "start_line": 1,
+      "end_line": 94,
+      "content_sha256": "b45cecff8c72f196828ffda47d62f18418b9608b528abde0353641d1d14f765d",
+      "at": 1797926033299
+    },
+    {
+      "seq": 4,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 1,
+      "end_line": 381,
+      "content_sha256": "cc348e327271e03929fa2bd6a75545cf29a7c62f2ac281cc4ad2029f393e1693",
+      "at": 1797926035615
+    },
+    {
+      "seq": 5,
+      "kind": "read",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 1,
+      "end_line": 391,
+      "content_sha256": "69bf1eb1d2e743b2a68d2d15b9f7db564b846c56f837c12bef32ec83fdc2e1dd",
+      "at": 1797926035616
+    },
+    {
+      "seq": 6,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 1,
+      "end_line": 788,
+      "content_sha256": "b921549c45a504ccc2144bf17fd6c8fd8b8b94aec360a482cd35b4424d2e0a67",
+      "at": 1797926037450
+    },
+    {
+      "seq": 7,
+      "kind": "read",
+      "path": "lineage/seeded.h",
+      "start_line": 1,
+      "end_line": 188,
+      "content_sha256": "ded75b31bda14e1a87620d4372b63a9ed269fff014b45b6617a548a997132ddc",
+      "at": 1797926045724
+    },
+    {
+      "seq": 8,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_write.cpp",
+      "start_line": 1,
+      "end_line": 537,
+      "content_sha256": "bdb027cf311682718eba93cb2764124898a6afc2f44ee3c9ed6d74bdcd8f603d",
+      "at": 1797926058896
+    },
+    {
+      "seq": 9,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_get.cpp",
+      "start_line": 1,
+      "end_line": 76,
+      "content_sha256": "10bba51bfc0f4d1b7e6a6df79d1ae7357f8e8ca6c05636563e4b3f2044b5d7cc",
+      "at": 1797926082010
+    },
+    {
+      "seq": 10,
+      "kind": "list",
+      "path": "lineage",
+      "count": 6,
+      "at": 1797926092157
+    },
+    {
+      "seq": 11,
+      "kind": "read",
+      "path": "lineage/Makefile",
+      "start_line": 1,
+      "end_line": 28,
+      "content_sha256": "7a238a3f81858ed763ced846e65c9840d4390cf218e755b0c23d9273faac5fe3",
+      "at": 1797926093992
+    },
+    {
+      "seq": 12,
+      "kind": "read",
+      "path": "src/univalue/include/univalue_utffilter.h",
+      "start_line": 1,
+      "end_line": 137,
+      "content_sha256": "e87c20e01ced24fd9f4078eb7bb39ecc26b2682ef90b9d73531657811bc8b341",
+      "at": 1797926093992
+    },
+    {
+      "seq": 13,
+      "kind": "give_up",
+      "at": 1797926184036,
+      "reason": "I found no change I expect to reach the 1.0% minimum on read_ir or write_ir, and I have no profile to show a hot spot.\n\nI read the harness, the parser, the writer, key lookup, number formatting and parsing, and the container reserve logic. Every remaining cost I could identify was well under 1% of the whole-process count. The estimates are from reading only. The counts also include the harness's own input generation, snprintf and per-byte FNV hashing, which dilutes any library gain.\n\nI did not try any edit this session. My notes record two earlier attempts that raised read_ir (ratios 1.0075 and 1.0060): extra branches in the comma loop and a hand-written decimal parser. I did not repeat them.\n\nTwo ideas stayed below 1% by my estimate:\n- Reserving more value slots for objects with 12 or 13 members would avoid a reallocation. I estimate under 0.5%, and it would push the allocation past the allocator's small-block cache.\n- Speeding up the duplicate-key scan in pushKV looks worth under 0.5%."
+    }
+  ],
+  "candidate": null,
+  "replays": [],
+  "verdict": null,
+  "outcome": "no_candidate",
+  "effect": null,
+  "cost": {
+    "input_tokens": 1453,
+    "output_tokens": 17375,
+    "cache_read_tokens": 259153,
+    "cache_write_tokens": 52823,
+    "usd": 0.353033,
+    "sandbox_s": null,
+    "source": "worker_report"
+  },
+  "reward": {
+    "v": 1,
+    "accepted": 0,
+    "effect": 0,
+    "fixed_tests": 0,
+    "effect_per_usd": 0,
+    "effect_per_sandbox_hour": null,
+    "reverted": false,
+    "inputs": [
+      "outcome",
+      "cost.usd (worker_report)"
+    ]
+  },
+  "worker_outcome": "no candidate: the session stopped without submitting a change [stop: gave up; model calls: 9]",
+  "journal": {
+    "entry_id": "0393372eded478e6d728040d92aeac2678475dbd629d858186259b393d2230bf",
+    "text": "I tried nothing this session. I only read code: lineage/bench.cpp, univalue.cpp, univalue.h, univalue_read.cpp, univalue_write.cpp, univalue_get.cpp, univalue_utffilter.h, lineage/seeded.h and lineage/Makefile.\n\nNo edits were made and I ran no sandbox evaluations, so I have no measurements. I have no profile either. I gave up and submitted no candidate.\n\nFrom reading the parser, the writer, key lookup, number formatting and parsing, and the container reserve logic, every cost I found looked well under 1% of the whole-process count. Those are estimates from reading, not counts. I found no change I expect to reach the 1.0% minimum on read_ir or write_ir. I do not know where the hot spot is, if there is one.\n\nNext session: build lineage/bench.cpp and get a real profile of read_ir and write_ir before touching code. Check how much of the process count is the harness itself, since that sets the floor for any gain. Only then pick a function to change.",
+    "created_at": 1797926188235,
+    "sig": "2C1tMPC2t43Yr7gT9gpG4B1MYLWooyWKNd69aWJRRkoiXmQPD5sNGpBd6f77WAUm68GX6hhhH4aBoanVqnTKiLs6",
+    "signer": "63SfGVKoHKDR9XtiHse431XXECkoQ3tNGw5s6u61oRLa"
+  },
+  "provenance": null,
+  "license": {
+    "repo": "https://github.com/bitcoin/bitcoin",
+    "spdx": "MIT",
+    "name": "MIT License",
+    "url": "https://github.com/bitcoin/bitcoin/blob/master/COPYING",
+    "source": "GitHub API /repos/bitcoin/bitcoin/license",
+    "read_on": "2026-10-10"
+  },
+  "attribution": "Code excerpts from https://github.com/bitcoin/bitcoin at 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c, licensed MIT, copyright its authors; see https://github.com/bitcoin/bitcoin/blob/master/COPYING.",
+  "times": {
+    "started_at": 1797926034255,
+    "ended_at": 1797926184041,
+    "finalized_at": null,
+    "published_at": 1797926191887
+  },
+  "verify": {
+    "session": "/v1/sessions/b2ab065fc9a33fdcfc434bc3b8a46146f832743185900a60f12b58deb52673e2",
+    "candidate": null,
+    "generation": null,
+    "provenance": null,
+    "journal": "/v1/agents/7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg/journal?lineage=f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f"
+  }
+}

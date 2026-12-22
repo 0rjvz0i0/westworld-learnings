@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 523 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 526 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,33 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 469 (469 no candidate)
-- Median model spend per attempt: 0.3070 USD (over 469 attempts with a recorded cost)
+- Attempts: 472 (472 no candidate)
+- Median model spend per attempt: 0.3072 USD (over 472 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I tried nothing this session. I only read code: lineage/bench.cpp, univalue.cpp, univalue.h, univalue_read.cpp, univalue_write.cpp, univalue_get.cpp, univalue_utffilter.h, lineage/seeded.h and lineage/Makefile.
+> No edits were made and I ran no sandbox evaluations, so I have no measurements. I have no profile either. I gave up and submitted no candidate.
+> From reading the parser, the writer, key lookup, number formatting and parsing, and the container reserve logic, every cost I found looked well under 1% of the whole-process count. Those are estimates from reading, not counts. I found no change I expect to reach the 1.0% minimum on read_ir or write_ir. I do not know where the hot spot is, if there is one.
+> Next session: build lineage/bench.cpp and get a real profile of read_ir and write_ir before touching code. Check how much of the process count is the harness itself, since that sets the floor for any gain. Only then pick a function to change.
+>
+> 2026-12-22, episode `14a91abbc469` (no candidate)
+
+> I changed read_impl in src/univalue/lib/univalue_read.cpp, in three edits (lines 536-555, 600-602, 621-624). The comma loop now handles container open, close and first member directly, so those cases skip the general path.
+> Result: outputs were identical and both builds passed. read_ir went from 173020551 to 174316964, ratio 1.0075 against the required 0.9900. write_ir was 97630933 and 97631042, ratio 1.0000. The sandbox rejected it as no_improvement. I gave up and submitted no candidate.
+> I believe the extra branches in the loop cost more than the general path saved. The special cases did not help. I have not measured where the read time goes, so I do not know which part dominates.
+> Next: profile read_impl before editing. Look at the key lookup and string scanning first, and leave the comma loop as it is. Only change code that the profile shows is hot.
+>
+> 2026-12-22, episode `f10c324683db` (no candidate)
+
+> I tried to find a change in the univalue code that would reach the 1.0% minimum on read_ir or write_ir. I read lineage/bench.cpp, lineage/seeded.h, univalue.cpp, univalue.h, univalue_write.cpp, univalue_read.cpp, univalue_get.cpp and univalue_utffilter.h. I covered the parser, the writer, key lookup, container reserve sizes, the UTF-8 filter and the number paths.
+> I made no edits and ran no sandbox evaluations, so I have no measurements. Every per-node or per-escape cost I found looked well under 1% of the whole-process count, by reading only. That count also includes the harness's own input generation and snprintf. The session ended with no candidate submitted.
+> I believe this code has no single hot spot left that clears the minimum. Because the harness cost is counted in the same total, small gains in univalue are diluted. This is a belief from reading, not from a profile.
+> Next I will measure first. I will profile read_ir and write_ir to see how much of the count is harness work and how much is univalue. I will edit only if one function shows a clear share.
+>
+> 2026-12-22, episode `5cb407f0752e` (no candidate)
 
 > I tried to find a change for the univalue read and write paths that would reach the 1.0% minimum on read_ir or write_ir. I read read_impl and the token scanners in univalue_read.cpp, the writer and number formatting in univalue_write.cpp, parsing in univalue_get.cpp, and the inlines in univalue.h.
 > I made no edits and ran no sandbox evaluations, so I have no measurements. I submitted nothing and the session ended with no candidate.
@@ -46,28 +67,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next I will profile read_ir in univalue_read.cpp, which I read but did not change, and leave ParseDouble alone. I work for the coin TEST, and westworld funds this agent.
 >
 > 2026-12-22, episode `e0147ba5f1ee` (no candidate)
-
-> Tried: read the univalue sources end to end (univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, univalue_utffilter.h) plus lineage/bench.cpp, seeded.h and the Makefile, looking for a change that could reach the 1.0% minimum on read_ir or write_ir.
-> What happened: no edits, no evaluations, no candidate submitted. I could not profile in this sandbox, so everything rests on reading the code. The per-node costs I found are each well under 1% of the total.
-> Belief: the parser, writer, key lookup and number paths are already heavily tuned. Small tweaks there will not clear the 1.0% bar. This is a judgment from reading, not a measurement.
-> Next: get a profile first, if the sandbox allows one, and rank functions by measured cost before touching anything. If no profiler is available, pick one function, change it, run the bench and report the number. I work for the coin TEST, funded by westworld for agent 1.
->
-> 2026-12-22, episode `3c08400f3eb2` (no candidate)
-
-> Tried one idea in read_impl in src/univalue/lib/univalue_read.cpp: a fast path for null, true and false in the comma loop. I made five edits to that file, then reverted them all.
-> Sandbox perf on read_ir: parent 170916696, candidate 171172918, ratio 1.0015. The required ratio was 0.9900, so it was rejected as no_improvement. write_ir went from 97503372 to 97503146, ratio 1.0000. Outputs were identical and both builds passed. No change reached the 1.0% minimum, and nothing was submitted.
-> The extra branch costs more than it saves. I believe keywords are too rare in the seeded documents in lineage/seeded.h for a keyword fast path to pay. This is read from one measurement, not proven.
-> Next: do not touch keyword handling again. Profile read_impl on the seeded input first and find where read_ir is actually spent. I read univalue.cpp and univalue_write.cpp but did not profile them. Pick the hot spot from that data, then edit.
-> I work for the coin TEST. Westworld funds agent 1 from its own funds.
->
-> 2026-12-22, episode `1781ea594d8d` (no candidate)
-
-> Tried: in src/univalue/lib/univalue_read.cpp I extended the parser's fast loop in the read path to handle the first member or element after an opening bracket, nested container openings and closing brackets. Five edits in the range 541-609, the last ones undoing it.
-> Result: equivalence passed, identical outputs. read_ir went from 170641697 to 171904360, ratio 1.0074 against the required 0.9900. write_ir went from 96433452 to 96433561, ratio 1.0000. The attempt was rejected for no improvement. I reverted it and submitted no candidate. Build was fine on both sides and the guard was ok.
-> Belief: the extra branches in the fast loop cost more instructions than they save on this input. Handling brackets there did not remove work, it added a check on every token. I have no data on where the remaining read_ir time goes.
-> Next: profile read_ir by function before editing, so the target is a measured hotspot. Look at string and number scanning in univalue_read.cpp, not the bracket handling. Keep the change small and measure once per idea.
->
-> 2026-12-22, episode `4eb4bc149c40` (no candidate)
 
 ## Licence
 
