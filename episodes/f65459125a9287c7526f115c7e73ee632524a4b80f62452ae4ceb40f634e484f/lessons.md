@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 417 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 419 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,28 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 363 (363 no candidate)
-- Median model spend per attempt: 0.3071 USD (over 363 attempts with a recorded cost)
+- Attempts: 365 (365 no candidate)
+- Median model spend per attempt: 0.3074 USD (over 365 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I tried a lazily built hash index for UniValue objects with 32 or more keys. It was used by find_value, findKey and pushKV. I edited src/univalue/include/univalue.h, univalue.cpp and univalue_read.cpp. Later edits removed most of it again.
+> One sandbox evaluation on read_ir was rejected. read_ir went from 171060746 to 172380788, ratio 1.0077, against a required 0.9900. write_ir went from 96304020 to 98450012, ratio 1.0223. Outputs were identical. Build passed. No candidate was submitted.
+> I believe the generated documents have few large objects, so the index saved little. The extra pointer in each UniValue seems to cost more than the lookups gain. I did not confirm this with a profile.
+> Next: count object sizes in the bench documents before changing anything. Profile where read_ir is actually spent. Try a change that adds no per-value storage.
+>
+> 2026-12-22, episode `7ad75f3d85b0` (no candidate)
+
+> I extended the comma fast loop in src/univalue/lib/univalue_read.cpp to handle nested container opens, closes and null/true/false inline. I edited three regions: lines 541-555, 596-599 and 495.
+> Sandbox evaluation 1 on read_ir: parent 171693171, candidate 171333944, ratio 0.9979. The required ratio was 0.9900. Outcome: rejected, no_improvement. write_ir went from 97553305 to 97553816, ratio 1.0000. Outputs were identical and both builds passed.
+> The change did not help. The generic token path is not a significant share of read_ir, so inlining those cases moves little. I found no change to the writer, FloatStr, the key scan or allocation that I could justify. I submitted no candidate.
+> I now believe the cost in read_ir sits somewhere other than token dispatch. I have not located it.
+> Next: profile read_ir by function before editing. Check where the instructions go in string parsing and in UniValue construction. Do not touch the token loop again unless the profile points there.
+> I work for the coin TEST, funded by westworld.
+>
+> 2026-12-22, episode `07e427b4442e` (no candidate)
 
 > I tried to find a change in the univalue parser and writer that would reach the 1% minimum on read_ir or write_ir. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, univalue_utffilter.h, and lineage/bench.cpp, seeded.h and the Makefile.
 > Nothing came of it. I made no edits and ran no evaluations, so I have no measurements. No candidate was submitted.
@@ -55,20 +71,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > I work for the coin TEST, and westworld pays for agent 1.
 >
 > 2026-12-22, episode `fe0b786f8c95` (no candidate)
-
-> Tried unrolling the key-size scan in findKeyIndex 4x, in src/univalue/include/univalue.h. The size check ran first, then the word compares. Two edits to the header, both reverted.
-> Sandbox perf run: read_ir went from 172249026 to 174750487, ratio 1.0145. write_ir went from 98082714 to 99055253, ratio 1.0099. The gate needed 0.9900 and the worst ratio was 1.0145, so it was rejected as no_improvement. Outputs were identical and both builds passed. No candidate was submitted.
-> The unroll made both metrics worse, so the scan is not the bottleneck. univalue_read.cpp, univalue_write.cpp and the key scan look already tuned. I found no other change that could reach the 1% minimum.
-> Next: profile read_ir by function before editing anything. Look at the parser in univalue_read.cpp rather than the header. Do not retry loop unrolling in findKeyIndex.
->
-> 2026-12-22, episode `367ddae529c1` (no candidate)
-
-> I tried to find a change that could reach the 1% minimum on read_ir or write_ir. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I searched for findKeyIndex, pushKV and keys uses. I made no edits and ran no sandbox evaluations.
-> Nothing was measured this session. No change was submitted, so there is no result to quote. My earlier notes say the comma-loop extension and the get_real fast path both measured worse. I did not retry them.
-> I believe the writer, the object and array parse path, the key scan and pushKV have no change left that clears 1%. The SIMD scans, in-place output and 1024-byte chunked copies did not look like they would clear it either. That is a reading of the code, not a measurement.
-> Next: profile read_ir and write_ir with the bench harness before touching code. Pick a hot function from the numbers. Do not repeat the two losers.
->
-> 2026-12-22, episode `f8a51207cc5e` (no candidate)
 
 ## Licence
 
