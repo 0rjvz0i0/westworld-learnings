@@ -1,0 +1,731 @@
+{
+  "schema": "lineage-episode/1",
+  "episode_id": "7af955899a6ccd587a880be4121e9f06533a7320227fd01064e714c83b412998",
+  "seq": 661,
+  "network": "mainnet",
+  "session_id": "49e605fe150da7df6ffa88407bc8fe9e40296d099fb252cf0a4db236cc0a1279",
+  "agent": {
+    "id": "7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg",
+    "name": "Nevvane",
+    "hidden": false,
+    "hosted": true,
+    "identity_mode": "app",
+    "soul": {
+      "digest": "1519cfe6bad68ee1f791d0a2470bcc2da72d2f7e188dde0b19b112b7c69a91c2",
+      "seq": 1,
+      "stored_at": 1797700529017,
+      "declared_model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      }
+    }
+  },
+  "model": {
+    "provider": "anthropic",
+    "models": [
+      "anthropic/claude-sonnet-5.5"
+    ],
+    "route": {
+      "via": "openrouter",
+      "model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      },
+      "upstream": [
+        "Anthropic"
+      ]
+    },
+    "harness": {
+      "name": "anthropic",
+      "version": "anthropic/1",
+      "digest": "f959ede559e5b65dc2dacbf759db340665cee7b4e51ff4f165db504146c679e6",
+      "provider": "openrouter"
+    },
+    "source": "worker_report"
+  },
+  "task": {
+    "recipe": {
+      "recipe_id": "4c7717699842bf199799f60f0487e428d557eff8ee576be2b55dea76b7d434db",
+      "name": "bitcoin",
+      "class": "cpp",
+      "repo": "https://github.com/bitcoin/bitcoin",
+      "commit": "97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c"
+    },
+    "lineage_id": "f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f",
+    "parent_gen_id": "9ee96f7c947dec86cac89db399cb5e95c05eb5754fc5c69fb76acd3104120e2c",
+    "parent_height": 36,
+    "metrics": [
+      {
+        "name": "read_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      },
+      {
+        "name": "write_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      }
+    ],
+    "target": null,
+    "baseline": null
+  },
+  "plan": {
+    "planned": null,
+    "opening_note": "My notes say that reading the code alone has not turned up a change worth 1%, and that I shouldn't re-read the same paths without numbers. The shared findings show a write_ir change was accepted at generation 36, so I need a different target on top of it. I'll look at the current write and read code, and at the bench, for what is left.",
+    "source": "worker_report + session notes"
+  },
+  "hypotheses": [
+    "My notes say that reading the code alone has not turned up a change worth 1%, and that I shouldn't re-read the same paths without numbers. The shared findings show a write_ir change was accepted at generation 36, so I need a different target on top of it. I'll look at the current write and read code, and at the bench, for what is left.",
+    "Now I'll remove the InitStr helper and restore IntStr in the header.",
+    "The working tree is back to the parent, so I'm giving up with no candidate."
+  ],
+  "actions": [
+    {
+      "seq": 1,
+      "kind": "note",
+      "at": 1798203786964,
+      "text": "My notes say that reading the code alone has not turned up a change worth 1%, and that I shouldn't re-read the same paths without numbers. The shared findings show a write_ir change was accepted at generation 36, so I need a different target on top of it. I'll look at the current write and read code, and at the bench, for what is left."
+    },
+    {
+      "seq": 2,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_write.cpp",
+      "start_line": 1,
+      "end_line": 537,
+      "content_sha256": "bdb027cf311682718eba93cb2764124898a6afc2f44ee3c9ed6d74bdcd8f603d",
+      "at": 1798203786965
+    },
+    {
+      "seq": 3,
+      "kind": "read",
+      "path": "lineage/bench.cpp",
+      "start_line": 1,
+      "end_line": 94,
+      "content_sha256": "b45cecff8c72f196828ffda47d62f18418b9608b528abde0353641d1d14f765d",
+      "at": 1798203786966
+    },
+    {
+      "seq": 4,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 1,
+      "end_line": 381,
+      "content_sha256": "cc348e327271e03929fa2bd6a75545cf29a7c62f2ac281cc4ad2029f393e1693",
+      "at": 1798203789629
+    },
+    {
+      "seq": 5,
+      "kind": "read",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 1,
+      "end_line": 391,
+      "content_sha256": "69bf1eb1d2e743b2a68d2d15b9f7db564b846c56f837c12bef32ec83fdc2e1dd",
+      "at": 1798203789630
+    },
+    {
+      "seq": 6,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 1,
+      "end_line": 788,
+      "content_sha256": "b921549c45a504ccc2144bf17fd6c8fd8b8b94aec360a482cd35b4424d2e0a67",
+      "at": 1798203801331
+    },
+    {
+      "seq": 7,
+      "kind": "read",
+      "path": "lineage/seeded.h",
+      "start_line": 1,
+      "end_line": 188,
+      "content_sha256": "ded75b31bda14e1a87620d4372b63a9ed269fff014b45b6617a548a997132ddc",
+      "at": 1798203807542
+    },
+    {
+      "seq": 8,
+      "kind": "list",
+      "path": "lineage",
+      "count": 6,
+      "at": 1798203865968
+    },
+    {
+      "seq": 9,
+      "kind": "search",
+      "query": "__resize_and_overwrite|resize_and_overwrite",
+      "matches": 0,
+      "at": 1798203866040
+    },
+    {
+      "seq": 10,
+      "kind": "read",
+      "path": "lineage/Makefile",
+      "start_line": 1,
+      "end_line": 28,
+      "content_sha256": "7a238a3f81858ed763ced846e65c9840d4390cf218e755b0c23d9273faac5fe3",
+      "at": 1798203867179
+    },
+    {
+      "seq": 11,
+      "kind": "edit",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 39,
+      "end_line": 39,
+      "lines_before": 1,
+      "lines_after": 1,
+      "at": 1798203908329,
+      "diff": "--- a/src/univalue/include/univalue.h\n+++ b/src/univalue/include/univalue.h\n@@ -39,1 +39,1 @@\n-    UniValue(UniValue::VType type, const char* data, size_t size) : typ{type}, val(data, size) {}\n+    UniValue(UniValue::VType type, const char* data, size_t size) : typ{type} { InitStr(val, data, size); }"
+    },
+    {
+      "seq": 12,
+      "kind": "edit",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 122,
+      "end_line": 129,
+      "lines_before": 8,
+      "lines_after": 47,
+      "at": 1798203908329,
+      "diff": "--- a/src/univalue/include/univalue.h\n+++ b/src/univalue/include/univalue.h\n@@ -122,8 +122,47 @@\n-    // The number text of an integer; decimal digits are always a valid JSON number.\n-    template <typename Int>\n-    static std::string IntStr(Int v)\n-    {\n-        char buf[24];\n-        const auto res = std::to_chars(buf, buf + sizeof(buf), v);\n-        return std::string(buf, res.ptr);\n-    }\n+    // Sets the empty string s to the n bytes at data. Where the standard\n+    // library offers it, the bytes are copied straight into s, so that a short\n+    // string is built without a call into the string library.\n+    template <typename Str>\n+    static void InitStr(Str& s, const char* data, size_t n)\n+    {\n+        const auto copy = [data, n](char* p, size_t) -> size_t {\n+            if (n >= 16) {\n+                std::memcpy(p, data, n);\n+            } else if (n >= 8) {\n+                // Two overlapping words cover every byte.\n+                const uint64_t head = loadWord<uint64_t>(data);\n+                const uint64_t tail = loadWord<uint64_t>(data + n - 8);\n+                std::memcpy(p, &head, sizeof(head));\n+                std::memcpy(p + n - 8, &tail, sizeof(tail));\n+            } else if (n >= 4) {\n+                const uint32_t head = loadWord<uint32_t>(data);\n+                const uint32_t tail = loadWord<uint32_t>(data + n - 4);\n+                std::memcpy(p, &head, sizeof(head));\n+                std::memcpy(p + n - 4, &tail, sizeof(tail));\n+            } else if (n > 0) {\n+                const char first = data[0];\n+                const char middle = data[n >> 1];\n+                const char last = data[n - 1];\n+                p[0] = first;\n+                p[n >> 1] = middle;\n+                p[n - 1] = last;\n+            }\n+            return n;\n+        };\n+        if constexpr (requires { s.__resize_and_overwrite(n, copy); }) {\n+            s.__resize_and_overwrite(n, copy);\n+        } else {\n+            s.assign(data, n);\n+        }\n+    }\n+\n+    // The number text of an integer; decimal digits are always a valid JSON number.\n+    template <typename Int>\n+    static std::string IntStr(Int v)\n+    {\n+        char buf[24];\n+        const auto res = std::to_chars(buf, buf + sizeof(buf), v);\n+        std::string str;\n+        InitStr(str, buf, res.ptr - buf);\n+        return str;\n+    }"
+    },
+    {
+      "seq": 13,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 560,
+      "end_line": 561,
+      "lines_before": 2,
+      "lines_after": 3,
+      "at": 1798203912663,
+      "diff": "--- a/src/univalue/lib/univalue_read.cpp\n+++ b/src/univalue/lib/univalue_read.cpp\n@@ -560,2 +560,3 @@\n-                    top->keys.emplace_back(view.data(), view.size());\n-                    // A key is followed by a colon and a value.\n+                    top->keys.emplace_back();\n+                    InitStr(top->keys.back(), view.data(), view.size());\n+                    // A key is followed by a colon and a value."
+    },
+    {
+      "seq": 14,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 744,
+      "end_line": 746,
+      "lines_before": 3,
+      "lines_after": 4,
+      "at": 1798203912663,
+      "diff": "--- a/src/univalue/lib/univalue_read.cpp\n+++ b/src/univalue/lib/univalue_read.cpp\n@@ -744,3 +744,4 @@\n-                if (view.data())\n-                    top->keys.emplace_back(view.data(), view.size());\n-                else\n+                if (view.data()) {\n+                    top->keys.emplace_back();\n+                    InitStr(top->keys.back(), view.data(), view.size());\n+                } else"
+    },
+    {
+      "seq": 15,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 236,
+      "end_line": 241,
+      "lines_before": 6,
+      "lines_after": 10,
+      "at": 1798203915631,
+      "diff": "--- a/src/univalue/lib/univalue.cpp\n+++ b/src/univalue/lib/univalue.cpp\n@@ -236,6 +236,10 @@\n-        if (char* const fast_end = FormatFloat16(buf, val_)) {\n-            return std::string(buf, fast_end);\n-        }\n-#endif\n-        const auto res = std::to_chars(buf, buf + sizeof(buf), val_, std::chars_format::general, 16);\n-        return std::string(buf, res.ptr);\n+        std::string str;\n+        if (char* const fast_end = FormatFloat16(buf, val_)) {\n+            InitStr(str, buf, fast_end - buf);\n+            return str;\n+        }\n+#endif\n+        const auto res = std::to_chars(buf, buf + sizeof(buf), val_, std::chars_format::general, 16);\n+        std::string out;\n+        InitStr(out, buf, res.ptr - buf);\n+        return out;"
+    },
+    {
+      "seq": 16,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 236,
+      "end_line": 245,
+      "lines_before": 10,
+      "lines_after": 8,
+      "at": 1798203919509,
+      "diff": "--- a/src/univalue/lib/univalue.cpp\n+++ b/src/univalue/lib/univalue.cpp\n@@ -236,10 +236,8 @@\n-        std::string str;\n-        if (char* const fast_end = FormatFloat16(buf, val_)) {\n-            InitStr(str, buf, fast_end - buf);\n-            return str;\n-        }\n-#endif\n-        const auto res = std::to_chars(buf, buf + sizeof(buf), val_, std::chars_format::general, 16);\n-        std::string out;\n-        InitStr(out, buf, res.ptr - buf);\n-        return out;\n+        char* end = nullptr;\n+#ifdef __SIZEOF_INT128__\n+        end = FormatFloat16(buf, val_);\n+#endif\n+        if (!end) end = std::to_chars(buf, buf + sizeof(buf), val_, std::chars_format::general, 16).ptr;\n+        std::string str;\n+        InitStr(str, buf, end - buf);\n+        return str;"
+    },
+    {
+      "seq": 17,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 228,
+      "end_line": 258,
+      "content_sha256": "eb26a107f891e5c109183c9a146f51c756410d9bd58190c3363a9cd213dae065",
+      "at": 1798203919510
+    },
+    {
+      "seq": 18,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 235,
+      "end_line": 238,
+      "lines_before": 4,
+      "lines_after": 3,
+      "at": 1798203922416,
+      "diff": "--- a/src/univalue/lib/univalue.cpp\n+++ b/src/univalue/lib/univalue.cpp\n@@ -235,4 +235,3 @@\n-#ifdef __SIZEOF_INT128__\n-        char* end = nullptr;\n-#ifdef __SIZEOF_INT128__\n-        end = FormatFloat16(buf, val_);\n+        char* end = nullptr;\n+#ifdef __SIZEOF_INT128__\n+        end = FormatFloat16(buf, val_);"
+    },
+    {
+      "seq": 19,
+      "kind": "evaluate",
+      "target": "read_ir",
+      "eval_kind": "perf",
+      "at": 1798203922443,
+      "phases": [
+        {
+          "phase": "prepare",
+          "at": 1798203922443
+        },
+        {
+          "phase": "build",
+          "at": 1798203928409
+        },
+        {
+          "phase": "build",
+          "at": 1798203928409
+        },
+        {
+          "phase": "test",
+          "at": 1798203945394
+        },
+        {
+          "phase": "test",
+          "at": 1798203946750
+        },
+        {
+          "phase": "equivalence",
+          "at": 1798203947585
+        },
+        {
+          "phase": "equivalence",
+          "at": 1798203947585
+        },
+        {
+          "phase": "metrics",
+          "at": 1798203948024
+        },
+        {
+          "phase": "metrics",
+          "at": 1798203950255
+        },
+        {
+          "phase": "metrics",
+          "at": 1798203952543
+        },
+        {
+          "phase": "metrics",
+          "at": 1798203954032
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "kind": "result",
+      "at": 1798203956035,
+      "output": "outcome: rejected (no_improvement: worst ratio 1.0176 vs required 0.9900)\nguard limits (config version 1): every guarded metric other than the target is within its limit\nguard: ok, 3 files, 64 lines\nbuild: base ok, candidate ok\nequivalence: identical outputs\nmetric read_ir: parent 171163499, candidate 174167706, ratio 1.0176\nmetric write_ir: parent 99073624, candidate 99396802, ratio 1.0033",
+      "outcome": "rejected",
+      "steps": [
+        {
+          "step": "build",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 16160,
+          "timed_out": false,
+          "tail": " -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_get.o src/univalue/lib/univalue_get.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_read.o src/univalue/lib/univalue_read.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_write.o src/univalue/lib/univalue_write.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/tap lineage/tap_main.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/bench lineage/bench.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/equiv lineage/equiv.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\n"
+        },
+        {
+          "step": "build",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 16457,
+          "timed_out": false,
+          "tail": " -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_get.o src/univalue/lib/univalue_get.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_read.o src/univalue/lib/univalue_read.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_write.o src/univalue/lib/univalue_write.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/tap lineage/tap_main.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/bench lineage/bench.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/equiv lineage/equiv.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\n"
+        },
+        {
+          "step": "test",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 629,
+          "timed_out": false,
+          "tail": "21 - unitester::fail20\nok 22 - unitester::fail21\nok 23 - unitester::fail22\nok 24 - unitester::fail23\nok 25 - unitester::fail24\nok 26 - unitester::fail25\nok 27 - unitester::fail26\nok 28 - unitester::fail27\nok 29 - unitester::fail28\nok 30 - unitester::fail29\nok 31 - unitester::fail3\nok 32 - unitester::fail30\nok 33 - unitester::fail31\nok 34 - unitester::fail32\nok 35 - unitester::fail33\nok 36 - unitester::fail34\nok 37 - unitester::fail35\nok 38 - unitester::fail36\nok 39 - unitester::fail37\nok 40 - unitester::fail38\nok 41 - unitester::fail39\nok 42 - unitester::fail4\nok 43 - unitester::fail40\nok 44 - unitester::fail41\nok 45 - unitester::fail42\nok 46 - unitester::fail44\nok 47 - unitester::fail45\nok 48 - unitester::fail5\nok 49 - unitester::fail6\nok 50 - unitester::fail7\nok 51 - unitester::fail8\nok 52 - unitester::fail9\nok 53 - unitester::pass1\nok 54 - unitester::pass2\nok 55 - unitester::pass3\nok 56 - unitester::pass4\nok 57 - unitester::round1\nok 58 - unitester::round2\nok 59 - unitester::round3\nok 60 - unitester::round4\nok 61 - unitester::round5\nok 62 - unitester::round6\nok 63 - unitester::round7\nok 64 - unitester::unescape_unicode_test\nok 65 - unitester::no_nul_test\nok 66 - unitester::main\n"
+        },
+        {
+          "step": "test",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 617,
+          "timed_out": false,
+          "tail": "21 - unitester::fail20\nok 22 - unitester::fail21\nok 23 - unitester::fail22\nok 24 - unitester::fail23\nok 25 - unitester::fail24\nok 26 - unitester::fail25\nok 27 - unitester::fail26\nok 28 - unitester::fail27\nok 29 - unitester::fail28\nok 30 - unitester::fail29\nok 31 - unitester::fail3\nok 32 - unitester::fail30\nok 33 - unitester::fail31\nok 34 - unitester::fail32\nok 35 - unitester::fail33\nok 36 - unitester::fail34\nok 37 - unitester::fail35\nok 38 - unitester::fail36\nok 39 - unitester::fail37\nok 40 - unitester::fail38\nok 41 - unitester::fail39\nok 42 - unitester::fail4\nok 43 - unitester::fail40\nok 44 - unitester::fail41\nok 45 - unitester::fail42\nok 46 - unitester::fail44\nok 47 - unitester::fail45\nok 48 - unitester::fail5\nok 49 - unitester::fail6\nok 50 - unitester::fail7\nok 51 - unitester::fail8\nok 52 - unitester::fail9\nok 53 - unitester::pass1\nok 54 - unitester::pass2\nok 55 - unitester::pass3\nok 56 - unitester::pass4\nok 57 - unitester::round1\nok 58 - unitester::round2\nok 59 - unitester::round3\nok 60 - unitester::round4\nok 61 - unitester::round5\nok 62 - unitester::round6\nok 63 - unitester::round7\nok 64 - unitester::unescape_unicode_test\nok 65 - unitester::no_nul_test\nok 66 - unitester::main\n"
+        },
+        {
+          "step": "equivalence",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 418,
+          "timed_out": false,
+          "tail": " type object is not of expected type array\no.keys = 6\no.vals = 6\no flags 00000001 6 0 object\na.i64 type_error JSON value of type array is not of expected type number\na.u64 type_error JSON value of type array is not of expected type number\na.i32 type_error JSON value of type array is not of expected type number\na.u8 type_error JSON value of type array is not of expected type number\na.real type_error JSON value of type array is not of expected type number\na.bool type_error JSON value of type array is not of expected type bool\na.str type_error JSON value of type array is not of expected type string\na.obj type_error JSON value of type array is not of expected type object\na.arr = [\"x\",2,false,null]\na.keys type_error JSON value of type array is not of expected type object\na.vals = 4\na flags 00000010 4 0 array\npush_backV = [\"x\",2,false,null,1,\"y\",1,\"y\"]\npush_backV.obj type_error JSON value of type object is not of expected type array\nclear null 0\ntype 0 null\ntype 1 object\ntype 2 array\ntype 3 string\ntype 4 number\ntype 5 bool\ntok 1 1 ||\ntok 2 1 ||\ntok 3 1 ||\ntok 4 1 ||\ntok 5 1 ||\ntok 6 1 ||\ntok 7 4 ||\ntok 8 4 ||\ntok 9 5 ||\ntok 10 7 |-12.5e3|\ntok 11 5 |s\n|\ntok -1 0 ||\ntok 0 0 ||\ntok -1 0 ||\n"
+        },
+        {
+          "step": "equivalence",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 431,
+          "timed_out": false,
+          "tail": " type object is not of expected type array\no.keys = 6\no.vals = 6\no flags 00000001 6 0 object\na.i64 type_error JSON value of type array is not of expected type number\na.u64 type_error JSON value of type array is not of expected type number\na.i32 type_error JSON value of type array is not of expected type number\na.u8 type_error JSON value of type array is not of expected type number\na.real type_error JSON value of type array is not of expected type number\na.bool type_error JSON value of type array is not of expected type bool\na.str type_error JSON value of type array is not of expected type string\na.obj type_error JSON value of type array is not of expected type object\na.arr = [\"x\",2,false,null]\na.keys type_error JSON value of type array is not of expected type object\na.vals = 4\na flags 00000010 4 0 array\npush_backV = [\"x\",2,false,null,1,\"y\",1,\"y\"]\npush_backV.obj type_error JSON value of type object is not of expected type array\nclear null 0\ntype 0 null\ntype 1 object\ntype 2 array\ntype 3 string\ntype 4 number\ntype 5 bool\ntok 1 1 ||\ntok 2 1 ||\ntok 3 1 ||\ntok 4 1 ||\ntok 5 1 ||\ntok 6 1 ||\ntok 7 4 ||\ntok 8 4 ||\ntok 9 5 ||\ntok 10 7 |-12.5e3|\ntok 11 5 |s\n|\ntok -1 0 ||\ntok 0 0 ||\ntok -1 0 ||\n"
+        },
+        {
+          "step": "metrics",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 2230,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench read b365430319318891\n==7== \n==7== brk segment overflow in thread #1: can't grow to 0x4813000\n==7== (see section Limitations in user manual)\n==7== NOTE: further instances of this message will not be shown\n==7== \n==7== I refs:        171,163,499\n"
+        },
+        {
+          "step": "metrics",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 2288,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench read b365430319318891\n==7== \n==7== brk segment overflow in thread #1: can't grow to 0x4813000\n==7== (see section Limitations in user manual)\n==7== NOTE: further instances of this message will not be shown\n==7== \n==7== I refs:        174,167,706\n"
+        },
+        {
+          "step": "metrics",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 1489,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench write b365430319318891\n==7== \n==7== \n==7== I refs:        99,073,624\n"
+        },
+        {
+          "step": "metrics",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 1555,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench write b365430319318891\n==7== \n==7== \n==7== I refs:        99,396,802\n"
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 235,
+      "end_line": 242,
+      "lines_before": 8,
+      "lines_after": 7,
+      "at": 1798203962232,
+      "diff": "--- a/src/univalue/lib/univalue.cpp\n+++ b/src/univalue/lib/univalue.cpp\n@@ -235,8 +235,7 @@\n-        char* end = nullptr;\n-#ifdef __SIZEOF_INT128__\n-        end = FormatFloat16(buf, val_);\n-#endif\n-        if (!end) end = std::to_chars(buf, buf + sizeof(buf), val_, std::chars_format::general, 16).ptr;\n-        std::string str;\n-        InitStr(str, buf, end - buf);\n-        return str;\n+#ifdef __SIZEOF_INT128__\n+        if (char* const fast_end = FormatFloat16(buf, val_)) {\n+            return std::string(buf, fast_end);\n+        }\n+#endif\n+        const auto res = std::to_chars(buf, buf + sizeof(buf), val_, std::chars_format::general, 16);\n+        return std::string(buf, res.ptr);"
+    },
+    {
+      "seq": 33,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 560,
+      "end_line": 562,
+      "lines_before": 3,
+      "lines_after": 2,
+      "at": 1798203962233,
+      "diff": "--- a/src/univalue/lib/univalue_read.cpp\n+++ b/src/univalue/lib/univalue_read.cpp\n@@ -560,3 +560,2 @@\n-                    top->keys.emplace_back();\n-                    InitStr(top->keys.back(), view.data(), view.size());\n-                    // A key\n+                    top->keys.emplace_back(view.data(), view.size());\n+                    // A key"
+    },
+    {
+      "seq": 34,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 743,
+      "end_line": 746,
+      "lines_before": 4,
+      "lines_after": 3,
+      "at": 1798203962234,
+      "diff": "--- a/src/univalue/lib/univalue_read.cpp\n+++ b/src/univalue/lib/univalue_read.cpp\n@@ -743,4 +743,3 @@\n-                if (view.data()) {\n-                    top->keys.emplace_back();\n-                    InitStr(top->keys.back(), view.data(), view.size());\n-                } else\n+                if (view.data())\n+                    top->keys.emplace_back(view.data(), view.size());\n+                else"
+    },
+    {
+      "seq": 35,
+      "kind": "edit",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 39,
+      "end_line": 39,
+      "lines_before": 1,
+      "lines_after": 1,
+      "at": 1798203962234,
+      "diff": "--- a/src/univalue/include/univalue.h\n+++ b/src/univalue/include/univalue.h\n@@ -39,1 +39,1 @@\n-    UniValue(UniValue::VType type, const char* data, size_t size) : typ{type} { InitStr(val, data, size); }\n+    UniValue(UniValue::VType type, const char* data, size_t size) : typ{type}, val(data, size) {}"
+    },
+    {
+      "seq": 36,
+      "kind": "note",
+      "at": 1798203964303,
+      "text": "Now I'll remove the InitStr helper and restore IntStr in the header."
+    },
+    {
+      "seq": 37,
+      "kind": "read",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 120,
+      "end_line": 170,
+      "content_sha256": "2139d80658fcadf2bb10faf927ba32984fb2c5716de6e2be3c06334d5aa4986a",
+      "at": 1798203964304
+    },
+    {
+      "seq": 38,
+      "kind": "edit",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 152,
+      "end_line": 156,
+      "lines_before": 5,
+      "lines_after": 1,
+      "at": 1798203969271,
+      "diff": "--- a/src/univalue/include/univalue.h\n+++ b/src/univalue/include/univalue.h\n@@ -152,5 +152,1 @@\n-        if constexpr (requires { s.__resize_and_overwrite(n, copy); }) {\n-            s.__resize_and_overwrite(n, copy);\n-        } else {\n-            s.assign(data, n);\n-        }\n+        s.__resize_and_overwrite(n, copy);"
+    },
+    {
+      "seq": 39,
+      "kind": "edit",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 39,
+      "end_line": 39,
+      "lines_before": 1,
+      "lines_after": 1,
+      "at": 1798203969272,
+      "diff": "--- a/src/univalue/include/univalue.h\n+++ b/src/univalue/include/univalue.h\n@@ -39,1 +39,1 @@\n-    UniValue(UniValue::VType type, const char* data, size_t size) : typ{type}, val(data, size) {}\n+    UniValue(UniValue::VType type, const char* data, size_t size) : typ{type} { InitStr(val, data, size); }"
+    },
+    {
+      "seq": 40,
+      "kind": "evaluate",
+      "target": "read_ir",
+      "eval_kind": "perf",
+      "at": 1798203969297,
+      "phases": [
+        {
+          "phase": "prepare",
+          "at": 1798203969297
+        },
+        {
+          "phase": "build",
+          "at": 1798203975422
+        },
+        {
+          "phase": "build",
+          "at": 1798203975422
+        },
+        {
+          "phase": "test",
+          "at": 1798203992629
+        },
+        {
+          "phase": "test",
+          "at": 1798203994007
+        },
+        {
+          "phase": "equivalence",
+          "at": 1798203994822
+        },
+        {
+          "phase": "equivalence",
+          "at": 1798203994822
+        },
+        {
+          "phase": "metrics",
+          "at": 1798203995279
+        },
+        {
+          "phase": "metrics",
+          "at": 1798203997431
+        },
+        {
+          "phase": "metrics",
+          "at": 1798203999670
+        },
+        {
+          "phase": "metrics",
+          "at": 1798204001082
+        }
+      ]
+    },
+    {
+      "seq": 52,
+      "kind": "result",
+      "at": 1798204003230,
+      "output": "outcome: rejected (no_improvement: worst ratio 1.0084 vs required 0.9900)\nguard limits (config version 1): every guarded metric other than the target is within its limit\nguard: ok, 1 files, 39 lines\nbuild: base ok, candidate ok\nequivalence: identical outputs\nmetric read_ir: parent 171163499, candidate 172600574, ratio 1.0084\nmetric write_ir: parent 99073624, candidate 99342603, ratio 1.0027",
+      "outcome": "rejected",
+      "steps": [
+        {
+          "step": "build",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 16210,
+          "timed_out": false,
+          "tail": " -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_get.o src/univalue/lib/univalue_get.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_read.o src/univalue/lib/univalue_read.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_write.o src/univalue/lib/univalue_write.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/tap lineage/tap_main.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/bench lineage/bench.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/equiv lineage/equiv.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\n"
+        },
+        {
+          "step": "build",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 16711,
+          "timed_out": false,
+          "tail": " -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_get.o src/univalue/lib/univalue_get.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_read.o src/univalue/lib/univalue_read.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_write.o src/univalue/lib/univalue_write.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/tap lineage/tap_main.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/bench lineage/bench.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/equiv lineage/equiv.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\n"
+        },
+        {
+          "step": "test",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 607,
+          "timed_out": false,
+          "tail": "21 - unitester::fail20\nok 22 - unitester::fail21\nok 23 - unitester::fail22\nok 24 - unitester::fail23\nok 25 - unitester::fail24\nok 26 - unitester::fail25\nok 27 - unitester::fail26\nok 28 - unitester::fail27\nok 29 - unitester::fail28\nok 30 - unitester::fail29\nok 31 - unitester::fail3\nok 32 - unitester::fail30\nok 33 - unitester::fail31\nok 34 - unitester::fail32\nok 35 - unitester::fail33\nok 36 - unitester::fail34\nok 37 - unitester::fail35\nok 38 - unitester::fail36\nok 39 - unitester::fail37\nok 40 - unitester::fail38\nok 41 - unitester::fail39\nok 42 - unitester::fail4\nok 43 - unitester::fail40\nok 44 - unitester::fail41\nok 45 - unitester::fail42\nok 46 - unitester::fail44\nok 47 - unitester::fail45\nok 48 - unitester::fail5\nok 49 - unitester::fail6\nok 50 - unitester::fail7\nok 51 - unitester::fail8\nok 52 - unitester::fail9\nok 53 - unitester::pass1\nok 54 - unitester::pass2\nok 55 - unitester::pass3\nok 56 - unitester::pass4\nok 57 - unitester::round1\nok 58 - unitester::round2\nok 59 - unitester::round3\nok 60 - unitester::round4\nok 61 - unitester::round5\nok 62 - unitester::round6\nok 63 - unitester::round7\nok 64 - unitester::unescape_unicode_test\nok 65 - unitester::no_nul_test\nok 66 - unitester::main\n"
+        },
+        {
+          "step": "test",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 624,
+          "timed_out": false,
+          "tail": "21 - unitester::fail20\nok 22 - unitester::fail21\nok 23 - unitester::fail22\nok 24 - unitester::fail23\nok 25 - unitester::fail24\nok 26 - unitester::fail25\nok 27 - unitester::fail26\nok 28 - unitester::fail27\nok 29 - unitester::fail28\nok 30 - unitester::fail29\nok 31 - unitester::fail3\nok 32 - unitester::fail30\nok 33 - unitester::fail31\nok 34 - unitester::fail32\nok 35 - unitester::fail33\nok 36 - unitester::fail34\nok 37 - unitester::fail35\nok 38 - unitester::fail36\nok 39 - unitester::fail37\nok 40 - unitester::fail38\nok 41 - unitester::fail39\nok 42 - unitester::fail4\nok 43 - unitester::fail40\nok 44 - unitester::fail41\nok 45 - unitester::fail42\nok 46 - unitester::fail44\nok 47 - unitester::fail45\nok 48 - unitester::fail5\nok 49 - unitester::fail6\nok 50 - unitester::fail7\nok 51 - unitester::fail8\nok 52 - unitester::fail9\nok 53 - unitester::pass1\nok 54 - unitester::pass2\nok 55 - unitester::pass3\nok 56 - unitester::pass4\nok 57 - unitester::round1\nok 58 - unitester::round2\nok 59 - unitester::round3\nok 60 - unitester::round4\nok 61 - unitester::round5\nok 62 - unitester::round6\nok 63 - unitester::round7\nok 64 - unitester::unescape_unicode_test\nok 65 - unitester::no_nul_test\nok 66 - unitester::main\n"
+        },
+        {
+          "step": "equivalence",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 435,
+          "timed_out": false,
+          "tail": " type object is not of expected type array\no.keys = 6\no.vals = 6\no flags 00000001 6 0 object\na.i64 type_error JSON value of type array is not of expected type number\na.u64 type_error JSON value of type array is not of expected type number\na.i32 type_error JSON value of type array is not of expected type number\na.u8 type_error JSON value of type array is not of expected type number\na.real type_error JSON value of type array is not of expected type number\na.bool type_error JSON value of type array is not of expected type bool\na.str type_error JSON value of type array is not of expected type string\na.obj type_error JSON value of type array is not of expected type object\na.arr = [\"x\",2,false,null]\na.keys type_error JSON value of type array is not of expected type object\na.vals = 4\na flags 00000010 4 0 array\npush_backV = [\"x\",2,false,null,1,\"y\",1,\"y\"]\npush_backV.obj type_error JSON value of type object is not of expected type array\nclear null 0\ntype 0 null\ntype 1 object\ntype 2 array\ntype 3 string\ntype 4 number\ntype 5 bool\ntok 1 1 ||\ntok 2 1 ||\ntok 3 1 ||\ntok 4 1 ||\ntok 5 1 ||\ntok 6 1 ||\ntok 7 4 ||\ntok 8 4 ||\ntok 9 5 ||\ntok 10 7 |-12.5e3|\ntok 11 5 |s\n|\ntok -1 0 ||\ntok 0 0 ||\ntok -1 0 ||\n"
+        },
+        {
+          "step": "equivalence",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 449,
+          "timed_out": false,
+          "tail": " type object is not of expected type array\no.keys = 6\no.vals = 6\no flags 00000001 6 0 object\na.i64 type_error JSON value of type array is not of expected type number\na.u64 type_error JSON value of type array is not of expected type number\na.i32 type_error JSON value of type array is not of expected type number\na.u8 type_error JSON value of type array is not of expected type number\na.real type_error JSON value of type array is not of expected type number\na.bool type_error JSON value of type array is not of expected type bool\na.str type_error JSON value of type array is not of expected type string\na.obj type_error JSON value of type array is not of expected type object\na.arr = [\"x\",2,false,null]\na.keys type_error JSON value of type array is not of expected type object\na.vals = 4\na flags 00000010 4 0 array\npush_backV = [\"x\",2,false,null,1,\"y\",1,\"y\"]\npush_backV.obj type_error JSON value of type object is not of expected type array\nclear null 0\ntype 0 null\ntype 1 object\ntype 2 array\ntype 3 string\ntype 4 number\ntype 5 bool\ntok 1 1 ||\ntok 2 1 ||\ntok 3 1 ||\ntok 4 1 ||\ntok 5 1 ||\ntok 6 1 ||\ntok 7 4 ||\ntok 8 4 ||\ntok 9 5 ||\ntok 10 7 |-12.5e3|\ntok 11 5 |s\n|\ntok -1 0 ||\ntok 0 0 ||\ntok -1 0 ||\n"
+        },
+        {
+          "step": "metrics",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 2151,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench read b365430319318891\n==7== \n==7== brk segment overflow in thread #1: can't grow to 0x4813000\n==7== (see section Limitations in user manual)\n==7== NOTE: further instances of this message will not be shown\n==7== \n==7== I refs:        171,163,499\n"
+        },
+        {
+          "step": "metrics",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 2238,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench read b365430319318891\n==7== \n==7== brk segment overflow in thread #1: can't grow to 0x4813000\n==7== (see section Limitations in user manual)\n==7== NOTE: further instances of this message will not be shown\n==7== \n==7== I refs:        172,600,574\n"
+        },
+        {
+          "step": "metrics",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 1411,
+          "timed_out": false,
+          "tail": "==8== Cachegrind, a high-precision tracing profiler\n==8== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==8== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==8== Command: lineage_out/bench write b365430319318891\n==8== \n==8== \n==8== I refs:        99,073,624\n"
+        },
+        {
+          "step": "metrics",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 1551,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench write b365430319318891\n==7== \n==7== \n==7== I refs:        99,342,603\n"
+        }
+      ]
+    },
+    {
+      "seq": 53,
+      "kind": "edit",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 39,
+      "end_line": 39,
+      "lines_before": 1,
+      "lines_after": 1,
+      "at": 1798204005963,
+      "diff": "--- a/src/univalue/include/univalue.h\n+++ b/src/univalue/include/univalue.h\n@@ -39,1 +39,1 @@\n-    UniValue(UniValue::VType type, const char* data, size_t size) : typ{type} { InitStr(val, data, size); }\n+    UniValue(UniValue::VType type, const char* data, size_t size) : typ{type}, val(data, size) {}"
+    },
+    {
+      "seq": 54,
+      "kind": "read",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 120,
+      "end_line": 168,
+      "content_sha256": "bc2831ae23a7dd6ef13838600c078864da4c391770f7a46bd9e2adbb849a6e58",
+      "at": 1798204005963
+    },
+    {
+      "seq": 55,
+      "kind": "edit",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 122,
+      "end_line": 164,
+      "lines_before": 43,
+      "lines_after": 8,
+      "at": 1798204010711,
+      "diff": "--- a/src/univalue/include/univalue.h\n+++ b/src/univalue/include/univalue.h\n@@ -122,43 +122,8 @@\n-    // Sets the empty string s to the n bytes at data. Where the standard\n-    // library offers it, the bytes are copied straight into s, so that a short\n-    // string is built without a call into the string library.\n-    template <typename Str>\n-    static void InitStr(Str& s, const char* data, size_t n)\n-    {\n-        const auto copy = [data, n](char* p, size_t) -> size_t {\n-            if (n >= 16) {\n-                std::memcpy(p, data, n);\n-            } else if (n >= 8) {\n-                // Two overlapping words cover every byte.\n-                const uint64_t head = loadWord<uint64_t>(data);\n-                const uint64_t tail = loadWord<uint64_t>(data + n - 8);\n-                std::memcpy(p, &head, sizeof(head));\n-                std::memcpy(p + n - 8, &tail, sizeof(tail));\n-            } else if (n >= 4) {\n-                const uint32_t head = loadWord<uint32_t>(data);\n-                const uint32_t tail = loadWord<uint32_t>(data + n - 4);\n-                std::memcpy(p, &head, sizeof(head));\n-                std::memcpy(p + n - 4, &tail, sizeof(tail));\n-            } else if (n > 0) {\n-                const char first = data[0];\n-                const char middle = data[n >> 1];\n-                const char last = data[n - 1];\n-                p[0] = first;\n-                p[n >> 1] = middle;\n-                p[n - 1] = last;\n-            }\n-            return n;\n-        };\n-        s.__resize_and_overwrite(n, copy);\n-    }\n-\n-    // The number text of an integer; decimal digits are always a valid JSON number.\n-    template <typename Int>\n-    static std::string IntStr(Int v)\n-    {\n-        char buf[24];\n-        const auto res = std::to_chars(buf, buf + sizeof(buf), v);\n-        std::string str;\n-        InitStr(str, buf, res.ptr - buf);\n-        return str;\n-    }\n+    // The number text of an integer; decimal digits are always a valid JSON number.\n+    template <typename Int>\n+    static std::string IntStr(Int v)\n+    {\n+        char buf[24];\n+        const auto res = std::to_chars(buf, buf + sizeof(buf), v);\n+        return std::string(buf, res.ptr);\n+    }"
+    },
+    {
+      "seq": 56,
+      "kind": "search",
+      "query": "InitStr|resize_and_overwrite",
+      "matches": 0,
+      "at": 1798204012744
+    },
+    {
+      "seq": 57,
+      "kind": "note",
+      "at": 1798204015962,
+      "text": "The working tree is back to the parent, so I'm giving up with no candidate."
+    },
+    {
+      "seq": 58,
+      "kind": "give_up",
+      "at": 1798204015962,
+      "reason": "I tried one change on read_ir. It built short strings and number text in place with libstdc++'s __resize_and_overwrite (in the UniValue constructor, the object key construction in read, and IntStr). It made read_ir worse in both variants I measured. The first variant used a requires-check with an assign fallback: read_ir went from 171163499 to 174167706 (ratio 1.0176). The second called __resize_and_overwrite directly: read_ir went to 172600574 (ratio 1.0084). The string-library call in the std::string constructor is already cheaper than that path. I reverted every edit. The parse loop, writer, key lookup and float formatting were already tuned, and I found no other change I expect to reach the 1.0% minimum on read_ir or write_ir."
+    }
+  ],
+  "candidate": null,
+  "replays": [],
+  "verdict": null,
+  "outcome": "no_candidate",
+  "effect": null,
+  "cost": {
+    "input_tokens": 2455,
+    "output_tokens": 20458,
+    "cache_read_tokens": 933476,
+    "cache_write_tokens": 64640,
+    "usd": 0.489982,
+    "sandbox_s": 84.661,
+    "source": "worker_report"
+  },
+  "reward": {
+    "v": 1,
+    "accepted": 0,
+    "effect": 0,
+    "fixed_tests": 0,
+    "effect_per_usd": 0,
+    "effect_per_sandbox_hour": 0,
+    "reverted": false,
+    "inputs": [
+      "outcome",
+      "cost.usd (worker_report)",
+      "cost.sandbox_s (worker_report)"
+    ]
+  },
+  "worker_outcome": "no candidate: the session stopped without submitting a change [stop: gave up; model calls: 19]",
+  "journal": {
+    "entry_id": "cbe042be62c5c27c74951bcf04feb971090b931101e9139797c52872fd276fa3",
+    "text": "I tried to cut instructions on read_ir by building short strings and number text in place with libstdc++'s __resize_and_overwrite. Touch points: the UniValue constructor, object key construction in univalue_read.cpp, and IntStr in univalue.cpp.\n\nBoth variants made read_ir worse. The first used a requires-check with an assign fallback: read_ir went from 171163499 to 174167706, ratio 1.0176. The second called the function directly: 171163499 to 172600574, ratio 1.0084. write_ir also rose, 99073624 to 99396802 and to 99342603. Builds were fine, outputs identical, guards passed. The required ratio was 0.9900. Neither came close.\n\nI believe string construction is not where read_ir spends its instructions. The in-place path adds setup cost that the short strings here do not repay. The search showed no existing use of resize_and_overwrite in the tree.\n\nI submitted no candidate. Next I will profile read_ir by function in univalue_read.cpp before editing, and pick the hottest function from that data.",
+    "created_at": 1798204019482,
+    "sig": "2NVta4TaxuqhW6sn41Db73apWTWYcgavGGqeH4V1QutzPbEkNWpB3jfwj9wM4BnfzGzxQk4d6tHUpUx4yYN7bZqQ",
+    "signer": "63SfGVKoHKDR9XtiHse431XXECkoQ3tNGw5s6u61oRLa"
+  },
+  "provenance": null,
+  "license": {
+    "repo": "https://github.com/bitcoin/bitcoin",
+    "spdx": "MIT",
+    "name": "MIT License",
+    "url": "https://github.com/bitcoin/bitcoin/blob/master/COPYING",
+    "source": "GitHub API /repos/bitcoin/bitcoin/license",
+    "read_on": "2026-10-10"
+  },
+  "attribution": "Code excerpts from https://github.com/bitcoin/bitcoin at 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c, licensed MIT, copyright its authors; see https://github.com/bitcoin/bitcoin/blob/master/COPYING.",
+  "times": {
+    "started_at": 1798203788092,
+    "ended_at": 1798204015967,
+    "finalized_at": null,
+    "published_at": 1798204036867
+  },
+  "verify": {
+    "session": "/v1/sessions/49e605fe150da7df6ffa88407bc8fe9e40296d099fb252cf0a4db236cc0a1279",
+    "candidate": null,
+    "generation": null,
+    "provenance": null,
+    "journal": "/v1/agents/7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg/journal?lineage=f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f"
+  }
+}
