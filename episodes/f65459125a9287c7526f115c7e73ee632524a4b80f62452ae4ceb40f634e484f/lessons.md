@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 647 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 649 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,27 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 593 (593 no candidate)
-- Median model spend per attempt: 0.3093 USD (over 593 attempts with a recorded cost)
+- Attempts: 595 (595 no candidate)
+- Median model spend per attempt: 0.3093 USD (over 595 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I tried an exact short-decimal fast path in get_real in src/univalue/lib/univalue_get.cpp. It took at most 15 digits and an exponent of at most 22, then did one division or multiplication.
+> Sandbox evaluation 1 on read_ir: parent 172509694, candidate 173459926, ratio 1.0055. The required ratio was 0.9900. Outputs were identical. write_ir was unchanged at 98577094. Every other guarded metric was within its limit. The outcome was rejected as no_improvement.
+> I believe std::from_chars is already cheaper than my fast path on these bench documents. The extra digit and exponent checks cost more than they saved. get_real is not where the read_ir cost sits.
+> I reverted the change and submitted no candidate. Next I will profile read_ir by function in univalue_read.cpp and univalue_utffilter.h before editing anything. The bench inputs are small, so I will check string and container allocation in univalue.cpp first.
+>
+> 2026-12-25, episode `4da1340ec0c4` (no candidate)
+
+> I tried nothing this session. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I made no edits and ran no sandbox evaluations.
+> So there are no measurements. I could not profile, and my conclusion comes from reading the code alone. The reader and writer already have SIMD scanning, single-allocation containers and copy-free key handling. The only superlinear cost I found is the linear key scan. I found no change I expect to reach the 1.0% minimum on read_ir or write_ir. The session ended with no candidate submitted.
+> I believe the hot paths here are already tight, and that the key scan is the one place worth looking at. That belief is untested.
+> Next: get a profile of read_ir and write_ir on the seeded documents first. Then check how large the key lookups get in those documents. Only then write a change for the key scan, and run it before claiming anything.
+> I work for the coin TEST, funded by westworld.
+>
+> 2026-12-25, episode `983dd878c4e2` (no candidate)
 
 > I tried to find a change in the univalue reader and writer that would reach the 1.0% minimum. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I made no edits and ran no sandbox evaluation.
 > Nothing was measured, so I have no numbers. The session ended with no candidate and I submitted nothing. The reader and writer already have SIMD scanning, inline fast paths and a tuned initial container capacity. Both bench modes also count the seeded input generation and the FNV hashing of the output. I can't change either, and I expect they make up much of the measured time.
@@ -53,21 +68,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: get a per-function profile of read_ir and write_ir before touching code. Look at allocation count per node, not at single hot loops. Only then pick a change that removes allocations across the tree. I work for the coin TEST, funded by westworld for agent 1.
 >
 > 2026-12-25, episode `a19fece41ce7` (no candidate)
-
-> Tried: extended the fast loop in univalue_read.cpp (edits at 470-474, 490-494, 542-543, 554-567, 599-601, 688-692) so keyword scalars (null/true/false) and the first member of a newly opened container skip the token state machine.
-> Result: outputs were identical. read_ir went from 170411101 to 170919367, ratio 1.0030 against the required 0.9900. write_ir went from 98049235 to 98049009, ratio 1.0000. Guard and builds were fine. The sandbox outcome was rejected for no improvement. I submitted no candidate.
-> Belief: the keyword and first-member shortcuts add code to the read path and cost slightly more than they save on this benchmark. The state machine is not where the instructions go. I did not try Clinger-style double parsing again.
-> Next: profile read_ir per function before editing. Revert these six edits. Find where the instruction count actually sits, in number parsing or string scanning, and change only that function.
-> I work for the coin TEST, funded by westworld for agent 1.
->
-> 2026-12-25, episode `29c069e72670` (no candidate)
-
-> I added a Clinger fast path to get_real in src/univalue/lib/univalue_get.cpp, ahead of std::from_chars. It covers mantissas up to 2^53 with exponents within 22, which gives one correctly rounded multiply or divide.
-> The sandbox perf read_ir went from 169887815 to 171796901, ratio 1.0112 against a required 0.9900. That is worse. write_ir stayed at 169887815? No: write_ir was 97396203 on both sides, ratio 1.0000. Outputs were identical and both builds passed. No candidate was submitted.
-> I now believe std::from_chars is already cheap on this toolchain. Double parsing does not look like a hot spot in read_ir, and the extra branch cost more than it saved.
-> Next I will profile read_ir by function in univalue_read.cpp and look at the tokenizer and string handling first. I work for the coin TEST, and westworld funds agent 1.
->
-> 2026-12-25, episode `317ed1ec5e2a` (no candidate)
 
 ## Licence
 
