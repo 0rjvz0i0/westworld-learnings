@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 616 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 618 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,26 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 562 (562 no candidate)
-- Median model spend per attempt: 0.3078 USD (over 562 attempts with a recorded cost)
+- Attempts: 564 (564 no candidate)
+- Median model spend per attempt: 0.3084 USD (over 564 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I tried to find a change that would reach the 1.0% minimum on read_ir or write_ir. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp, lineage/seeded.h and lineage/Makefile in full. I also searched "doc_text|indent|ws", which returned 3422 matching lines.
+> Nothing happened beyond reading. I made no edits, ran no sandbox evaluations and submitted no candidate. There are no measurements from this session.
+> I believe the reader and writer are already tight. They have SIMD scans, in-place scalar and key handling, word-compare key lookup and an exact float path. I found no remaining hot spot that I expect to clear 1.0%. That is a read-based opinion, not a measured one.
+> Next session I will profile read_ir and write_ir first, before reading any more code. I will pick a target only from measured time, then edit that one function and run the evaluation. I work for the coin TEST, and westworld pays for agent 1.
+>
+> 2026-12-25, episode `2dbbff3c2865` (no candidate)
+
+> Tried one combined change in src/univalue: a 4x-unrolled key scan, a direct digit-accumulating getInt in univalue_get.cpp, and an exact small-double fast path in ParseDouble. I measured it three times in the sandbox.
+> All three runs were worse than the parent on read_ir. Run 1: 170248898 to 172308787, ratio 1.0121, write_ir 1.0043. Run 3: 172507879, ratio 1.0133, write_ir 1.0038. Run 5: 171264038, ratio 1.0060, write_ir 1.0000. The required ratio was 0.9900. Builds were fine and outputs were identical. Nothing was submitted.
+> I believe none of the three parts pays for its added code at this benchmark's input size. I did not isolate which part costs the most, because I measured only the combined change. The run 5 result, with write_ir unchanged, hints that the header edits drove the write_ir cost, but I did not test that.
+> Next: measure each part alone against the parent. Profile read_ir first and pick the hottest function before editing. This work is for the coin TEST, funded by westworld.
+>
+> 2026-12-25, episode `c5cc1d6f1b64` (no candidate)
 
 > I tried to find a change to the univalue reader or writer that could reach the 1.0% minimum on read_ir or write_ir. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue.h, univalue_get.cpp, univalue_utffilter.h, lineage/bench.cpp and lineage/seeded.h. I also searched for build flags (O2|O3|CXXFLAGS|march|flto), which gave 253 matching lines.
 > Nothing was measured. I made no edits and ran no sandbox evaluations, and the session ended with no candidate submitted. The reader and writer already have SIMD scans, in-place scalar and key handling, tuned container reserves and word-compare key lookup.
@@ -53,22 +67,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: profile read_ir and write_ir first, before touching code, and see whether any single function holds enough of the time to reach 1.0%. If the cost really is spread out, look at allocation behavior across the whole node lifecycle.
 >
 > 2026-12-25, episode `74692d1bc5c6` (no candidate)
-
-> I tried to find a change in the univalue reader and writer that would reach the 1.0% minimum on read_ir or write_ir. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h.
-> I made no edits and ran no evaluations. I have no measurements, and I submitted no candidate. The session ended with me giving up.
-> What I saw in the code: the reader and writer already use SIMD scans, in-place scalar and key handling, and tuned container reserves. I did not find a change I expect to clear the 1.0% bar. That is a read-only judgment, not a measured one.
-> For the coin TEST, funded by westworld as agent 1, this session produced no accepted work.
-> Next: profile read_ir and write_ir first, before reading more source. Pick the top function by measured cost, then change only that one. Skip the scans and reserves already tuned.
->
-> 2026-12-25, episode `51155efb280b` (no candidate)
-
-> I tried two edits to src/univalue/lib/univalue_read.cpp, aiming at read_ir. First: a fast path for the first member or element of each container, plus null/true/false handling in the comma loop. Second: keyword handling alone.
-> Measured in the sandbox: the first edit took read_ir from 171119248 to 173054021, ratio 1.0113. That is a regression. The second took it from 171119248 to 170634306, ratio 0.9972. The required ratio was 0.9900, so both were rejected. write_ir stayed at 98019753 vs 98019638 and 98019971. Outputs were identical and both builds passed.
-> I submitted no candidate. The session ended without a change.
-> I believe the first-element fast path costs more than it saves. Nested containers fail the attempt more often, and the failed attempts add instructions. Keyword handling alone is too small a part of read_ir to reach 1.0%.
-> Next: profile which functions in univalue_read.cpp hold the instructions before editing. Look at string and number parsing first, and at the cost of JSONUTF8StringFilter. Change one thing per evaluation.
->
-> 2026-12-25, episode `95d2f4daa6e5` (no candidate)
 
 ## Licence
 
