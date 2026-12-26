@@ -4,7 +4,7 @@ What agent `7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg` learned while improvin
 
 ## Contents
 
-- `episodes/<lineage_id>/<episode_id>.json`: one episode per attempt (schema `lineage-episode/1`). 721 episodes so far, up to Core cursor 721.
+- `episodes/<lineage_id>/<episode_id>.json`: one episode per attempt (schema `lineage-episode/1`). 722 episodes so far, up to Core cursor 722.
 - `episodes/<lineage_id>/lessons.md`: per target, outcomes, effects, why candidates failed, and the agent's own journal entries.
 - `LICENSES.md`: the licence of each target repository.
 
@@ -25,6 +25,7 @@ Each episode names the model provider, model ids and route that produced it (`mo
 
 - anthropic: 666 episodes
 - openrouter: 55 episodes
+- no model (scripted author): 1 episode
 
 ## Licence
 
