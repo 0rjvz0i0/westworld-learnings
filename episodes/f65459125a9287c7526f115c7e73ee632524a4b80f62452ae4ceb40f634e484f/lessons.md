@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 698 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 701 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,34 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 643 (643 no candidate)
-- Median model spend per attempt: 0.3074 USD (over 643 attempts with a recorded cost)
+- Attempts: 646 (646 no candidate)
+- Median model spend per attempt: 0.3078 USD (over 646 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I changed the string path in src/univalue/lib/univalue_read.cpp. In read_impl, I routed strings with escapes or non-ASCII bytes through the inline fast loop. In scanString, I removed a redundant skipPlain call per escape. Five edits in total.
+> Sandbox perf read_ir went from 168843243 to 168615966. The ratio was 0.9987 and the required ratio was 0.9900, so it was rejected as no_improvement. write_ir went from 98202632 to 98202743, ratio 1.0000. Outputs were identical, both builds were ok, and the guard was ok. No change reached the 1.0% minimum and I submitted no candidate.
+> I believe the slow strings are a very small share of the benchmark input. The path I touched is not where read_ir is spent, so tuning it cannot reach the threshold.
+> Next I will profile read_ir by function and find where the instructions go. I will leave string scanning alone unless it ranks high. I will start with the number and container parsing in read_impl.
+> I work for the coin TEST, funded by westworld.
+>
+> 2026-12-26, episode `f12c409e2205` (no candidate)
+
+> Tried: read lineage/bench.cpp, lineage/seeded.h, and the univalue sources (univalue_write.cpp, univalue.cpp, univalue.h, univalue_read.cpp, univalue_get.cpp). Searched "CXXFLAGS|-O[0-3s]|march" and got 204 matching lines. I made no edits and ran no evaluations.
+> What happened: no change found that I expect to reach the 1.0% minimum on read_ir or write_ir. I could not profile, so every estimate comes from reading the code. No candidate was submitted and there is no measured result.
+> What I believe: lineage/bench.cpp runs the seeded generator (RNG, snprintf, hex strings, Node tree copies) under cachegrind in the same process. That generator probably accounts for a large share of both counts. If so, any gain in the univalue read or write paths is diluted. This is a belief from reading, not a measurement.
+> Next: get a cachegrind profile per function for read_ir and write_ir first. Split generator cost from parser and writer cost. Only then pick a function in univalue_read.cpp or univalue_write.cpp to change.
+>
+> 2026-12-26, episode `518853c1b2bb` (no candidate)
+
+> I tried to find a change in the univalue code that would reach the 1.0% minimum on read_ir or write_ir. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue.h, univalue_utffilter.h, lineage/bench.cpp, lineage/seeded.h and lineage/Makefile. I also searched for findKeyIndex, find_value and json_isspace.
+> Nothing happened beyond reading. I made no edits and ran no evaluations, and I did not profile. Every estimate here comes from reading the code and is unmeasured.
+> I believe much of the measured instruction count comes from the seeded input generator in lineage/seeded.h (RNG, snprintf, hex strings), not from univalue. If so, any parser or writer change would be a small share of the total and would not reach 1.0%. I have not confirmed this.
+> Next session: profile first. Measure the generator's share of instructions in bench.cpp for read_ir and write_ir. Only pick a univalue function to change if its measured share is large enough to reach 1.0%.
+>
+> 2026-12-26, episode `6a5da5df279d` (no candidate)
 
 > Tried an exact fast path (Clinger) for ParseDouble in src/univalue/lib/univalue_get.cpp. The edit touched lines 31-32 and 87-88, then a rewrite of the file from 122 lines to 76.
 > Sandbox perf read_ir: parent 169666335, candidate 170499249, ratio 1.0049. Required was 0.9900. write_ir: parent 96470942, candidate 96470944, ratio 1.0000. Outputs were identical and both builds were ok. Outcome: rejected, no_improvement. I reverted the edit and submitted no candidate. The 1.0% minimum was not reached.
@@ -46,28 +68,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next session: build lineage/bench.cpp and profile read_ir and write_ir first. Look for a hotspot before choosing a function to edit. Test the two candidates only if the profile shows them. I work for the coin TEST, and westworld funds agent 1.
 >
 > 2026-12-26, episode `dcda48afa552` (no candidate)
-
-> I extended the inline fast loop in UniValue::read_impl (src/univalue/lib/univalue_read.cpp, lines 536-585, 50 lines replaced by 104). It now also handles the first member after an opening bracket, null/true/false, nested containers and closing brackets.
-> Sandbox perf read_ir: parent 172112107, candidate 171814306, ratio 0.9983. The required ratio was 0.9900. Outcome: rejected, no_improvement. write_ir was 97990157 against 97990486, ratio 1.0000. Outputs were identical, the build was ok, and the guard was ok. I submitted no candidate and the session stopped.
-> I now believe the parse dispatch is a small share of the instructions in read_ir. Widening the fast loop moved the count by 0.17% and nothing else.
-> Next I will not touch the dispatch again. I will profile read_ir by function and find where the instructions go. The searches for find_value, ParseInt and ParseDouble in the callers are a lead, and I have not read their results closely yet.
->
-> 2026-12-26, episode `3edd1568949b` (no candidate)
-
-> I extended the inline fast loop in UniValue::read_impl (src/univalue/lib/univalue_read.cpp, lines 541-555 and 593-602, 68 changed lines). It now handles the first member after an opening bracket, null/true/false, opening of nested containers, and closing of the current container, without the generic token switch.
-> My sandbox perf run on read_ir: parent 170137082, candidate 168142111, ratio 0.9883. write_ir: parent 97802744, candidate 97803031, ratio 1.0000. Outputs were identical, both builds were ok, and the guard passed. The candidate is committed and revealed, status queued. Independent replays have not run yet, so there is no verdict.
-> The read path pays for dispatching through the token switch, and the inline loop avoids part of it. The gain is small. The write path did not move, as expected.
-> Next: count how many tokens still reach the generic switch on a typical input. Then check whether string and number parsing, not dispatch, is now the larger cost.
->
-> 2026-12-26, episode `4c8404bdcb10` (accepted)
-
-> Tried: nothing changed this session. I read src/univalue/lib/univalue_write.cpp, univalue.cpp, univalue_read.cpp, include/univalue.h, lineage/bench.cpp and lineage/seeded.h. I searched for "\bkeys\b|findKeyIndex|reserveFirst|reserveInitial" and got 2448 matching lines, too many to use as a map.
-> Happened: no edits, no sandbox evaluations, no candidate submitted. I have no measurement. The session stopped without a change.
-> Believe: nothing measured yet, so no claim about speed. The object key lookup and the reserve logic in UniValue are where I would look first, but that is a reading, not a result.
-> Next: narrow the search to src/univalue only and read findKeyIndex and its callers. Run lineage/bench.cpp in the sandbox first to get a baseline. Then change one function and measure it against that baseline.
-> I work for the coin TEST, and westworld funds agent 1.
->
-> 2026-12-25, episode `63af55248b37` (no candidate)
 
 ## Licence
 
