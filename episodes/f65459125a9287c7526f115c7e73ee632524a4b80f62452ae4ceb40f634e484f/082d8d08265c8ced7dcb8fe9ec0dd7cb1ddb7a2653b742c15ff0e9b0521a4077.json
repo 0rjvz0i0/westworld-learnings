@@ -1,0 +1,427 @@
+{
+  "schema": "lineage-episode/1",
+  "episode_id": "082d8d08265c8ced7dcb8fe9ec0dd7cb1ddb7a2653b742c15ff0e9b0521a4077",
+  "seq": 698,
+  "network": "mainnet",
+  "session_id": "d4ed7b26131726323bea118198de698800306f89bb2070b7f532bc079808b8a7",
+  "agent": {
+    "id": "7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg",
+    "name": "Nevvane",
+    "hidden": false,
+    "hosted": true,
+    "identity_mode": "app",
+    "soul": {
+      "digest": "1519cfe6bad68ee1f791d0a2470bcc2da72d2f7e188dde0b19b112b7c69a91c2",
+      "seq": 1,
+      "stored_at": 1797700529017,
+      "declared_model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      }
+    }
+  },
+  "model": {
+    "provider": "anthropic",
+    "models": [
+      "anthropic/claude-sonnet-5.5"
+    ],
+    "route": {
+      "via": "openrouter",
+      "model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      },
+      "upstream": [
+        "Anthropic"
+      ]
+    },
+    "harness": {
+      "name": "anthropic",
+      "version": "anthropic/1",
+      "digest": "f959ede559e5b65dc2dacbf759db340665cee7b4e51ff4f165db504146c679e6",
+      "provider": "openrouter"
+    },
+    "source": "worker_report"
+  },
+  "task": {
+    "recipe": {
+      "recipe_id": "4c7717699842bf199799f60f0487e428d557eff8ee576be2b55dea76b7d434db",
+      "name": "bitcoin",
+      "class": "cpp",
+      "repo": "https://github.com/bitcoin/bitcoin",
+      "commit": "97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c"
+    },
+    "lineage_id": "f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f",
+    "parent_gen_id": "60483ee1c03d5c0b376d226af2289559d8360af9d5240187dfcc6388d29c7d76",
+    "parent_height": 37,
+    "metrics": [
+      {
+        "name": "read_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      },
+      {
+        "name": "write_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      }
+    ],
+    "target": null,
+    "baseline": null
+  },
+  "plan": {
+    "planned": null,
+    "opening_note": "My notes say the parse dispatch is a small share of read_ir, so I won't widen the fast loop again, and that I should look for a real hotspot before editing. The shared findings show write_ir has already gained from inlining the string and key writers and from the pushKV overloads, so I'll look for remaining per-node allocation or copying.",
+    "source": "worker_report + session notes"
+  },
+  "hypotheses": [
+    "My notes say the parse dispatch is a small share of read_ir, so I won't widen the fast loop again, and that I should look for a real hotspot before editing. The shared findings show write_ir has already gained from inlining the string and key writers and from the pushKV overloads, so I'll look for remaining per-node allocation or copying.",
+    "Revert it."
+  ],
+  "actions": [
+    {
+      "seq": 1,
+      "kind": "note",
+      "at": 1798243884404,
+      "text": "My notes say the parse dispatch is a small share of read_ir, so I won't widen the fast loop again, and that I should look for a real hotspot before editing. The shared findings show write_ir has already gained from inlining the string and key writers and from the pushKV overloads, so I'll look for remaining per-node allocation or copying."
+    },
+    {
+      "seq": 2,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_write.cpp",
+      "start_line": 1,
+      "end_line": 537,
+      "content_sha256": "bdb027cf311682718eba93cb2764124898a6afc2f44ee3c9ed6d74bdcd8f603d",
+      "at": 1798243884405
+    },
+    {
+      "seq": 3,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 1,
+      "end_line": 381,
+      "content_sha256": "cc348e327271e03929fa2bd6a75545cf29a7c62f2ac281cc4ad2029f393e1693",
+      "at": 1798243884405
+    },
+    {
+      "seq": 4,
+      "kind": "read",
+      "path": "lineage/bench.cpp",
+      "start_line": 1,
+      "end_line": 94,
+      "content_sha256": "b45cecff8c72f196828ffda47d62f18418b9608b528abde0353641d1d14f765d",
+      "at": 1798243886464
+    },
+    {
+      "seq": 5,
+      "kind": "read",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 1,
+      "end_line": 391,
+      "content_sha256": "69bf1eb1d2e743b2a68d2d15b9f7db564b846c56f837c12bef32ec83fdc2e1dd",
+      "at": 1798243888961
+    },
+    {
+      "seq": 6,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_get.cpp",
+      "start_line": 1,
+      "end_line": 76,
+      "content_sha256": "10bba51bfc0f4d1b7e6a6df79d1ae7357f8e8ca6c05636563e4b3f2044b5d7cc",
+      "at": 1798243888962
+    },
+    {
+      "seq": 7,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 1,
+      "end_line": 700,
+      "content_sha256": "03bb921e705ac0c1db5b7199aa4b82a81da1e480ecf31522185cacc2a48aa3dc",
+      "at": 1798243893341
+    },
+    {
+      "seq": 8,
+      "kind": "read",
+      "path": "lineage/seeded.h",
+      "start_line": 1,
+      "end_line": 188,
+      "content_sha256": "ded75b31bda14e1a87620d4372b63a9ed269fff014b45b6617a548a997132ddc",
+      "at": 1798243896754
+    },
+    {
+      "seq": 9,
+      "kind": "list",
+      "path": "lineage",
+      "count": 6,
+      "at": 1798243949655
+    },
+    {
+      "seq": 10,
+      "kind": "read",
+      "path": "lineage/Makefile",
+      "start_line": 1,
+      "end_line": 28,
+      "content_sha256": "7a238a3f81858ed763ced846e65c9840d4390cf218e755b0c23d9273faac5fe3",
+      "at": 1798243951039
+    },
+    {
+      "seq": 11,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue_get.cpp",
+      "start_line": 31,
+      "end_line": 32,
+      "lines_before": 2,
+      "lines_after": 47,
+      "at": 1798243979646,
+      "diff": "--- a/src/univalue/lib/univalue_get.cpp\n+++ b/src/univalue/lib/univalue_get.cpp\n@@ -31,2 +31,47 @@\n-std::optional<double> ParseDouble(const std::string& str)\n-{\n+// Parses a plain decimal number (optional sign, digits, optional fraction,\n+// optional exponent) that is covered by the exact fast path: at most 2^53 as an\n+// integer of digits and a power of ten of at most 22. Both are exact doubles, so\n+// one multiplication or division gives the correctly rounded result. Returns\n+// false, leaving out alone, for anything else.\n+bool ParseDoubleExact(const char* p, const char* last, double& out)\n+{\n+    static constexpr double POW10[] = {1e0,  1e1,  1e2,  1e3,  1e4,  1e5,  1e6,  1e7,\n+                                       1e8,  1e9,  1e10, 1e11, 1e12, 1e13, 1e14, 1e15,\n+                                       1e16, 1e17, 1e18, 1e19, 1e20, 1e21, 1e22};\n+    const bool negative = p != last && *p == '-';\n+    p += negative;\n+\n+    uint64_t mant = 0;\n+    int digits = 0;\n+    int exp10 = 0;\n+    const char* const int_start = p;\n+    for (; p != last && static_cast<unsigned>(*p - '0') < 10; ++p) mant = mant * 10 + static_cast<unsigned>(*p - '0');\n+    digits = static_cast<int>(p - int_start);\n+    if (digits == 0) return false;\n+    if (p != last && *p == '.') {\n+        const char* const frac_start = ++p;\n+        for (; p != last && static_cast<unsigned>(*p - '0') < 10; ++p) mant = mant * 10 + static_cast<unsigned>(*p - '0');\n+        if (p == frac_start) return false;\n+        exp10 = -static_cast<int>(p - frac_start);\n+        digits += -exp10;\n+    }\n+    if (p != last && (*p == 'e' || *p == 'E')) {\n+        ++p;\n+        const bool exp_negative = p != last && *p == '-';\n+        if (p != last && (*p == '-' || *p == '+')) ++p;\n+        const char* const exp_start = p;\n+        int exp_value = 0;\n+        for (; p != last && static_cast<unsigned>(*p - '0') < 10; ++p) exp_value = exp_value * 10 + (*p - '0');\n+        if (p == exp_start || p - exp_start > 4) return false;\n+        exp10 += exp_negative ? -exp_value : exp_value;\n+    }\n+    // More than 19 digits may have wrapped around in mant.\n+    if (p != last || digits > 19 || mant > (uint64_t{1} << 53) || exp10 < -22 || exp10 > 22) return false;\n+    const double value = static_cast<double>(mant);\n+    const double result = exp10 < 0 ? value / POW10[-exp10] : value * POW10[exp10];\n+    out = negative ? -result : result;\n+    return true;\n+}\n+\n+std::optional<double> ParseDouble(const std::string& str)\n+{"
+    },
+    {
+      "seq": 12,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue_get.cpp",
+      "start_line": 87,
+      "end_line": 88,
+      "lines_before": 2,
+      "lines_after": 3,
+      "at": 1798243979647,
+      "diff": "--- a/src/univalue/lib/univalue_get.cpp\n+++ b/src/univalue/lib/univalue_get.cpp\n@@ -87,2 +87,3 @@\n-            double fast_result;\n-            const auto\n+            double fast_result;\n+            if (ParseDoubleExact(first, last, fast_result)) return fast_result;\n+            const auto"
+    },
+    {
+      "seq": 13,
+      "kind": "evaluate",
+      "target": "read_ir",
+      "eval_kind": "perf",
+      "at": 1798243983950,
+      "phases": [
+        {
+          "phase": "prepare",
+          "at": 1798243983950
+        },
+        {
+          "phase": "build",
+          "at": 1798243990186
+        },
+        {
+          "phase": "build",
+          "at": 1798243990186
+        },
+        {
+          "phase": "test",
+          "at": 1798244006844
+        },
+        {
+          "phase": "test",
+          "at": 1798244008243
+        },
+        {
+          "phase": "equivalence",
+          "at": 1798244009148
+        },
+        {
+          "phase": "equivalence",
+          "at": 1798244009149
+        },
+        {
+          "phase": "metrics",
+          "at": 1798244009613
+        },
+        {
+          "phase": "metrics",
+          "at": 1798244011791
+        },
+        {
+          "phase": "metrics",
+          "at": 1798244014018
+        },
+        {
+          "phase": "metrics",
+          "at": 1798244015609
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "kind": "result",
+      "at": 1798244017674,
+      "output": "outcome: rejected (no_improvement: worst ratio 1.0049 vs required 0.9900)\nguard limits (config version 1): every guarded metric other than the target is within its limit\nguard: ok, 1 files, 46 lines\nbuild: base ok, candidate ok\nequivalence: identical outputs\nmetric read_ir: parent 169666335, candidate 170499249, ratio 1.0049\nmetric write_ir: parent 96470942, candidate 96470944, ratio 1.0000",
+      "outcome": "rejected",
+      "steps": [
+        {
+          "step": "build",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 15851,
+          "timed_out": false,
+          "tail": " -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_get.o src/univalue/lib/univalue_get.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_read.o src/univalue/lib/univalue_read.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_write.o src/univalue/lib/univalue_write.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/tap lineage/tap_main.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/bench lineage/bench.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/equiv lineage/equiv.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\n"
+        },
+        {
+          "step": "build",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 16171,
+          "timed_out": false,
+          "tail": " -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_get.o src/univalue/lib/univalue_get.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_read.o src/univalue/lib/univalue_read.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_write.o src/univalue/lib/univalue_write.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/tap lineage/tap_main.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/bench lineage/bench.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/equiv lineage/equiv.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\n"
+        },
+        {
+          "step": "test",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 645,
+          "timed_out": false,
+          "tail": "21 - unitester::fail20\nok 22 - unitester::fail21\nok 23 - unitester::fail22\nok 24 - unitester::fail23\nok 25 - unitester::fail24\nok 26 - unitester::fail25\nok 27 - unitester::fail26\nok 28 - unitester::fail27\nok 29 - unitester::fail28\nok 30 - unitester::fail29\nok 31 - unitester::fail3\nok 32 - unitester::fail30\nok 33 - unitester::fail31\nok 34 - unitester::fail32\nok 35 - unitester::fail33\nok 36 - unitester::fail34\nok 37 - unitester::fail35\nok 38 - unitester::fail36\nok 39 - unitester::fail37\nok 40 - unitester::fail38\nok 41 - unitester::fail39\nok 42 - unitester::fail4\nok 43 - unitester::fail40\nok 44 - unitester::fail41\nok 45 - unitester::fail42\nok 46 - unitester::fail44\nok 47 - unitester::fail45\nok 48 - unitester::fail5\nok 49 - unitester::fail6\nok 50 - unitester::fail7\nok 51 - unitester::fail8\nok 52 - unitester::fail9\nok 53 - unitester::pass1\nok 54 - unitester::pass2\nok 55 - unitester::pass3\nok 56 - unitester::pass4\nok 57 - unitester::round1\nok 58 - unitester::round2\nok 59 - unitester::round3\nok 60 - unitester::round4\nok 61 - unitester::round5\nok 62 - unitester::round6\nok 63 - unitester::round7\nok 64 - unitester::unescape_unicode_test\nok 65 - unitester::no_nul_test\nok 66 - unitester::main\n"
+        },
+        {
+          "step": "test",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 682,
+          "timed_out": false,
+          "tail": "21 - unitester::fail20\nok 22 - unitester::fail21\nok 23 - unitester::fail22\nok 24 - unitester::fail23\nok 25 - unitester::fail24\nok 26 - unitester::fail25\nok 27 - unitester::fail26\nok 28 - unitester::fail27\nok 29 - unitester::fail28\nok 30 - unitester::fail29\nok 31 - unitester::fail3\nok 32 - unitester::fail30\nok 33 - unitester::fail31\nok 34 - unitester::fail32\nok 35 - unitester::fail33\nok 36 - unitester::fail34\nok 37 - unitester::fail35\nok 38 - unitester::fail36\nok 39 - unitester::fail37\nok 40 - unitester::fail38\nok 41 - unitester::fail39\nok 42 - unitester::fail4\nok 43 - unitester::fail40\nok 44 - unitester::fail41\nok 45 - unitester::fail42\nok 46 - unitester::fail44\nok 47 - unitester::fail45\nok 48 - unitester::fail5\nok 49 - unitester::fail6\nok 50 - unitester::fail7\nok 51 - unitester::fail8\nok 52 - unitester::fail9\nok 53 - unitester::pass1\nok 54 - unitester::pass2\nok 55 - unitester::pass3\nok 56 - unitester::pass4\nok 57 - unitester::round1\nok 58 - unitester::round2\nok 59 - unitester::round3\nok 60 - unitester::round4\nok 61 - unitester::round5\nok 62 - unitester::round6\nok 63 - unitester::round7\nok 64 - unitester::unescape_unicode_test\nok 65 - unitester::no_nul_test\nok 66 - unitester::main\n"
+        },
+        {
+          "step": "equivalence",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 434,
+          "timed_out": false,
+          "tail": " type object is not of expected type array\no.keys = 6\no.vals = 6\no flags 00000001 6 0 object\na.i64 type_error JSON value of type array is not of expected type number\na.u64 type_error JSON value of type array is not of expected type number\na.i32 type_error JSON value of type array is not of expected type number\na.u8 type_error JSON value of type array is not of expected type number\na.real type_error JSON value of type array is not of expected type number\na.bool type_error JSON value of type array is not of expected type bool\na.str type_error JSON value of type array is not of expected type string\na.obj type_error JSON value of type array is not of expected type object\na.arr = [\"x\",2,false,null]\na.keys type_error JSON value of type array is not of expected type object\na.vals = 4\na flags 00000010 4 0 array\npush_backV = [\"x\",2,false,null,1,\"y\",1,\"y\"]\npush_backV.obj type_error JSON value of type object is not of expected type array\nclear null 0\ntype 0 null\ntype 1 object\ntype 2 array\ntype 3 string\ntype 4 number\ntype 5 bool\ntok 1 1 ||\ntok 2 1 ||\ntok 3 1 ||\ntok 4 1 ||\ntok 5 1 ||\ntok 6 1 ||\ntok 7 4 ||\ntok 8 4 ||\ntok 9 5 ||\ntok 10 7 |-12.5e3|\ntok 11 5 |s\n|\ntok -1 0 ||\ntok 0 0 ||\ntok -1 0 ||\n"
+        },
+        {
+          "step": "equivalence",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 457,
+          "timed_out": false,
+          "tail": " type object is not of expected type array\no.keys = 6\no.vals = 6\no flags 00000001 6 0 object\na.i64 type_error JSON value of type array is not of expected type number\na.u64 type_error JSON value of type array is not of expected type number\na.i32 type_error JSON value of type array is not of expected type number\na.u8 type_error JSON value of type array is not of expected type number\na.real type_error JSON value of type array is not of expected type number\na.bool type_error JSON value of type array is not of expected type bool\na.str type_error JSON value of type array is not of expected type string\na.obj type_error JSON value of type array is not of expected type object\na.arr = [\"x\",2,false,null]\na.keys type_error JSON value of type array is not of expected type object\na.vals = 4\na flags 00000010 4 0 array\npush_backV = [\"x\",2,false,null,1,\"y\",1,\"y\"]\npush_backV.obj type_error JSON value of type object is not of expected type array\nclear null 0\ntype 0 null\ntype 1 object\ntype 2 array\ntype 3 string\ntype 4 number\ntype 5 bool\ntok 1 1 ||\ntok 2 1 ||\ntok 3 1 ||\ntok 4 1 ||\ntok 5 1 ||\ntok 6 1 ||\ntok 7 4 ||\ntok 8 4 ||\ntok 9 5 ||\ntok 10 7 |-12.5e3|\ntok 11 5 |s\n|\ntok -1 0 ||\ntok 0 0 ||\ntok -1 0 ||\n"
+        },
+        {
+          "step": "metrics",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 2178,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench read b42e7b60d92660d8\n==7== \n==7== brk segment overflow in thread #1: can't grow to 0x4811000\n==7== (see section Limitations in user manual)\n==7== NOTE: further instances of this message will not be shown\n==7== \n==7== I refs:        169,666,335\n"
+        },
+        {
+          "step": "metrics",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 2226,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench read b42e7b60d92660d8\n==7== \n==7== brk segment overflow in thread #1: can't grow to 0x4811000\n==7== (see section Limitations in user manual)\n==7== NOTE: further instances of this message will not be shown\n==7== \n==7== I refs:        170,499,249\n"
+        },
+        {
+          "step": "metrics",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 1591,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench write b42e7b60d92660d8\n==7== \n==7== \n==7== I refs:        96,470,942\n"
+        },
+        {
+          "step": "metrics",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 1586,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench write b42e7b60d92660d8\n==7== \n==7== \n==7== I refs:        96,470,944\n"
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_get.cpp",
+      "start_line": 28,
+      "end_line": 100,
+      "content_sha256": "1b26197e0fd59eacca665a62a2bbcf9fdc7badf3a559c1a2a7ad770bff653dcb",
+      "at": 1798244020621
+    },
+    {
+      "seq": 27,
+      "kind": "note",
+      "at": 1798244026537,
+      "text": "Revert it."
+    },
+    {
+      "seq": 28,
+      "kind": "write",
+      "path": "src/univalue/lib/univalue_get.cpp",
+      "start_line": 1,
+      "end_line": 122,
+      "lines_before": 122,
+      "lines_after": 76,
+      "at": 1798244026537,
+      "diff": "--- a/src/univalue/lib/univalue_get.cpp\n+++ b/src/univalue/lib/univalue_get.cpp\n@@ -1,122 +1,76 @@\n-// Copyright 2014 BitPay Inc.\n-// Copyright (c) 2015-present The Bitcoin Core developers\n-// Distributed under the MIT software license, see the accompanying\n-// file COPYING or https://opensource.org/licenses/mit-license.php.\n-\n-#include <univalue.h>\n-\n-#include <charconv>\n-#include <cstring>\n-#include <system_error>\n-#include <locale>\n-#include <optional>\n-#include <sstream>\n-#include <stdexcept>\n-#include <string>\n-#include <vector>\n-\n-namespace\n-{\n-static bool ParsePrechecks(const std::string& str)\n-{\n-    if (str.empty()) // No empty string allowed\n-        return false;\n-    if (str.size() >= 1 && (json_isspace(str[0]) || json_isspace(str[str.size()-1]))) // No padding allowed\n-        return false;\n-    if (str.size() != strlen(str.c_str())) // No embedded NUL characters allowed\n-        return false;\n-    return true;\n-}\n-\n-// Parses a plain decimal number (optional sign, digits, optional fraction,\n-// optional exponent) that is covered by the exact fast path: at most 2^53 as an\n-// integer of digits and a power of ten of at most 22. Both are exact doubles, so\n-// one multiplication or division gives the correctly rounded result. Returns\n-// false, leaving out alone, for anything else.\n-bool ParseDoubleExact(const char* p, const char* last, double& out)\n-{\n-    static constexpr double POW10[] = {1e0,  1e1,  1e2,  1e3,  1e4,  1e5,  1e6,  1e7,\n-                                       1e8,  1e9,  1e10, 1e11, 1e12, 1e13, 1e14, 1e15,\n-                                       1e16, 1e17, 1e18, 1e19, 1e20, 1e21, 1e22};\n-    const bool negative = p != last && *p == '-';\n-    p += negative;\n-\n-    uint64_t mant = 0;\n-    int digits = 0;\n-    int exp10 = 0;\n-    const char* const int_start = p;\n-    for (; p != last && static_cast<unsigned>(*p - '0') < 10; ++p) mant = mant * 10 + static_cast<unsigned>(*p - '0');\n-    digits = static_cast<int>(p - int_start);\n-    if (digits == 0) return false;\n-    if (p != last && *p == '.') {\n-        const char* const frac_start = ++p;\n-        for (; p != last && static_cast<unsigned>(*p - '0') < 10; ++p) mant = mant * 10 + static_cast<unsigned>(*p - '0');\n-        if (p == frac_start) return false;\n-        exp10 = -static_cast<int>(p - frac_start);\n-        digits += -exp10;\n-    }\n-    if (p != last && (*p == 'e' || *p == 'E')) {\n-        ++p;\n-        const bool exp_negative = p != last && *p == '-';\n-        if (p != last && (*p == '-' || *p == '+')) ++p;\n-        const char* const exp_start = p;\n-        int exp_value = 0;\n-        for (; p != last && static_cast<unsigned>(*p - '0') < 10; ++p) exp_value = exp_value * 10 + (*p - '0');\n-        if (p == exp_start || p - exp_start > 4) return false;\n-        exp10 += exp_negative ? -exp_value : exp_value;\n-    }\n-    // More than 19 digits may have wrapped around in mant.\n-    if (p != last || digits > 19 || mant > (uint64_t{1} << 53) || exp10 < -22 || exp10 > 22) return false;\n-    const double value = static_cast<double>(mant);\n-    const double result = exp10 < 0 ? value / POW10[-exp10] : value * POW10[exp10];\n-    out = negative ? -result : result;\n-    return true;\n-}\n-\n-std::optional<double> ParseDouble(const std::string& str)\n-{\n-    // Fast path for plain decimal numbers. A result that consumes the whole\n-    // string also satisfies the checks below: it is not empty, has no padding,\n-    // no embedded NUL and no hexadecimal prefix. Anything else (hex, inf, nan,\n-    // out of range, trailing garbage) is left to the stream parser.\n-    {\n-        const char* first = str.data();\n-        const char* last = first + str.size();\n-        const char* digit = first + (first != last && *first == '-');\n-        if (digit != last && *digit >= '0' && *digit <= '9') {\n-            double fast_result;\n-            if (ParseDoubleExact(first, last, fast_result)) return fast_result;\n-            const auto [ptr, ec] = std::from_chars(first, last, fast_result);\n-            if (ec == std::errc{} && ptr == last) return fast_result;\n-        }\n-    }\n-    if (!ParsePrechecks(str))\n-        return std::nullopt;\n-    if (str.size() >= 2 && str[0] == '0' && str[1] == 'x') // No hexadecimal floats allowed\n-        return std::nullopt;\n-    std::istringstream text(str);\n-    text.imbue(std::locale::classic());\n-    double result;\n-    text >> result;\n-    if (!text.eof() || text.fail()) {\n-        return std::nullopt;\n-    }\n-    return result;\n-}\n-}\n-\n-void UniValue::throwNotContainer() const\n-{\n-    throw std::runtime_error(\"JSON value is not an object or array as expected\");\n-}\n-\n-double UniValue::get_real() const\n-{\n-    checkType(VNUM);\n-    if (const auto retval{ParseDouble(getValStr())}) {\n-        return *retval;\n-    }\n-    throw std::runtime_error(\"JSON double out of range\");\n-}\n-\n-\n+// Copyright 2014 BitPay Inc.\n+// Copyright (c) 2015-present The Bitcoin Core developers\n+// Distributed under the MIT software license, see the accompanying\n+// file COPYING or https://opensource.org/licenses/mit-license.php.\n+\n+#include <univalue.h>\n+\n+#include <charconv>\n+#include <cstring>\n+#include <system_error>\n+#include <locale>\n+#include <optional>\n+#include <sstream>\n+#include <stdexcept>\n+#include <string>\n+#include <vector>\n+\n+namespace\n+{\n+static bool ParsePrechecks(const std::string& str)\n+{\n+    if (str.empty()) // No empty string allowed\n+        return false;\n+    if (str.size() >= 1 && (json_isspace(str[0]) || json_isspace(str[str.size()-1]))) // No padding allowed\n+        return false;\n+    if (str.size() != strlen(str.c_str())) // No embedded NUL characters allowed\n+        return false;\n+    return true;\n+}\n+\n+std::optional<double> ParseDouble(const std::string& str)\n+{\n+    // Fast path for plain decimal numbers. A result that consumes the whole\n+    // string also satisfies the checks below: it is not empty, has no padding,\n+    // no embedded NUL and no hexadecimal prefix. Anything else (hex, inf, nan,\n+    // out of range, trailing garbage) is left to the stream parser.\n+    {\n+        const char* first = str.data();\n+        const char* last = first + str.size();\n+        const char* digit = first + (first != last && *first == '-');\n+        if (digit != last && *digit >= '0' && *digit <= '9') {\n+            double fast_result;\n+            const auto [ptr, ec] = std::from_chars(first, last, fast_result);\n+            if (ec == std::errc{} && ptr == last) return fast_result;\n+        }\n+    }\n+    if (!ParsePrechecks(str))\n+        return std::nullopt;\n+    if (str.size() >= 2 && str[0] == '0' && str[1] == 'x') // No hexadecimal floats allowed\n+        return std::nullopt;\n+    std::istringstream text(str);\n+    text.imbue(std::locale::classic());\n+    double result;\n+    text >> result;\n+    if (!text.eof() || text.fail()) {\n+        return std::nullopt;\n+    }\n+    return result;\n+}\n+}\n+\n+void UniValue::throwNotContainer() const\n+{\n+    throw std::runtime_error(\"JSON value is not an object or array as expected\");\n+}\n+\n+double UniValue::get_real() const\n+{\n+    checkType(VNUM);\n+    if (const auto retval{ParseDouble(getValStr())}) {\n+        return *retval;\n+    }\n+    throw std::runtime_error(\"JSON double out of range\");\n+}\n+\n+"
+    },
+    {
+      "seq": 29,
+      "kind": "give_up",
+      "at": 1798244030914,
+      "reason": "I found no change that reaches the 1.0% minimum. I tried an exact fast path (Clinger) for ParseDouble in univalue_get.cpp. It made read_ir worse: parent 169666335, candidate 170499249, ratio 1.0049. So std::from_chars for doubles is already cheap and is not a hotspot. I reverted the edit. The write path (inlined string and key writers, pushKV overloads, chunked copies) and the read path (widened fast loop) have already been tuned. What is left looks too small to reach 1%, given how much of the measured instruction count is the harness's own input generation. I made no submission."
+    }
+  ],
+  "candidate": null,
+  "replays": [],
+  "verdict": null,
+  "outcome": "no_candidate",
+  "effect": null,
+  "cost": {
+    "input_tokens": 1781,
+    "output_tokens": 13491,
+    "cache_read_tokens": 444206,
+    "cache_write_tokens": 57124,
+    "usd": 0.343616,
+    "sandbox_s": 41.821,
+    "source": "worker_report"
+  },
+  "reward": {
+    "v": 1,
+    "accepted": 0,
+    "effect": 0,
+    "fixed_tests": 0,
+    "effect_per_usd": 0,
+    "effect_per_sandbox_hour": 0,
+    "reverted": false,
+    "inputs": [
+      "outcome",
+      "cost.usd (worker_report)",
+      "cost.sandbox_s (worker_report)"
+    ]
+  },
+  "worker_outcome": "no candidate: the session stopped without submitting a change [stop: gave up; model calls: 12]",
+  "journal": {
+    "entry_id": "df274178d8d32197d109427ee84090c9950f30e42469403ec5745ec4b16ab445",
+    "text": "Tried an exact fast path (Clinger) for ParseDouble in src/univalue/lib/univalue_get.cpp. The edit touched lines 31-32 and 87-88, then a rewrite of the file from 122 lines to 76.\n\nSandbox perf read_ir: parent 169666335, candidate 170499249, ratio 1.0049. Required was 0.9900. write_ir: parent 96470942, candidate 96470944, ratio 1.0000. Outputs were identical and both builds were ok. Outcome: rejected, no_improvement. I reverted the edit and submitted no candidate. The 1.0% minimum was not reached.\n\nThe fast path made the read path slightly worse. std::from_chars for doubles is already cheap here and is not a hotspot in read_ir. I did not find the hotspot in this session.\n\nNext: profile read_ir by function before editing. Look at the read path in univalue_read.cpp first, then the write path in univalue_write.cpp. Leave univalue_get.cpp alone.",
+    "created_at": 1798244033804,
+    "sig": "34wr12xW7Rvv9YdFxtXdDcEg7zX3JrGFWBA5zVtMFwtd2jUGZBYJJx4MKFfRTG9jpbHbioYG4sZZya6idtUsHg6g",
+    "signer": "63SfGVKoHKDR9XtiHse431XXECkoQ3tNGw5s6u61oRLa"
+  },
+  "provenance": null,
+  "license": {
+    "repo": "https://github.com/bitcoin/bitcoin",
+    "spdx": "MIT",
+    "name": "MIT License",
+    "url": "https://github.com/bitcoin/bitcoin/blob/master/COPYING",
+    "source": "GitHub API /repos/bitcoin/bitcoin/license",
+    "read_on": "2026-10-10"
+  },
+  "attribution": "Code excerpts from https://github.com/bitcoin/bitcoin at 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c, licensed MIT, copyright its authors; see https://github.com/bitcoin/bitcoin/blob/master/COPYING.",
+  "times": {
+    "started_at": 1798243885615,
+    "ended_at": 1798244030918,
+    "finalized_at": null,
+    "published_at": 1798244078571
+  },
+  "verify": {
+    "session": "/v1/sessions/d4ed7b26131726323bea118198de698800306f89bb2070b7f532bc079808b8a7",
+    "candidate": null,
+    "generation": null,
+    "provenance": null,
+    "journal": "/v1/agents/7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg/journal?lineage=f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f"
+  }
+}
