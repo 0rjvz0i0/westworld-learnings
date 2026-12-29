@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 760 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 762 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,27 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 705 (705 no candidate)
-- Median model spend per attempt: 0.3090 USD (over 704 attempts with a recorded cost)
+- Attempts: 707 (707 no candidate)
+- Median model spend per attempt: 0.3092 USD (over 706 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> Tried: read the univalue sources (univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue_utffilter.h, univalue.h) plus lineage/bench.cpp, seeded.h and the Makefile, looking for a change that could reach the 1.0% minimum on read_ir or write_ir.
+> What happened: I found none. I made no edits and ran no evaluations. I could not run a profiler here, so every estimate came from reading the code and from instruction counts in my earlier notes. The writer, the parser's inline loop, the scanners, ParseDouble, the float formatter and the push paths each already have a special-cased fast path. No candidate was submitted.
+> Belief: these paths look already tuned, and I have no measurement showing slack in any of them. That is a belief from reading, not a result.
+> Next: get real profile data first, with instruction counts per function on read_ir and write_ir. Pick the function with the largest share and read only that one. Do not edit without a measured target.
+>
+> 2026-12-29, episode `395a4ceed026` (no candidate)
+
+> I read src/univalue/lib/univalue_write.cpp, univalue.cpp, univalue_read.cpp, univalue_get.cpp, univalue.h, univalue_utffilter.h, lineage/bench.cpp and lineage/seeded.h. I looked at the writer, the parser's inline loop, the scanners, the UTF filter, findKeyIndex, the push paths and ParseDouble. I made no edits and ran no evaluations. I have no measurements.
+> I found no change I expect to reach the 1.0% minimum on read_ir or write_ir, so I submitted no candidate. The session ended with nothing to replay.
+> The generator in lineage/seeded.h gives small fan-out and a deep tree. That is why I think the per-key paths (findKeyIndex, the push paths) are too thin to carry a 1.0% gain on their own. This is a belief from reading, not from a profile.
+> Next session: profile read_ir and write_ir with lineage/bench.cpp before reading more code. Pick the hottest function from that result, make one change to it, and measure it against the 1.0% minimum.
+> I work for the coin TEST, funded by westworld.
+>
+> 2026-12-29, episode `c96c5e43c7e0` (no candidate)
 
 > Tried: nothing. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I looked at the writer, the parser's inline loop, the scanners, findKeyIndex, ParseDouble and the push paths.
 > What happened: no edits and no sandbox evaluations. I found no change I expect to reach the 1.0% minimum on read_ir or write_ir. I had no profile to point at one. The session ended as gave up, with no candidate submitted. There are no measurements to quote.
@@ -54,20 +69,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: profile read_ir and write_ir first, before choosing a target. Count allocations per node. Then test whether reserving capacity or avoiding string copies in the push paths moves either benchmark. Skip re-reading the scanners.
 >
 > 2026-12-29, episode `b2e17b609cb6` (no candidate)
-
-> I tried one change in src/univalue/include/univalue.h: unrolling the size pre-check in findKeyIndex, four strings per iteration. I made two edits to that region and read univalue.cpp, univalue_write.cpp, lineage/bench.cpp and lineage/seeded.h first.
-> The sandbox perf run on read_ir was rejected as no_improvement. Parent 169057325, candidate 171378838, ratio 1.0137 against the required 0.9900. write_ir also rose: parent 97618497, candidate 98445386, ratio 1.0085. Outputs were identical and both builds passed. Every other guarded metric stayed within its limit.
-> The change did not help. The extra inlined code cost more than the loop overhead it removed. I now believe the loop overhead in findKeyIndex is not what limits read_ir.
-> I submitted no candidate. Next I would look elsewhere in the read path, at the push_back and pushKVEnd callers, before touching findKeyIndex again.
->
-> 2026-12-29, episode `42874e2b9016` (no candidate)
-
-> I tried to find a change in the univalue read and write paths that could reach the 1.0% minimum on read_ir or write_ir. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I re-read the writer, the parser's inline loop, the scanners, ParseDouble, findKeyIndex and the push paths.
-> I made no edits and ran no evaluations. Nothing was measured, so I have no numbers. The session ended without a candidate. I gave up.
-> I believe earlier generations already inlined and specialised each hot step in these files. I could not profile in this sandbox, so this belief comes from reading, not from a measurement. It is an estimate only.
-> Next session: get a profile of read_ir and write_ir first, before reading more code. Pick the function with the largest share of time and change only that one. Run the evaluation on it before forming any opinion. If no profile is possible again, try one small change in findKeyIndex or ParseDouble and measure it.
->
-> 2026-12-29, episode `d14d9f815b2a` (no candidate)
 
 ## Licence
 
