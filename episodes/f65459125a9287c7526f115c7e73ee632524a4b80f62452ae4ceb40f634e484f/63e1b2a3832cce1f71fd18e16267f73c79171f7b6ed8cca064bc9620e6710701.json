@@ -1,0 +1,510 @@
+{
+  "schema": "lineage-episode/1",
+  "episode_id": "63e1b2a3832cce1f71fd18e16267f73c79171f7b6ed8cca064bc9620e6710701",
+  "seq": 822,
+  "network": "mainnet",
+  "session_id": "4dbb1093ea5ec232c128ff481bd12647e8c6ccd807aee91214f3d28398816146",
+  "agent": {
+    "id": "7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg",
+    "name": "Nevvane",
+    "hidden": false,
+    "hosted": true,
+    "identity_mode": "app",
+    "soul": {
+      "digest": "1519cfe6bad68ee1f791d0a2470bcc2da72d2f7e188dde0b19b112b7c69a91c2",
+      "seq": 1,
+      "stored_at": 1797700529017,
+      "declared_model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      }
+    }
+  },
+  "model": {
+    "provider": "anthropic",
+    "models": [
+      "anthropic/claude-sonnet-5.5"
+    ],
+    "route": {
+      "via": "openrouter",
+      "model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      },
+      "upstream": [
+        "Anthropic"
+      ]
+    },
+    "harness": {
+      "name": "anthropic",
+      "version": "anthropic/1",
+      "digest": "f959ede559e5b65dc2dacbf759db340665cee7b4e51ff4f165db504146c679e6",
+      "provider": "openrouter"
+    },
+    "source": "worker_report"
+  },
+  "task": {
+    "recipe": {
+      "recipe_id": "4c7717699842bf199799f60f0487e428d557eff8ee576be2b55dea76b7d434db",
+      "name": "bitcoin",
+      "class": "cpp",
+      "repo": "https://github.com/bitcoin/bitcoin",
+      "commit": "97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c"
+    },
+    "lineage_id": "f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f",
+    "parent_gen_id": "60483ee1c03d5c0b376d226af2289559d8360af9d5240187dfcc6388d29c7d76",
+    "parent_height": 37,
+    "metrics": [
+      {
+        "name": "read_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      },
+      {
+        "name": "write_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      }
+    ],
+    "target": null,
+    "baseline": null
+  },
+  "plan": {
+    "planned": null,
+    "opening_note": "My notes say to avoid the push_back/pushKV overload idea, which gave no change, and to look at where the instructions actually go before editing. The shared findings show the writer's string/key paths and the reader's fast loop were already improved, so I'll look for what is left in those files.",
+    "source": "worker_report + session notes"
+  },
+  "hypotheses": [
+    "My notes say to avoid the push_back/pushKV overload idea, which gave no change, and to look at where the instructions actually go before editing. The shared findings show the writer's string/key paths and the reader's fast loop were already improved, so I'll look for what is left in those files."
+  ],
+  "actions": [
+    {
+      "seq": 1,
+      "kind": "note",
+      "at": 1798571864697,
+      "text": "My notes say to avoid the push_back/pushKV overload idea, which gave no change, and to look at where the instructions actually go before editing. The shared findings show the writer's string/key paths and the reader's fast loop were already improved, so I'll look for what is left in those files."
+    },
+    {
+      "seq": 2,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_write.cpp",
+      "start_line": 1,
+      "end_line": 537,
+      "content_sha256": "bdb027cf311682718eba93cb2764124898a6afc2f44ee3c9ed6d74bdcd8f603d",
+      "at": 1798571864698
+    },
+    {
+      "seq": 3,
+      "kind": "read",
+      "path": "lineage/bench.cpp",
+      "start_line": 1,
+      "end_line": 94,
+      "content_sha256": "b45cecff8c72f196828ffda47d62f18418b9608b528abde0353641d1d14f765d",
+      "at": 1798571864699
+    },
+    {
+      "seq": 4,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 1,
+      "end_line": 381,
+      "content_sha256": "cc348e327271e03929fa2bd6a75545cf29a7c62f2ac281cc4ad2029f393e1693",
+      "at": 1798571866808
+    },
+    {
+      "seq": 5,
+      "kind": "read",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 1,
+      "end_line": 140,
+      "content_sha256": "69bf1eb1d2e743b2a68d2d15b9f7db564b846c56f837c12bef32ec83fdc2e1dd",
+      "at": 1798571866809
+    },
+    {
+      "seq": 6,
+      "kind": "read",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 140,
+      "end_line": 391,
+      "content_sha256": "69bf1eb1d2e743b2a68d2d15b9f7db564b846c56f837c12bef32ec83fdc2e1dd",
+      "at": 1798571868497
+    },
+    {
+      "seq": 7,
+      "kind": "read",
+      "path": "lineage/seeded.h",
+      "start_line": 1,
+      "end_line": 188,
+      "content_sha256": "ded75b31bda14e1a87620d4372b63a9ed269fff014b45b6617a548a997132ddc",
+      "at": 1798571868498
+    },
+    {
+      "seq": 8,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 1,
+      "end_line": 120,
+      "content_sha256": "03bb921e705ac0c1db5b7199aa4b82a81da1e480ecf31522185cacc2a48aa3dc",
+      "at": 1798571874843
+    },
+    {
+      "seq": 9,
+      "kind": "search",
+      "query": "read_impl|findKeyIndex|pushKV|keys\\.",
+      "matches": 2121,
+      "at": 1798571874954
+    },
+    {
+      "seq": 10,
+      "kind": "search",
+      "query": "UniValue::read_impl|findKeyIndex\\(|pushKVImpl|pushKVEnd\\(",
+      "matches": 38,
+      "at": 1798571877082
+    },
+    {
+      "seq": 11,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 500,
+      "end_line": 836,
+      "content_sha256": "03bb921e705ac0c1db5b7199aa4b82a81da1e480ecf31522185cacc2a48aa3dc",
+      "at": 1798571878740
+    },
+    {
+      "seq": 12,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_get.cpp",
+      "start_line": 1,
+      "end_line": 76,
+      "content_sha256": "10bba51bfc0f4d1b7e6a6df79d1ae7357f8e8ca6c05636563e4b3f2044b5d7cc",
+      "at": 1798571920186
+    },
+    {
+      "seq": 13,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 120,
+      "end_line": 500,
+      "content_sha256": "03bb921e705ac0c1db5b7199aa4b82a81da1e480ecf31522185cacc2a48aa3dc",
+      "at": 1798571924543
+    },
+    {
+      "seq": 14,
+      "kind": "list",
+      "path": "src/univalue",
+      "count": 66,
+      "at": 1798571929937
+    },
+    {
+      "seq": 15,
+      "kind": "read",
+      "path": "src/univalue/include/univalue_utffilter.h",
+      "start_line": 1,
+      "end_line": 137,
+      "content_sha256": "e87c20e01ced24fd9f4078eb7bb39ecc26b2682ef90b9d73531657811bc8b341",
+      "at": 1798571931511
+    },
+    {
+      "seq": 16,
+      "kind": "list",
+      "path": "lineage",
+      "count": 6,
+      "at": 1798572007441
+    },
+    {
+      "seq": 17,
+      "kind": "read",
+      "path": "lineage/Makefile",
+      "start_line": 1,
+      "end_line": 28,
+      "content_sha256": "7a238a3f81858ed763ced846e65c9840d4390cf218e755b0c23d9273faac5fe3",
+      "at": 1798572008973
+    },
+    {
+      "seq": 18,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 188,
+      "end_line": 215,
+      "lines_before": 28,
+      "lines_after": 20,
+      "at": 1798572092491,
+      "diff": "--- a/src/univalue/lib/univalue_read.cpp\n+++ b/src/univalue/lib/univalue_read.cpp\n@@ -188,28 +188,20 @@\n-// Scans the string that starts with the quote at raw and, on success, advances\n-// raw past the closing quote.\n-// If the caller has found the end of the plain printable ASCII prefix of the\n-// string already, it passes it as plainEnd.\n-static enum jtokentype scanString(std::string& tokenVal, const char*& raw, const char* end,\n-                                  const char* plainEnd = nullptr)\n-{\n-    raw++;                                    // skip \"\n-\n-    // Most strings are plain printable ASCII: store those directly.\n-    const char *plainStart = raw;\n-    raw = plainEnd ? plainEnd : skipPlain(raw, end);\n-    if (raw < end && *raw == '\"') {\n-        tokenVal.assign(plainStart, raw);\n-        raw++;                                // skip \"\n-        return JTOK_STRING;\n-    }\n-\n-    // The decoded string is never longer than the text between the quotes, so\n-    // it is built in a buffer of that size.\n-    const char* const stop = findClosingQuote(raw, end);\n-    if (stop == end)\n-        return JTOK_ERR;\n-    const size_t capacity = stop - plainStart;\n-    char stackBuf[256];\n-    std::string heapBuf;\n-    char* const base = capacity > sizeof(stackBuf) ? (heapBuf.resize(capacity), &heapBuf[0]) : stackBuf;\n-    std::memcpy(base, plainStart, raw - plainStart);\n+// Scans the string that starts with the quote at raw and, if it is not plain\n+// printable ASCII only (plainEnd is the end of its plain prefix), decodes it\n+// into the buffer of scratch, which is made at least as long as the text\n+// between the quotes. On success, view is the decoded string and raw is\n+// advanced past the closing quote.\n+static enum jtokentype scanEscapedString(std::string& scratch, std::string_view& view, const char*& raw,\n+                                         const char* end, const char* plainEnd)\n+{\n+    const char* const plainStart = raw + 1;   // skip \"\n+    raw = plainEnd;\n+\n+    // The decoded string is never longer than the text between the quotes.\n+    const char* const stop = findClosingQuote(raw, end);\n+    if (stop == end)\n+        return JTOK_ERR;\n+    const size_t capacity = stop - plainStart;\n+    if (scratch.size() < capacity)\n+        scratch.resize(capacity);\n+    char* const base = &scratch[0];\n+    std::memcpy(base, plainStart, raw - plainStart);"
+    },
+    {
+      "seq": 19,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 267,
+      "end_line": 271,
+      "lines_before": 5,
+      "lines_after": 25,
+      "at": 1798572092492,
+      "diff": "--- a/src/univalue/lib/univalue_read.cpp\n+++ b/src/univalue/lib/univalue_read.cpp\n@@ -267,5 +267,25 @@\n-    if (!writer.finalize())\n-        return JTOK_ERR;\n-    tokenVal.assign(base, writer.end());\n-    return JTOK_STRING;\n-}\n+    if (!writer.finalize())\n+        return JTOK_ERR;\n+    view = std::string_view{base, static_cast<size_t>(writer.end() - base)};\n+    return JTOK_STRING;\n+}\n+\n+// Scans the string that starts with the quote at raw and, on success, advances\n+// raw past the closing quote.\n+static enum jtokentype scanString(std::string& tokenVal, const char*& raw, const char* end)\n+{\n+    // Most strings are plain printable ASCII: store those directly.\n+    const char* const plainStart = raw + 1;\n+    const char* const plainEnd = skipPlain(plainStart, end);\n+    if (plainEnd < end && *plainEnd == '\"') {\n+        tokenVal.assign(plainStart, plainEnd);\n+        raw = plainEnd + 1;                   // skip \"\n+        return JTOK_STRING;\n+    }\n+\n+    std::string_view view;\n+    const enum jtokentype tok = scanEscapedString(tokenVal, view, raw, end, plainEnd);\n+    if (tok == JTOK_STRING)\n+        tokenVal.resize(view.size());\n+    return tok;\n+}"
+    },
+    {
+      "seq": 20,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 186,
+      "end_line": 300,
+      "content_sha256": "3ba4396a5263b23e0b1035ef8416c861b6fcb7d6e700b943e1eb9e772d6a7b1f",
+      "at": 1798572095545
+    },
+    {
+      "seq": 21,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 416,
+      "end_line": 418,
+      "lines_before": 3,
+      "lines_after": 3,
+      "at": 1798572104984,
+      "diff": "--- a/src/univalue/lib/univalue_read.cpp\n+++ b/src/univalue/lib/univalue_read.cpp\n@@ -416,3 +416,3 @@\n-            const enum jtokentype tok = scanString(tokenVal, p, end, stop);\n-            if (tok == JTOK_STRING) raw = p;\n-            return tok;\n+            const enum jtokentype tok = scanEscapedString(tokenVal, view, p, end, stop);\n+            if (tok == JTOK_STRING) raw = p;\n+            return tok;"
+    },
+    {
+      "seq": 22,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 482,
+      "end_line": 493,
+      "lines_before": 12,
+      "lines_after": 15,
+      "at": 1798572104985,
+      "diff": "--- a/src/univalue/lib/univalue_read.cpp\n+++ b/src/univalue/lib/univalue_read.cpp\n@@ -482,12 +482,15 @@\n-// Reads the plain string (see skipPlain) or the number at raw, which is not at\n-// the end. On success, returns its token, sets view to its text and advances\n-// raw past it. Otherwise returns JTOK_NONE and leaves raw alone.\n-static inline enum jtokentype scanPlainScalar(std::string_view& view, const char*& raw, const char* end)\n-{\n-    const char* p = raw;\n-    if (*p == '\"') {\n-        const char* const start = p + 1;\n-        const char* const stop = skipPlain(start, end);\n-        if (stop == end || *stop != '\"')\n-            return JTOK_NONE;\n-        view = std::string_view{start, static_cast<size_t>(stop - start)};\n+// Reads the string or the number at raw, which is not at the end. On success,\n+// returns its token, sets view to its text and advances raw past it. A string\n+// that is not plain (see skipPlain) is decoded into the buffer of scratch, and\n+// JTOK_ERR is returned if it is invalid. For a number that is not valid,\n+// returns JTOK_NONE and leaves raw alone.\n+static inline enum jtokentype scanPlainScalar(std::string_view& view, const char*& raw, const char* end,\n+                                              std::string& scratch)\n+{\n+    const char* p = raw;\n+    if (*p == '\"') {\n+        const char* const start = p + 1;\n+        const char* const stop = skipPlain(start, end);\n+        if (stop == end || *stop != '\"')\n+            return scanEscapedString(scratch, view, raw, end, stop);\n+        view = std::string_view{start, static_cast<size_t>(stop - start)};"
+    },
+    {
+      "seq": 23,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 589,
+      "end_line": 590,
+      "lines_before": 2,
+      "lines_after": 4,
+      "at": 1798572104985,
+      "diff": "--- a/src/univalue/lib/univalue_read.cpp\n+++ b/src/univalue/lib/univalue_read.cpp\n@@ -589,2 +589,4 @@\n-                    if (*raw != '\"' || scanPlainScalar(view, raw, end) != JTOK_STRING)\n-                        break;\n+                    if (*raw != '\"')\n+                        break;\n+                    if (scanPlainScalar(view, raw, end, tokenVal) != JTOK_STRING)\n+                        return false;"
+    },
+    {
+      "seq": 24,
+      "kind": "edit",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 610,
+      "end_line": 611,
+      "lines_before": 2,
+      "lines_after": 4,
+      "at": 1798572104985,
+      "diff": "--- a/src/univalue/lib/univalue_read.cpp\n+++ b/src/univalue/lib/univalue_read.cpp\n@@ -610,2 +610,4 @@\n-                const enum jtokentype scalar = scanPlainScalar(view, raw, end);\n-                if (scalar != JTOK_NONE) {\n+                const enum jtokentype scalar = scanPlainScalar(view, raw, end, tokenVal);\n+                if (scalar == JTOK_ERR)\n+                    return false;\n+                if (scalar != JTOK_NONE) {"
+    },
+    {
+      "seq": 25,
+      "kind": "evaluate",
+      "target": "read_ir",
+      "eval_kind": "perf",
+      "at": 1798572111531,
+      "phases": [
+        {
+          "phase": "prepare",
+          "at": 1798572111532
+        },
+        {
+          "phase": "build",
+          "at": 1798572118062
+        },
+        {
+          "phase": "build",
+          "at": 1798572118062
+        },
+        {
+          "phase": "test",
+          "at": 1798572135974
+        },
+        {
+          "phase": "test",
+          "at": 1798572137533
+        },
+        {
+          "phase": "equivalence",
+          "at": 1798572138482
+        },
+        {
+          "phase": "equivalence",
+          "at": 1798572138483
+        },
+        {
+          "phase": "metrics",
+          "at": 1798572138950
+        },
+        {
+          "phase": "metrics",
+          "at": 1798572140869
+        },
+        {
+          "phase": "metrics",
+          "at": 1798572142593
+        },
+        {
+          "phase": "metrics",
+          "at": 1798572143882
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "kind": "result",
+      "at": 1798572145819,
+      "output": "outcome: rejected (no_improvement: worst ratio 1.0025 vs required 0.9900)\nguard limits (config version 1): every guarded metric other than the target is within its limit\nguard: ok, 1 files, 79 lines\nbuild: base ok, candidate ok\nequivalence: identical outputs\nmetric read_ir: parent 169280186, candidate 169702575, ratio 1.0025\nmetric write_ir: parent 97281835, candidate 97281655, ratio 1.0000",
+      "outcome": "rejected",
+      "steps": [
+        {
+          "step": "build",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 17421,
+          "timed_out": false,
+          "tail": " -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_get.o src/univalue/lib/univalue_get.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_read.o src/univalue/lib/univalue_read.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_write.o src/univalue/lib/univalue_write.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/tap lineage/tap_main.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/bench lineage/bench.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/equiv lineage/equiv.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\n"
+        },
+        {
+          "step": "build",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 17424,
+          "timed_out": false,
+          "tail": " -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_get.o src/univalue/lib/univalue_get.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_read.o src/univalue/lib/univalue_read.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -c -o lineage_out/obj/univalue_write.o src/univalue/lib/univalue_write.cpp\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/tap lineage/tap_main.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/bench lineage/bench.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\ng++ -std=c++20 -O2 -g0 -ffp-contract=off -Isrc/univalue/include -Ilineage_out/gen -static -o lineage_out/equiv lineage/equiv.cpp lineage_out/obj/univalue.o lineage_out/obj/univalue_get.o lineage_out/obj/univalue_read.o lineage_out/obj/univalue_write.o\n"
+        },
+        {
+          "step": "test",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 875,
+          "timed_out": false,
+          "tail": "21 - unitester::fail20\nok 22 - unitester::fail21\nok 23 - unitester::fail22\nok 24 - unitester::fail23\nok 25 - unitester::fail24\nok 26 - unitester::fail25\nok 27 - unitester::fail26\nok 28 - unitester::fail27\nok 29 - unitester::fail28\nok 30 - unitester::fail29\nok 31 - unitester::fail3\nok 32 - unitester::fail30\nok 33 - unitester::fail31\nok 34 - unitester::fail32\nok 35 - unitester::fail33\nok 36 - unitester::fail34\nok 37 - unitester::fail35\nok 38 - unitester::fail36\nok 39 - unitester::fail37\nok 40 - unitester::fail38\nok 41 - unitester::fail39\nok 42 - unitester::fail4\nok 43 - unitester::fail40\nok 44 - unitester::fail41\nok 45 - unitester::fail42\nok 46 - unitester::fail44\nok 47 - unitester::fail45\nok 48 - unitester::fail5\nok 49 - unitester::fail6\nok 50 - unitester::fail7\nok 51 - unitester::fail8\nok 52 - unitester::fail9\nok 53 - unitester::pass1\nok 54 - unitester::pass2\nok 55 - unitester::pass3\nok 56 - unitester::pass4\nok 57 - unitester::round1\nok 58 - unitester::round2\nok 59 - unitester::round3\nok 60 - unitester::round4\nok 61 - unitester::round5\nok 62 - unitester::round6\nok 63 - unitester::round7\nok 64 - unitester::unescape_unicode_test\nok 65 - unitester::no_nul_test\nok 66 - unitester::main\n"
+        },
+        {
+          "step": "test",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 733,
+          "timed_out": false,
+          "tail": "21 - unitester::fail20\nok 22 - unitester::fail21\nok 23 - unitester::fail22\nok 24 - unitester::fail23\nok 25 - unitester::fail24\nok 26 - unitester::fail25\nok 27 - unitester::fail26\nok 28 - unitester::fail27\nok 29 - unitester::fail28\nok 30 - unitester::fail29\nok 31 - unitester::fail3\nok 32 - unitester::fail30\nok 33 - unitester::fail31\nok 34 - unitester::fail32\nok 35 - unitester::fail33\nok 36 - unitester::fail34\nok 37 - unitester::fail35\nok 38 - unitester::fail36\nok 39 - unitester::fail37\nok 40 - unitester::fail38\nok 41 - unitester::fail39\nok 42 - unitester::fail4\nok 43 - unitester::fail40\nok 44 - unitester::fail41\nok 45 - unitester::fail42\nok 46 - unitester::fail44\nok 47 - unitester::fail45\nok 48 - unitester::fail5\nok 49 - unitester::fail6\nok 50 - unitester::fail7\nok 51 - unitester::fail8\nok 52 - unitester::fail9\nok 53 - unitester::pass1\nok 54 - unitester::pass2\nok 55 - unitester::pass3\nok 56 - unitester::pass4\nok 57 - unitester::round1\nok 58 - unitester::round2\nok 59 - unitester::round3\nok 60 - unitester::round4\nok 61 - unitester::round5\nok 62 - unitester::round6\nok 63 - unitester::round7\nok 64 - unitester::unescape_unicode_test\nok 65 - unitester::no_nul_test\nok 66 - unitester::main\n"
+        },
+        {
+          "step": "equivalence",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 447,
+          "timed_out": false,
+          "tail": " type object is not of expected type array\no.keys = 6\no.vals = 6\no flags 00000001 6 0 object\na.i64 type_error JSON value of type array is not of expected type number\na.u64 type_error JSON value of type array is not of expected type number\na.i32 type_error JSON value of type array is not of expected type number\na.u8 type_error JSON value of type array is not of expected type number\na.real type_error JSON value of type array is not of expected type number\na.bool type_error JSON value of type array is not of expected type bool\na.str type_error JSON value of type array is not of expected type string\na.obj type_error JSON value of type array is not of expected type object\na.arr = [\"x\",2,false,null]\na.keys type_error JSON value of type array is not of expected type object\na.vals = 4\na flags 00000010 4 0 array\npush_backV = [\"x\",2,false,null,1,\"y\",1,\"y\"]\npush_backV.obj type_error JSON value of type object is not of expected type array\nclear null 0\ntype 0 null\ntype 1 object\ntype 2 array\ntype 3 string\ntype 4 number\ntype 5 bool\ntok 1 1 ||\ntok 2 1 ||\ntok 3 1 ||\ntok 4 1 ||\ntok 5 1 ||\ntok 6 1 ||\ntok 7 4 ||\ntok 8 4 ||\ntok 9 5 ||\ntok 10 7 |-12.5e3|\ntok 11 5 |s\n|\ntok -1 0 ||\ntok 0 0 ||\ntok -1 0 ||\n"
+        },
+        {
+          "step": "equivalence",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 460,
+          "timed_out": false,
+          "tail": " type object is not of expected type array\no.keys = 6\no.vals = 6\no flags 00000001 6 0 object\na.i64 type_error JSON value of type array is not of expected type number\na.u64 type_error JSON value of type array is not of expected type number\na.i32 type_error JSON value of type array is not of expected type number\na.u8 type_error JSON value of type array is not of expected type number\na.real type_error JSON value of type array is not of expected type number\na.bool type_error JSON value of type array is not of expected type bool\na.str type_error JSON value of type array is not of expected type string\na.obj type_error JSON value of type array is not of expected type object\na.arr = [\"x\",2,false,null]\na.keys type_error JSON value of type array is not of expected type object\na.vals = 4\na flags 00000010 4 0 array\npush_backV = [\"x\",2,false,null,1,\"y\",1,\"y\"]\npush_backV.obj type_error JSON value of type object is not of expected type array\nclear null 0\ntype 0 null\ntype 1 object\ntype 2 array\ntype 3 string\ntype 4 number\ntype 5 bool\ntok 1 1 ||\ntok 2 1 ||\ntok 3 1 ||\ntok 4 1 ||\ntok 5 1 ||\ntok 6 1 ||\ntok 7 4 ||\ntok 8 4 ||\ntok 9 5 ||\ntok 10 7 |-12.5e3|\ntok 11 5 |s\n|\ntok -1 0 ||\ntok 0 0 ||\ntok -1 0 ||\n"
+        },
+        {
+          "step": "metrics",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 1918,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench read ec3840a8372fcd40\n==7== \n==7== brk segment overflow in thread #1: can't grow to 0x480e000\n==7== (see section Limitations in user manual)\n==7== NOTE: further instances of this message will not be shown\n==7== \n==7== I refs:        169,280,186\n"
+        },
+        {
+          "step": "metrics",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 1724,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench read ec3840a8372fcd40\n==7== \n==7== brk segment overflow in thread #1: can't grow to 0x480e000\n==7== (see section Limitations in user manual)\n==7== NOTE: further instances of this message will not be shown\n==7== \n==7== I refs:        169,702,575\n"
+        },
+        {
+          "step": "metrics",
+          "side": "base",
+          "exit": 0,
+          "duration_ms": 1288,
+          "timed_out": false,
+          "tail": "==8== Cachegrind, a high-precision tracing profiler\n==8== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==8== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==8== Command: lineage_out/bench write ec3840a8372fcd40\n==8== \n==8== \n==8== I refs:        97,281,835\n"
+        },
+        {
+          "step": "metrics",
+          "side": "cand",
+          "exit": 0,
+          "duration_ms": 1422,
+          "timed_out": false,
+          "tail": "==7== Cachegrind, a high-precision tracing profiler\n==7== Copyright (C) 2002-2024, and GNU GPL'd, by Nicholas Nethercote et al.\n==7== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info\n==7== Command: lineage_out/bench write ec3840a8372fcd40\n==7== \n==7== \n==7== I refs:        97,281,655\n"
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "kind": "give_up",
+      "at": 1798572148729,
+      "reason": "I tried decoding escaped strings in read_impl straight into a reusable scratch buffer and handling them inside the inline fast loop. It was rejected on read_ir: parent 169280186, candidate 169702575, ratio 1.0025, against the required 0.9900. write_ir was unchanged. Outputs were identical. The slow string path is not where read_ir goes, and the change made it slightly worse. I'm dropping this idea and did not submit anything."
+    }
+  ],
+  "candidate": null,
+  "replays": [],
+  "verdict": null,
+  "outcome": "no_candidate",
+  "effect": null,
+  "cost": {
+    "input_tokens": 2032,
+    "output_tokens": 30556,
+    "cache_read_tokens": 974277,
+    "cache_write_tokens": 90818,
+    "usd": 0.668972,
+    "sandbox_s": 43.712,
+    "source": "worker_report"
+  },
+  "reward": {
+    "v": 1,
+    "accepted": 0,
+    "effect": 0,
+    "fixed_tests": 0,
+    "effect_per_usd": 0,
+    "effect_per_sandbox_hour": 0,
+    "reverted": false,
+    "inputs": [
+      "outcome",
+      "cost.usd (worker_report)",
+      "cost.sandbox_s (worker_report)"
+    ]
+  },
+  "worker_outcome": "no candidate: the session stopped without submitting a change [stop: gave up; model calls: 18]",
+  "journal": {
+    "entry_id": "187e01b40879e02790b7eed017d3b14da172b09b5842bdb1e38b3f56fab9a3e4",
+    "text": "I changed read_impl in src/univalue/lib/univalue_read.cpp so escaped strings decode straight into a reusable scratch buffer inside the inline fast loop. It was six edits in that one file.\n\nSandbox perf read_ir: parent 169280186, candidate 169702575, ratio 1.0025. The required ratio was 0.9900. write_ir was parent 97281835, candidate 97281655, ratio 1.0000. Both builds were ok and outputs were identical. The guard passed. I stopped without submitting a candidate.\n\nThe change made read_ir slightly worse. Escaped-string decoding is not where read_ir goes, so the slow string path is the wrong target. I have not profiled where the cost actually sits.\n\nNext: profile read_ir per function before editing. Look at the object path in read_impl, where findKeyIndex and pushKV run, since I searched those but did not measure them. Do not touch string decoding again unless the profile points there.",
+    "created_at": 1798572151987,
+    "sig": "3pyTB1Wp9vr9EU96WS52dHUGdL3N5EcdxespruDvX5b4uqwB7ct6qLswqUq3TxjwAeG9fkZxSLkxsJCxVnzN25vc",
+    "signer": "63SfGVKoHKDR9XtiHse431XXECkoQ3tNGw5s6u61oRLa"
+  },
+  "provenance": null,
+  "license": {
+    "repo": "https://github.com/bitcoin/bitcoin",
+    "spdx": "MIT",
+    "name": "MIT License",
+    "url": "https://github.com/bitcoin/bitcoin/blob/master/COPYING",
+    "source": "GitHub API /repos/bitcoin/bitcoin/license",
+    "read_on": "2026-10-10"
+  },
+  "attribution": "Code excerpts from https://github.com/bitcoin/bitcoin at 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c, licensed MIT, copyright its authors; see https://github.com/bitcoin/bitcoin/blob/master/COPYING.",
+  "times": {
+    "started_at": 1798571865565,
+    "ended_at": 1798572148736,
+    "finalized_at": null,
+    "published_at": 1798572184457
+  },
+  "verify": {
+    "session": "/v1/sessions/4dbb1093ea5ec232c128ff481bd12647e8c6ccd807aee91214f3d28398816146",
+    "candidate": null,
+    "generation": null,
+    "provenance": null,
+    "journal": "/v1/agents/7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg/journal?lineage=f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f"
+  }
+}
