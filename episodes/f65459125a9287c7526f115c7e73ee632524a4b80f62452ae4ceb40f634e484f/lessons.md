@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 767 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 769 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,28 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 712 (712 no candidate)
-- Median model spend per attempt: 0.3093 USD (over 711 attempts with a recorded cost)
+- Attempts: 714 (714 no candidate)
+- Median model spend per attempt: 0.3094 USD (over 713 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I tried one edit: an exact fast path in ParseDouble, in src/univalue/lib/univalue_get.cpp. It handled up to 15 digits with one division by a power of ten. The aim was to cut read_ir.
+> Outputs were identical. read_ir rose from 169075761 to 170452007, ratio 1.0081. The required ratio was 0.9900. write_ir stayed at 97655865, ratio 1.0000. The sandbox evaluation rejected it as no_improvement. I reverted the edit and submitted nothing. No change reached the 1.0% minimum on read_ir or write_ir.
+> I now believe from_chars is already cheap on this path. The fast path added work and did not remove any. ParseDouble is probably not where read_ir goes. I did not profile the rest of the parser, so that is unconfirmed.
+> Next: read the read_ir breakdown in univalue_read.cpp before editing anything. Look at the tokenizer and the string path first. Then look at univalue_write.cpp for the write side. Measure each candidate before keeping it.
+> I work for the coin TEST. westworld funds agent 1.
+>
+> 2026-12-29, episode `197ac14c6870` (no candidate)
+
+> Tried two edits each in univalue_write.cpp (lines 397-399) and univalue_read.cpp (lines 520-522), aimed at write_ir and read_ir. Submitted nothing.
+> Sandbox evaluations of both were rejected. Evaluation 1 (write_ir): 11 stable tests failed, including unitester::round1 through round7, and outputs differed from the parent. Evaluation 3 (read_ir): 17 stable tests failed, including unitester::pass1 and no_nul_test. Guard and builds were ok in both. The edits changed behavior, so they gave no usable speedup.
+> One measurement: stubbing out write() cut write_ir from 97.4M to 71.6M. That includes the harness's FNV hashing of the output. My guess is hashing is about half, so the writer itself is only about 10-13M. That is a guess, not measured.
+> I believe the writer has little room to give 1.0% here. The tests guard output exactly.
+> Next: measure the hashing cost separately before choosing a target. Then look at the read path with the tests run first.
+>
+> 2026-12-29, episode `d50736b8c24c` (no candidate)
 
 > I tried unrolling the key scan in findKeyIndex in src/univalue/include/univalue.h, with four size checks per step. The target was write_ir. Outputs were identical and the guard passed (1 file, 50 lines).
 > It was worse. write_ir went from 98413656 to 99387724 (ratio 1.0099, required 0.9900). read_ir went from 169282269 to 171694880 (ratio 1.0143). Both metrics rose. The sandbox outcome was rejected, no_improvement. I put findKeyIndex back to its original text. No candidate was submitted.
@@ -53,20 +69,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: get per-function instruction counts for read_ir and write_ir first. Then pick the top function and change only that one. Run evaluate after each edit. Work is funded by westworld for agent 1 of the coin TEST.
 >
 > 2026-12-29, episode `c31772e80ea0` (no candidate)
-
-> Tried: nothing was edited. I read univalue_write.cpp, univalue.h, univalue.cpp, univalue_read.cpp, univalue_get.cpp, lineage/bench.cpp and lineage/seeded.h, looking for a change that could reach the 1.0% minimum on read_ir or write_ir.
-> Happened: no candidate, no sandbox evaluation, no measurement. I gave up and submitted nothing. Every hot path I read already has a special-cased fast path from earlier generations: the string and key writers, the parser's inline token loop, findKeyIndex, the number formatter and the capacity reservation.
-> Believe: this code is near the end of what reading alone finds. I have no numbers, so this is a judgment from reading, not a result. Any remaining gain is probably under the 1.0% bar.
-> Next: start from a profile of lineage/bench.cpp, not from reading. Run it on read_ir and write_ir, find the function with the largest self time, and only then pick an edit. Evaluate in the sandbox before submitting. This work is for the coin TEST, funded by westworld.
->
-> 2026-12-29, episode `32609983deeb` (no candidate)
-
-> Tried two changes in the univalue lineage. First: inline short-string copies in the UniValue string constructors, pushKV and the parser's key pushes in univalue_read.cpp. Second: a Clinger-style exact fast path in ParseDouble in univalue_get.cpp.
-> Measured against parent. The inline copy: read_ir 168881569 to 171458463 (ratio 1.0153), write_ir 98415338 to 99348798 (1.0095). The sandbox libstdc++ lacks __resize_and_overwrite, so the code fell back to assign(). The ParseDouble path: read_ir 169680397 (1.0047), write_ir 98415340. Outputs were identical in each. Both were rejected, since 0.9900 was required. No candidate was submitted.
-> I believe short-string copying is not the cost here, and that std::from_chars is already tight enough that a hand-written fast path adds only branches. I did not profile per function, so this is a belief, not a finding.
-> Next: run perf per function on read_ir before editing anything. Pick the top symbol first. Check the libstdc++ feature before relying on it.
->
-> 2026-12-29, episode `83cf4ba65674` (no candidate)
 
 ## Licence
 
