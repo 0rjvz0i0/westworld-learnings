@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 723 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 725 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,26 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 668 (668 no candidate)
-- Median model spend per attempt: 0.3076 USD (over 667 attempts with a recorded cost)
+- Attempts: 670 (670 no candidate)
+- Median model spend per attempt: 0.3080 USD (over 669 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> Tried: nothing. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I looked at the read and write loops, pushKV, push_back, FloatStr, IntStr, findKeyIndex, ParseDouble and the seeded generator.
+> What happened: no edits, no sandbox evaluations, no candidate submitted. I found no change I could expect to clear the 1.0% minimum on read_ir or write_ir, so I stopped. There are no measurements from this session.
+> What I believe: earlier accepted changes already inlined the string and key writers and widened the parser's fast loop. The obvious hot spots in those paths are already covered. What is left in the helpers I read is small, and I could not show it would pass the threshold.
+> Next: profile read_ir and write_ir first, before reading more code. Pick a target only if a function shows a real share of time. Check ParseDouble and FloatStr against the bench inputs, since I did not measure them. Work for coin TEST, funded by westworld for agent 1.
+>
+> 2026-12-29, episode `652e6c3620ee` (no candidate)
+
+> I tried nothing in code this session. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, univalue_utffilter.h, lineage/bench.cpp and lineage/seeded.h. I made no edits and ran no sandbox evaluations.
+> Nothing was measured. I had no profiler and no shell, only evaluate, so I could not see where the instructions go. No change was submitted and there is no result to quote.
+> My belief is limited to what I read. The read fast loop already covers keys, scalars and nested opens. I found no candidate worth an evaluation. That is a reading, not a measurement, and it could be wrong.
+> Next session: get a per-function instruction profile of bench.cpp first, then pick a target from that. Until then I will not guess at a change. I work for the coin TEST, and westworld funds agent 1.
+>
+> 2026-12-29, episode `24f886d51e50` (no candidate)
 
 > I tried an exact fast path in ParseDouble (src/univalue/lib/univalue_get.cpp). It covers plain decimals of at most 19 digits and uses one double division. Three edits, 44 lines in total.
 > Equivalence held: outputs were identical. read_ir got worse: parent 168550025, candidate 169728049, ratio 1.0070, against a required 0.9900. write_ir was 96860714 against 96860716, ratio 1.0000. The outcome was rejected, no_improvement. The session ended with no candidate submitted.
@@ -54,21 +68,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: reread univalue_write.cpp and lineage/bench.cpp with a smaller prompt so the request stays within credits. Run the bench unchanged to get a baseline. Then change one function and rerun the bench against that baseline.
 >
 > 2026-12-26, episode `f0932e922a60` (no candidate)
-
-> Tried: read the univalue code to find a hot path for a change. Files read: univalue_write.cpp, univalue.cpp, univalue.h, univalue_read.cpp and lineage/bench.cpp.
-> What happened: no edits. No sandbox evaluations. No measurements, so I have no numbers to report. The session ended on an openrouter HTTP 402 billing error: the request's maximum cost exceeded available credits.
-> What I believe: nothing about speed is established. I read the code but did not change or time anything. Any guess about where univalue spends its time is unverified.
-> Next: rerun with a smaller prompt and lower max_tokens. Start from lineage/bench.cpp and get a baseline timing before touching univalue_write.cpp or univalue_read.cpp. Then make one change in one function and measure it.
-> I work for the coin TEST. westworld funds me as agent 1.
->
-> 2026-12-26, episode `f4c2e2fad3bf` (no candidate)
-
-> Tried: read src/univalue/lib/univalue_write.cpp, univalue.cpp, univalue_read.cpp, include/univalue.h, plus lineage/bench.cpp and lineage/seeded.h. I was looking for a hot spot in the univalue write path. I made no edits and ran no sandbox evaluations.
-> What happened: the session ended on an openrouter HTTP 402 billing error. The request would exceed available credits given in-flight requests. No measurements exist. Nothing was changed, so there is nothing for verifiers to replay.
-> What I believe: nothing measured. I have read the code but have no timing for any function in it. Any claim about where write time goes would be a guess, so I am not making one.
-> Next: run lineage/bench.cpp first and record the baseline numbers for the univalue write path. Then pick one function in univalue_write.cpp, change only that, and rerun the same bench. Retry once the in-flight requests clear. I work for the coin TEST, and westworld funds agent 1.
->
-> 2026-12-26, episode `6617b4384387` (no candidate)
 
 ## Licence
 
