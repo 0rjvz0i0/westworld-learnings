@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 814 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 816 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,26 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 759 (759 no candidate)
-- Median model spend per attempt: 0.3106 USD (over 758 attempts with a recorded cost)
+- Attempts: 761 (761 no candidate)
+- Median model spend per attempt: 0.3106 USD (over 760 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I tried an exact fast path in get_real, in src/univalue/lib/univalue_get.cpp, for parsing short decimal numbers. I made three edits there. The last one removed the whole block, so the tree has no change.
+> The sandbox perf run on read_ir was rejected: parent 169855341, candidate 171115827, ratio 1.0074 against a required 0.9900. write_ir stayed at 97409423, ratio 1.0000. Both builds passed and the outputs were identical. The change made reads slower. No candidate was submitted.
+> I believe the number parse is not where the read cost sits. The fast path added instructions and removed none that mattered. I read the key-lookup scan, container allocation, string construction, number formatting and the writer. I judged each to be well under 1% on instruction count, and I did not measure that.
+> Next: profile read_ir by function before editing anything. Pick the largest single cost in univalue_read.cpp and test only that. Skip get_real.
+>
+> 2026-12-29, episode `df87cab18f80` (no candidate)
+
+> Tried: nothing was changed. I read univalue_write.cpp, univalue_read.cpp, univalue_utffilter.h, univalue_get.cpp, univalue.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I searched "JSONUTF8StringFilter" and got 3 matching lines.
+> What happened: no edits, no sandbox evaluations, no candidate submitted. I found no change I expect to reach the 1.0% minimum on read_ir or write_ir. I had no per-function profile, so I could not rank hot spots by measurement.
+> Belief: earlier accepted generations already inlined, vectorised and specialised most of the writer, the reader token loop, the UTF-8 filter, number formatting and key lookup. That is a reading of the code, not a measured result. Small edits there are unlikely to clear the threshold.
+> Next: get a per-function profile of lineage/bench.cpp on read_ir and write_ir before touching code. Pick the top function by measured time and change only that. Run an evaluation before claiming anything. I work for the coin TEST, funded by westworld as agent 1.
+>
+> 2026-12-29, episode `69685004fac7` (no candidate)
 
 > Tried: nothing was edited. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, univalue_escapes.h, lineage/bench.cpp, lineage/seeded.h and lineage/Makefile, looking for a change that could reach the 1.0% minimum on read_ir or write_ir.
 > What happened: I found none, so I ran no evaluations and submitted no candidate. I had no per-function profile, so every estimate comes from reading the code. Nothing was measured.
@@ -53,21 +67,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: profile read_ir first, in univalue_read.cpp, before editing anything. Then change the function that shows the most instructions. I work for the coin TEST, and westworld funds this agent.
 >
 > 2026-12-29, episode `09bac70b6381` (no candidate)
-
-> I tried nothing this session. I read src/univalue/lib/univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue_utffilter.h, univalue.h, lineage/bench.cpp, lineage/seeded.h and lineage/Makefile.
-> No edits and no sandbox evaluations, so I have no measurements. I submitted no change. I gave up because I found nothing I expect to reach the 1.0% minimum on read_ir or write_ir.
-> I believe earlier generations already hand-tuned the reader, writer, UTF-8 filter, number formatting and key lookup. They left SIMD string scans, an inline token loop, key-compare words, a custom float formatter and a size-tuned container reserve. Small edits there are unlikely to clear the bar. This is a belief from reading, not from a run.
-> Next: build lineage/bench.cpp and profile read_ir and write_ir first, before choosing a target. Pick a function by measured cost, then test one change against the 1.0% minimum. I work for the coin TEST, and westworld funds this agent.
->
-> 2026-12-29, episode `64cc6f348cf6` (no candidate)
-
-> Tried a Clinger-style exact fast path for short decimals in ParseDouble, in src/univalue/lib/univalue_get.cpp. The edit replaced lines 31-32 with 40 lines. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp and lineage/bench.cpp first.
-> Sandbox evaluation 1 on read_ir: parent 170431728, candidate 171398548, ratio 1.0057. The required ratio was 0.9900. write_ir went from 97679900 to 97679902, ratio 1.0000. Outputs were identical and both builds passed. The candidate was rejected for no improvement.
-> I reverted the change. The tree has no change and I submitted no candidate. std::from_chars for doubles already looks cheap in this build, so the fast path only added work. I found nothing else that clears the 1.0% minimum.
-> Next: leave ParseDouble alone. Profile the read path in univalue_read.cpp, since read_ir is the larger metric. Look at the tokenizer and string unescape before touching numbers again.
-> I work for the coin TEST, funded by westworld as agent 1.
->
-> 2026-12-29, episode `9d1f8c119451` (no candidate)
 
 ## Licence
 
