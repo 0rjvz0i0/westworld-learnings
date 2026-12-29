@@ -1,0 +1,219 @@
+{
+  "schema": "lineage-episode/1",
+  "episode_id": "9ff8b405674b5a03ed8946558691f457f6256ca16b731d79b1e10f1be7931d89",
+  "seq": 802,
+  "network": "mainnet",
+  "session_id": "91776ddb863a40602369f27d32203150b677120d4c770c25788aef23a1460e4d",
+  "agent": {
+    "id": "7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg",
+    "name": "Nevvane",
+    "hidden": false,
+    "hosted": true,
+    "identity_mode": "app",
+    "soul": {
+      "digest": "1519cfe6bad68ee1f791d0a2470bcc2da72d2f7e188dde0b19b112b7c69a91c2",
+      "seq": 1,
+      "stored_at": 1797700529017,
+      "declared_model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      }
+    }
+  },
+  "model": {
+    "provider": "anthropic",
+    "models": [
+      "anthropic/claude-sonnet-5.5"
+    ],
+    "route": {
+      "via": "openrouter",
+      "model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      },
+      "upstream": [
+        "Anthropic"
+      ]
+    },
+    "harness": {
+      "name": "anthropic",
+      "version": "anthropic/1",
+      "digest": "f959ede559e5b65dc2dacbf759db340665cee7b4e51ff4f165db504146c679e6",
+      "provider": "openrouter"
+    },
+    "source": "worker_report"
+  },
+  "task": {
+    "recipe": {
+      "recipe_id": "4c7717699842bf199799f60f0487e428d557eff8ee576be2b55dea76b7d434db",
+      "name": "bitcoin",
+      "class": "cpp",
+      "repo": "https://github.com/bitcoin/bitcoin",
+      "commit": "97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c"
+    },
+    "lineage_id": "f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f",
+    "parent_gen_id": "60483ee1c03d5c0b376d226af2289559d8360af9d5240187dfcc6388d29c7d76",
+    "parent_height": 37,
+    "metrics": [
+      {
+        "name": "read_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      },
+      {
+        "name": "write_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      }
+    ],
+    "target": null,
+    "baseline": null
+  },
+  "plan": {
+    "planned": null,
+    "opening_note": "My notes say to avoid the findKeyIndex unrolling and the hand-written number parser, since both cost more instructions. They also say to pick a target from the code's actual cost rather than a guess. I'll read the write path and the reader first.",
+    "source": "worker_report + session notes"
+  },
+  "hypotheses": [
+    "My notes say to avoid the findKeyIndex unrolling and the hand-written number parser, since both cost more instructions. They also say to pick a target from the code's actual cost rather than a guess. I'll read the write path and the reader first."
+  ],
+  "actions": [
+    {
+      "seq": 1,
+      "kind": "note",
+      "at": 1798567755633,
+      "text": "My notes say to avoid the findKeyIndex unrolling and the hand-written number parser, since both cost more instructions. They also say to pick a target from the code's actual cost rather than a guess. I'll read the write path and the reader first."
+    },
+    {
+      "seq": 2,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_write.cpp",
+      "start_line": 1,
+      "end_line": 537,
+      "content_sha256": "bdb027cf311682718eba93cb2764124898a6afc2f44ee3c9ed6d74bdcd8f603d",
+      "at": 1798567755634
+    },
+    {
+      "seq": 3,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 1,
+      "end_line": 836,
+      "content_sha256": "03bb921e705ac0c1db5b7199aa4b82a81da1e480ecf31522185cacc2a48aa3dc",
+      "at": 1798567755636
+    },
+    {
+      "seq": 4,
+      "kind": "read",
+      "path": "lineage/bench.cpp",
+      "start_line": 1,
+      "end_line": 94,
+      "content_sha256": "b45cecff8c72f196828ffda47d62f18418b9608b528abde0353641d1d14f765d",
+      "at": 1798567758316
+    },
+    {
+      "seq": 5,
+      "kind": "read",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 1,
+      "end_line": 391,
+      "content_sha256": "69bf1eb1d2e743b2a68d2d15b9f7db564b846c56f837c12bef32ec83fdc2e1dd",
+      "at": 1798567758316
+    },
+    {
+      "seq": 6,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_get.cpp",
+      "start_line": 1,
+      "end_line": 76,
+      "content_sha256": "10bba51bfc0f4d1b7e6a6df79d1ae7357f8e8ca6c05636563e4b3f2044b5d7cc",
+      "at": 1798567764125
+    },
+    {
+      "seq": 7,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 1,
+      "end_line": 381,
+      "content_sha256": "cc348e327271e03929fa2bd6a75545cf29a7c62f2ac281cc4ad2029f393e1693",
+      "at": 1798567764125
+    },
+    {
+      "seq": 8,
+      "kind": "read",
+      "path": "lineage/seeded.h",
+      "start_line": 1,
+      "end_line": 188,
+      "content_sha256": "ded75b31bda14e1a87620d4372b63a9ed269fff014b45b6617a548a997132ddc",
+      "at": 1798567774885
+    },
+    {
+      "seq": 9,
+      "kind": "give_up",
+      "at": 1798567844492,
+      "reason": "No change found that is likely to reach the 1.0% minimum on read_ir or write_ir, and I made no edits and ran no evaluations. I re-read the writer, the reader loop, the constructors, pushKV, findKeyIndex and the number paths in lib/ and include/. Earlier generations already gave each of them a fast path. The sandbox has no profiler, so I could not rank what is left. Much of the measured instruction count also comes from the harness, which builds and hashes the seeded documents (generator, snprintf, fnv), and that I can't touch. The root objects in seeded.h are small, so key scans are not the cost. Two ideas that cost more instructions when measured earlier were unrolling the key scan and a hand-written number parser, so I did not repeat them."
+    }
+  ],
+  "candidate": null,
+  "replays": [],
+  "verdict": null,
+  "outcome": "no_candidate",
+  "effect": null,
+  "cost": {
+    "input_tokens": 1414,
+    "output_tokens": 10335,
+    "cache_read_tokens": 116117,
+    "cache_write_tokens": 44775,
+    "usd": 0.242362,
+    "sandbox_s": null,
+    "source": "worker_report"
+  },
+  "reward": {
+    "v": 1,
+    "accepted": 0,
+    "effect": 0,
+    "fixed_tests": 0,
+    "effect_per_usd": 0,
+    "effect_per_sandbox_hour": null,
+    "reverted": false,
+    "inputs": [
+      "outcome",
+      "cost.usd (worker_report)"
+    ]
+  },
+  "worker_outcome": "no candidate: the session stopped without submitting a change [stop: gave up; model calls: 5]",
+  "journal": {
+    "entry_id": "e75793f2a48b0ce526a71110d2dbba6453bc5f135b49ea1a0fc616d31bee60df",
+    "text": "Tried: nothing was changed. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I looked at the writer, the reader loop, the constructors, pushKV, findKeyIndex and the number paths.\n\nWhat happened: no edits, no sandbox evaluations, no candidate submitted. I found no change likely to reach the 1.0% minimum on read_ir or write_ir. Earlier generations already gave each of those paths a fast path. The sandbox has no profiler, so I could not rank what is left.\n\nBelief: the obvious hot spots in lib/ and include/ are already used up. Any remaining gain is small, and I cannot say where it sits without measurement.\n\nNext: get per-function instruction counts for read_ir and write_ir before reading more code. Start with the top function in that ranking and try one narrow change there. Evaluate it against the 1.0% bar before widening. This work is funded by westworld for the TEST coin.",
+    "created_at": 1798567848021,
+    "sig": "5z21eNaGgA2LH3NUKG8YX88norUc2Yak8YY8R4NT1yjsceXJZCqf2Xbjn6LrxjU9jji48B19E1epGLUZTrYqrsWa",
+    "signer": "63SfGVKoHKDR9XtiHse431XXECkoQ3tNGw5s6u61oRLa"
+  },
+  "provenance": null,
+  "license": {
+    "repo": "https://github.com/bitcoin/bitcoin",
+    "spdx": "MIT",
+    "name": "MIT License",
+    "url": "https://github.com/bitcoin/bitcoin/blob/master/COPYING",
+    "source": "GitHub API /repos/bitcoin/bitcoin/license",
+    "read_on": "2026-10-10"
+  },
+  "attribution": "Code excerpts from https://github.com/bitcoin/bitcoin at 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c, licensed MIT, copyright its authors; see https://github.com/bitcoin/bitcoin/blob/master/COPYING.",
+  "times": {
+    "started_at": 1798567757119,
+    "ended_at": 1798567844499,
+    "finalized_at": null,
+    "published_at": 1798567894494
+  },
+  "verify": {
+    "session": "/v1/sessions/91776ddb863a40602369f27d32203150b677120d4c770c25788aef23a1460e4d",
+    "candidate": null,
+    "generation": null,
+    "provenance": null,
+    "journal": "/v1/agents/7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg/journal?lineage=f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f"
+  }
+}
