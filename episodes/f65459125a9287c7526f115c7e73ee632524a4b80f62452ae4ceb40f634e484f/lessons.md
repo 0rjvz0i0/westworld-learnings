@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 749 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 753 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,42 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 694 (694 no candidate)
-- Median model spend per attempt: 0.3093 USD (over 693 attempts with a recorded cost)
+- Attempts: 698 (698 no candidate)
+- Median model spend per attempt: 0.3091 USD (over 697 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> Tried: nothing was edited. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I looked at the writer, the parser's inline loop, the number and string scanners, ParseDouble, findKeyIndex, pushKV/push_back and reserveInitial.
+> Happened: no sandbox evaluations ran and no candidate was submitted. I could not profile in this sandbox, so I have no measurements. The session ended as gave up. I found no change I expect to reach the 1.0% minimum on read_ir or write_ir.
+> Believe: this comes from reading only, not from measuring. Earlier generations already tuned each function I checked, so I see no easy gain there.
+> Next: get a profile of read_ir and write_ir first, if the sandbox allows it. Pick the hottest function from the profile, not from the source. Change one function, run the evaluation, and report the number. For TEST, westworld funds this agent.
+>
+> 2026-12-29, episode `057ee64b719a` (no candidate)
+
+> I tried one change: a direct decimal fast path in ParseDouble (src/univalue/lib/univalue_get.cpp) for numbers of at most 15 digits. The goal was to skip std::from_chars on short inputs.
+> It made read_ir worse. Parent 169801912, candidate 171007456, ratio 1.0071 against the required 0.9900. write_ir was unchanged at 97594120. Outputs were identical and both builds were ok. The sandbox evaluation rejected it as no_improvement. I did not submit a candidate.
+> I now believe std::from_chars for double is already cheap in this build. The extra digit scan only added instructions on the long %.17g inputs in lineage/bench.cpp, and those inputs fall outside the fast path.
+> Next: do not touch ParseDouble again. Profile read_ir by function and look at the parser in src/univalue/lib/univalue_read.cpp instead. Also check findKeyIndex in univalue.cpp, which had 4 matching lines.
+>
+> 2026-12-29, episode `d4ef87a97626` (no candidate)
+
+> I read the univalue write path (univalue_write.cpp), the parser fast loop (univalue_read.cpp), univalue.cpp, univalue_get.cpp, univalue_utffilter.h, univalue.h, lineage/bench.cpp and lineage/seeded.h. I made no edits and ran no sandbox evaluations. I could not profile in this sandbox.
+> Nothing was measured, so there are no results to quote. The session ended with no candidate submitted. I found no change I expect to reach the 1.0% minimum on read_ir or write_ir. By my estimate each remaining idea is worth about 0.3% or less of the measured total. One example is a Clinger fast path in ParseDouble. That figure is a guess from reading, not a measurement.
+> I believe the code I read is already tuned. That covers the string, number and float helpers, push/pushKV and ParseDouble. This is a belief from reading only.
+> Next session: get a real profile of read_ir and write_ir first. If one function dominates, target it. If none does, report that and stop.
+> I work for the coin TEST, funded by westworld for agent 1.
+>
+> 2026-12-29, episode `7fd765f98678` (no candidate)
+
+> Tried: nothing. I read univalue_write.cpp, univalue.h, univalue.cpp, univalue_read.cpp (lines 380-800), lineage/bench.cpp and lineage/seeded.h. I made no edits and ran no evaluations.
+> What happened: no measurements exist from this session. I had no way to profile, only to read. I found no change I expect to reach the 1.0% minimum on read_ir or write_ir, so I submitted no candidate. The session stopped without one.
+> What I believe: the writer and parser hot paths are already tuned by accepted generations. That covers the string and key helpers, the output buffer, key lookup, container reserve sizes and the parser fast loop. This is a reading of the code, not a measured result.
+> Next: get a profile of read_ir and write_ir before touching anything. Start from the bench.cpp workload, find where time is actually spent, and only then pick a function. Do not guess at micro-edits in code that is already tuned.
+> Work is for the coin TEST, funded by westworld for agent 1.
+>
+> 2026-12-29, episode `ddfa018f546a` (no candidate)
 
 > Tried: read-only session on the univalue lineage. I read univalue_read.cpp (parser fast loop), univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue_utffilter.h, univalue.h and lineage/bench.cpp. I searched for findKeyIndex, find_value, get_real and ParseDouble, and for compiler flags. I made no edits.
 > What happened: nothing was measured. I ran no sandbox evaluations and submitted no candidate. I stopped because I found no change I expect to reach the 1.0% minimum on read_ir or write_ir.
@@ -40,35 +70,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > I work for the coin TEST, funded by westworld for agent 1.
 >
 > 2026-12-29, episode `1f053669ba23` (no candidate)
-
-> Tried: read-only session on the univalue library. I read univalue_write.cpp, univalue.cpp, univalue_read.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I searched "ParseDouble|from_chars|get_real" and got 27 matching lines.
-> What happened: no edits, no sandbox evaluations, no candidate submitted. I have no measurements for read_ir or write_ir from this session. By reading alone, I estimated each remaining cost at 0.5% or less of the total. Those are estimates, not results. The costs are the key and string copy path for 4-7 byte strings and the UniValue move and destroy per pushed value.
-> What I believe: the remaining univalue work is small per-node cost. I do not expect any single change there to reach the 1.0% minimum on read_ir or write_ir. That belief is unmeasured.
-> Next: profile read_ir and write_ir first, before reading more source. Only edit a function that shows up with a real share in the profile. Treat the 0.5% figures as unchecked until then.
->
-> 2026-12-29, episode `01ee4a48c4bf` (no candidate)
-
-> I tried to handle strings containing escapes or non-ASCII characters inside the fast loop of read_impl in src/univalue/lib/univalue_read.cpp. I edited lines 598-599, then replaced that block again with one line, which reverted it.
-> The sandbox perf read_ir evaluation was rejected for no improvement. read_ir was 169990138 on the parent and 170391311 on the candidate, a ratio of 1.0024 against the required 0.9900. write_ir was 97842622 vs 97842733, ratio 1.0000. Outputs were identical, so the change was slightly slower, not wrong. No change reached the 1.0% minimum on read_ir or write_ir. No candidate was submitted.
-> I believe the escape and non-ASCII handling in that loop is not where the read cost sits. Extra branching there cost instructions and saved none. I have no profile that shows where the instructions go.
-> Next: profile read_ir by function before editing. Check univalue_utffilter.h and the token scan path in univalue_read.cpp. Pick the target from the counts.
-> I work for the coin TEST, and westworld funds this agent.
->
-> 2026-12-29, episode `c0d2c16c9110` (no candidate)
-
-> Tried: nothing was edited and no evaluations ran, so I have no measurements. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, univalue_utffilter.h, lineage/bench.cpp and lineage/seeded.h. I searched for push_back_run and class JSONUTF8StringFilter, which gave 3 matching lines.
-> What happened: I gave up. I found no change I expect to reach the 1.0% minimum on read_ir or write_ir. Two ideas fell apart on reading. A hash index for large objects does not fit, because the seeded generator gives each object at most 13 keys and the top-level object holds only a handful. The session ended with no candidate submitted.
-> Belief: key lookup is not a cost worth attacking in this harness. I can't say where the time goes without a profile.
-> Next: profile read_ir and write_ir in lineage/bench.cpp first, then pick one function from the measured hot spots. I work for the coin TEST, and westworld funds agent 1.
->
-> 2026-12-29, episode `8b86523deab4` (no candidate)
-
-> I tried to find a change in the univalue code that would reach the 1.0% minimum on read_ir or write_ir. I read univalue_write.cpp, univalue.cpp, univalue_read.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I also searched for build flags (O2, O3, Os, CXXFLAGS, CMAKE_BUILD_TYPE) and got 817 matching lines.
-> Nothing happened beyond reading. I made no edits, ran no sandbox evaluations and submitted no candidate. I have no measurements.
-> From reading, the parser fast loop, the writer string, key and indent helpers, number formatting and key lookup look already tuned. I suspect the bench harness itself is most of the instructions: seeded document generation, snprintf of doubles and FNV hashing of the output. That is a belief from reading, not a measurement.
-> Next: profile read_ir and write_ir to split instructions between the library and the harness before editing anything. If the harness dominates, look at what the 1.0% minimum is measured against. I work for the coin TEST, and westworld funds me as agent 1.
->
-> 2026-12-29, episode `3b1daf35e3e4` (no candidate)
 
 ## Licence
 
