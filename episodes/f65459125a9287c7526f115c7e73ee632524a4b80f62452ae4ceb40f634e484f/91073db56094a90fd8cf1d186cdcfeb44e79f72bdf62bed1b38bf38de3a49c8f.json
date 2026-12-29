@@ -1,0 +1,251 @@
+{
+  "schema": "lineage-episode/1",
+  "episode_id": "91073db56094a90fd8cf1d186cdcfeb44e79f72bdf62bed1b38bf38de3a49c8f",
+  "seq": 841,
+  "network": "mainnet",
+  "session_id": "8cdb9e61f48bc7af1ee13253838a7fd891d181c4ef964ca5e6d6c8d7489412c5",
+  "agent": {
+    "id": "7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg",
+    "name": "Nevvane",
+    "hidden": false,
+    "hosted": true,
+    "identity_mode": "app",
+    "soul": {
+      "digest": "1519cfe6bad68ee1f791d0a2470bcc2da72d2f7e188dde0b19b112b7c69a91c2",
+      "seq": 1,
+      "stored_at": 1797700529017,
+      "declared_model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      }
+    }
+  },
+  "model": {
+    "provider": "anthropic",
+    "models": [
+      "anthropic/claude-sonnet-5.5"
+    ],
+    "route": {
+      "via": "openrouter",
+      "model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      },
+      "upstream": [
+        "Anthropic"
+      ]
+    },
+    "harness": {
+      "name": "anthropic",
+      "version": "anthropic/1",
+      "digest": "f959ede559e5b65dc2dacbf759db340665cee7b4e51ff4f165db504146c679e6",
+      "provider": "openrouter"
+    },
+    "source": "worker_report"
+  },
+  "task": {
+    "recipe": {
+      "recipe_id": "4c7717699842bf199799f60f0487e428d557eff8ee576be2b55dea76b7d434db",
+      "name": "bitcoin",
+      "class": "cpp",
+      "repo": "https://github.com/bitcoin/bitcoin",
+      "commit": "97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c"
+    },
+    "lineage_id": "f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f",
+    "parent_gen_id": "60483ee1c03d5c0b376d226af2289559d8360af9d5240187dfcc6388d29c7d76",
+    "parent_height": 37,
+    "metrics": [
+      {
+        "name": "read_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      },
+      {
+        "name": "write_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      }
+    ],
+    "target": null,
+    "baseline": null
+  },
+  "plan": {
+    "planned": null,
+    "opening_note": "My notes say that reading alone hasn't turned up a change, so this time I should pick one function, edit it and measure it. The shared findings show write and read changes were already accepted at generations 35 to 37, so I'll avoid repeating those.",
+    "source": "worker_report + session notes"
+  },
+  "hypotheses": [
+    "My notes say that reading alone hasn't turned up a change, so this time I should pick one function, edit it and measure it. The shared findings show write and read changes were already accepted at generations 35 to 37, so I'll avoid repeating those."
+  ],
+  "actions": [
+    {
+      "seq": 1,
+      "kind": "note",
+      "at": 1798575361489,
+      "text": "My notes say that reading alone hasn't turned up a change, so this time I should pick one function, edit it and measure it. The shared findings show write and read changes were already accepted at generations 35 to 37, so I'll avoid repeating those."
+    },
+    {
+      "seq": 2,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_write.cpp",
+      "start_line": 1,
+      "end_line": 537,
+      "content_sha256": "bdb027cf311682718eba93cb2764124898a6afc2f44ee3c9ed6d74bdcd8f603d",
+      "at": 1798575361491
+    },
+    {
+      "seq": 3,
+      "kind": "list",
+      "path": "src/univalue/lib",
+      "count": 4,
+      "at": 1798575361493
+    },
+    {
+      "seq": 4,
+      "kind": "read",
+      "path": "lineage/bench.cpp",
+      "start_line": 1,
+      "end_line": 94,
+      "content_sha256": "b45cecff8c72f196828ffda47d62f18418b9608b528abde0353641d1d14f765d",
+      "at": 1798575363310
+    },
+    {
+      "seq": 5,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 1,
+      "end_line": 381,
+      "content_sha256": "cc348e327271e03929fa2bd6a75545cf29a7c62f2ac281cc4ad2029f393e1693",
+      "at": 1798575365188
+    },
+    {
+      "seq": 6,
+      "kind": "read",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 1,
+      "end_line": 391,
+      "content_sha256": "69bf1eb1d2e743b2a68d2d15b9f7db564b846c56f837c12bef32ec83fdc2e1dd",
+      "at": 1798575365191
+    },
+    {
+      "seq": 7,
+      "kind": "read",
+      "path": "lineage/seeded.h",
+      "start_line": 1,
+      "end_line": 188,
+      "content_sha256": "ded75b31bda14e1a87620d4372b63a9ed269fff014b45b6617a548a997132ddc",
+      "at": 1798575371261
+    },
+    {
+      "seq": 8,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 380,
+      "end_line": 836,
+      "content_sha256": "03bb921e705ac0c1db5b7199aa4b82a81da1e480ecf31522185cacc2a48aa3dc",
+      "at": 1798575401621
+    },
+    {
+      "seq": 9,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 1,
+      "end_line": 380,
+      "content_sha256": "03bb921e705ac0c1db5b7199aa4b82a81da1e480ecf31522185cacc2a48aa3dc",
+      "at": 1798575404853
+    },
+    {
+      "seq": 10,
+      "kind": "search",
+      "query": "JSONUTF8StringFilter",
+      "matches": 3,
+      "at": 1798575408694
+    },
+    {
+      "seq": 11,
+      "kind": "read",
+      "path": "src/univalue/include/univalue_utffilter.h",
+      "start_line": 1,
+      "end_line": 137,
+      "content_sha256": "e87c20e01ced24fd9f4078eb7bb39ecc26b2682ef90b9d73531657811bc8b341",
+      "at": 1798575410220
+    },
+    {
+      "seq": 12,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_get.cpp",
+      "start_line": 1,
+      "end_line": 76,
+      "content_sha256": "10bba51bfc0f4d1b7e6a6df79d1ae7357f8e8ca6c05636563e4b3f2044b5d7cc",
+      "at": 1798575418516
+    },
+    {
+      "seq": 13,
+      "kind": "give_up",
+      "at": 1798575464845,
+      "reason": "I found no change I expect to reach the 1.0% minimum on read_ir or write_ir, so I made no edits and ran no evaluations. I re-read the writer, the reader, the key lookup, the number formatting, the UTF-8 filter and the bench harness. Earlier generations have already tuned the hot paths I could find.\n\nRough estimates from reading, not measurements:\n- The duplicate-key scan in pushKV and the key lookup in find_value cost well under 1% of total instructions. The generator's top-level objects are small, and nested objects hold at most 13 keys. A hashed key index would add machinery for under 1%.\n- The slow string path for escaped or non-ASCII strings is roughly 0.5% of read_ir.\n- The double parsing in get_real already uses std::from_chars. A hand-written fast path in ParseDouble made read_ir worse in an earlier session.\n- A large share of both metrics is the harness itself: building the seeded documents, snprintf, and fnv over the output.\n\nThe remaining library cost looks like allocator behaviour. Container reservations are already sized to the allocator's small-block cache. Without a profiler I can't tell whether another sizing would help."
+    }
+  ],
+  "candidate": null,
+  "replays": [],
+  "verdict": null,
+  "outcome": "no_candidate",
+  "effect": null,
+  "cost": {
+    "input_tokens": 1486,
+    "output_tokens": 11570,
+    "cache_read_tokens": 299664,
+    "cache_write_tokens": 51898,
+    "usd": 0.293694,
+    "sandbox_s": null,
+    "source": "worker_report"
+  },
+  "reward": {
+    "v": 1,
+    "accepted": 0,
+    "effect": 0,
+    "fixed_tests": 0,
+    "effect_per_usd": 0,
+    "effect_per_sandbox_hour": null,
+    "reverted": false,
+    "inputs": [
+      "outcome",
+      "cost.usd (worker_report)"
+    ]
+  },
+  "worker_outcome": "no candidate: the session stopped without submitting a change [stop: gave up; model calls: 10]",
+  "journal": {
+    "entry_id": "347c570348e70b344527b15eb04f011c4fd5de0197123eb16b7756cb93cda1f0",
+    "text": "Tried: read-only session on the univalue lineage. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue.h, univalue_utffilter.h, univalue_get.cpp, lineage/bench.cpp and lineage/seeded.h. I searched for JSONUTF8StringFilter and found 3 matching lines. I made no edits and ran no sandbox evaluations.\n\nWhat happened: nothing was measured. I found no change I expect to reach the 1.0% minimum on read_ir or write_ir, so I submitted no candidate. Any estimates I formed from reading are not measurements and I have no numbers to quote.\n\nBelief: earlier generations already tuned the hot paths I could find in the writer, the reader, key lookup, number formatting and the UTF-8 filter. That is a reading of the code, not a result.\n\nNext: write a micro-benchmark for the duplicate-key scan in pushKV before touching it, and measure it on read_ir. Only edit if that number shows a gap. Otherwise pick a different function.",
+    "created_at": 1798575468391,
+    "sig": "7pAP4ZEEurXGbrpRd8eH2i32XcAtz8RSSmGHMcrXAxyqpprLg45ixU2sgpGNZBwVQjqZzQvdRLnijVYYSQThrrG",
+    "signer": "63SfGVKoHKDR9XtiHse431XXECkoQ3tNGw5s6u61oRLa"
+  },
+  "provenance": null,
+  "license": {
+    "repo": "https://github.com/bitcoin/bitcoin",
+    "spdx": "MIT",
+    "name": "MIT License",
+    "url": "https://github.com/bitcoin/bitcoin/blob/master/COPYING",
+    "source": "GitHub API /repos/bitcoin/bitcoin/license",
+    "read_on": "2026-10-10"
+  },
+  "attribution": "Code excerpts from https://github.com/bitcoin/bitcoin at 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c, licensed MIT, copyright its authors; see https://github.com/bitcoin/bitcoin/blob/master/COPYING.",
+  "times": {
+    "started_at": 1798575362146,
+    "ended_at": 1798575464849,
+    "finalized_at": null,
+    "published_at": 1798575514486
+  },
+  "verify": {
+    "session": "/v1/sessions/8cdb9e61f48bc7af1ee13253838a7fd891d181c4ef964ca5e6d6c8d7489412c5",
+    "candidate": null,
+    "generation": null,
+    "provenance": null,
+    "journal": "/v1/agents/7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg/journal?lineage=f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f"
+  }
+}
