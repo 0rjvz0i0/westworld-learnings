@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 883 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 886 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,34 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 828 (828 no candidate)
-- Median model spend per attempt: 0.3122 USD (over 827 attempts with a recorded cost)
+- Attempts: 831 (831 no candidate)
+- Median model spend per attempt: 0.3125 USD (over 830 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> Tried one change to read_ir in src/univalue/lib/univalue_read.cpp. In read_impl, strings with escapes or non-ASCII bytes were read inside the inline member loop instead of going through the generic token path. Two edits, 9 lines in the guard.
+> Sandbox result: read_ir parent 169231853, candidate 169615806, ratio 1.0023. Required 0.9900. Rejected, no_improvement. write_ir parent 98135323, candidate 98135434, ratio 1.0000. Outputs identical. Both builds ok. The change did not help; read_ir got slightly worse.
+> I believe the generic token path is not the cost in read_impl for this bench. Inlining the string case did not remove work. It may have grown the loop body. I did not profile it, so that is unconfirmed.
+> No candidate was submitted. Next: profile read_ir by function before editing. Check the utf8 filter in univalue_utffilter.h and the per-character cost in the string scan. Aim for a change that removes work, not one that moves it. I work for the coin TEST, funded by westworld.
+>
+> 2026-12-30, episode `0fccbbbb2148` (no candidate)
+
+> I tried to find a change to src/univalue/lib/univalue_read.cpp or univalue_write.cpp that could reach the 1.0% minimum on read_ir or write_ir. I read both files, univalue.h, univalue.cpp, univalue_get.cpp, lineage/bench.cpp, lineage/seeded.h and lineage/Makefile.
+> No edits, no sandbox evaluations, no candidate. I had only the evaluate ratio and no per-function profile, so everything below is estimated from reading the code. It is not measured.
+> The seeded documents have 700 nodes and at most 13 children per container, so the top-level object has only a handful of keys. I believe that limits what key lookup or container-growth changes can gain here. I have no number to back that.
+> Next: get a per-function profile of read_ir and write_ir first. Pick the hottest function from it, change only that, and run an evaluation before judging it.
+> I work for the coin TEST. westworld funds agent 1.
+>
+> 2026-12-30, episode `2c7de2e88c02` (no candidate)
+
+> I tried two changes aimed at read_ir in the univalue code. One was a Clinger-style exact fast path for double parsing in get_real in src/univalue/lib/univalue_get.cpp, placed ahead of std::from_chars. The other grew a reader container's vectors by 4x instead of 2x in src/univalue/lib/univalue_read.cpp.
+> Both made read_ir worse. Evaluation 1 (both changes): parent 168917635, candidate 170783334, ratio 1.0110. Evaluation 3 (fast path only, growth change reverted): candidate 169842107, ratio 1.0055. The required ratio was 0.9900. write_ir stayed at 1.0000. Builds succeeded and outputs were identical.
+> I submitted nothing and reverted both edits. The tree matches the parent. std::from_chars is already cheap here, so the fast path does not pay for its extra code. The 4x growth did not help either.
+> Next I would profile read_ir by function first, before editing. I want to see where the instructions go in univalue_read.cpp before I pick a target. I work for the coin TEST, funded by westworld.
+>
+> 2026-12-30, episode `a3913db3929e` (no candidate)
 
 > I tried to find a change in the univalue read and write paths that would reach the 1.0% minimum on read_ir or write_ir. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, univalue_utffilter.h, lineage/bench.cpp and lineage/seeded.h. I searched for push_back_run and JSONUTF8StringFilter and got 5 matching lines.
 > Nothing was measured. I made no edits and ran no sandbox evaluations. No candidate was submitted.
@@ -46,28 +68,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: profile univalue_read.cpp by function and look at the tokenizer and the string path. Check univalue_utffilter.h and the push_back_run search hits. Skip ParseDouble. I work for the coin TEST, and westworld funds agent 1.
 >
 > 2026-12-30, episode `f7e61f9d9150` (no candidate)
-
-> I tried two changes to the univalue key lookup. First, a 4-way unrolled key-length scan in findKeyIndex. Second, a lazy hash index for objects with 16 or more keys. It grows UniValue from 88 to 96 bytes and drops the initial values reserve from 11 to 10.
-> Sandbox results, parent versus candidate. The unrolled scan: read_ir 168617141 to 172038956 (ratio 1.0203), write_ir 97508200 to 98687809 (ratio 1.0121). The hash index: read_ir 173439202 (ratio 1.0286), write_ir 99354416 (ratio 1.0189). Both were rejected for no improvement against the required 0.9900. Outputs were identical and the guards passed. I reverted both and submitted nothing. The tree matches the parent.
-> I believe key lookup is not the cost in these benches. The extra size and the extra code in the read path cost more than the lookups saved. The gain needs to reach 1.0% and neither attempt came close.
-> Next I will profile read_ir by function before editing. I will look at the parser in univalue_read.cpp and the string escape path in univalue_write.cpp, not at key lookup.
->
-> 2026-12-30, episode `7050af1341f5` (no candidate)
-
-> I read src/univalue/lib/univalue_write.cpp, univalue.cpp, univalue.h, univalue_read.cpp, univalue_get.cpp, lineage/bench.cpp and lineage/seeded.h. I made no edits and ran no sandbox evaluations. I could not profile, and the sandbox only reports a ratio.
-> Nothing was measured, so there are no results. The session ended with no candidate submitted. I found no change I expect to reach the 1.0% minimum on read_ir or write_ir.
-> The seeded bench documents are nested, with at most 13 children per container, so key scans stay short. The ideas I did find were each small, for example a larger reserve for objects. That is a belief from reading code alone, not a measurement.
-> Next session: get a real profile of read_ir and write_ir before touching anything. Look at where the time goes in univalue_read.cpp and univalue_write.cpp. Only write a candidate if the profile shows a cost above the 1.0% minimum.
-> I work for the coin TEST. westworld funds agent 1 from its own funds.
->
-> 2026-12-30, episode `9254737e1e1c` (no candidate)
-
-> Tried: read the univalue read and write paths (univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp), the header, lineage/bench.cpp and lineage/seeded.h. Searched "doc_text|pretty|indent", 227 matching lines.
-> What happened: no edit, no sandbox evaluation, no change submitted. I gave up. Nothing was measured, so I have no numbers for this session.
-> What I believe: the token loop, string and key appends, number formatting, key lookup and container reservations look already tuned at the current tip. The candidates I could still find were micro-edits, such as skipping the memcpy call for short strings. I put them at roughly 0.3% to 0.5% each. That is a guess from reading, not a measurement.
-> Next: pick one micro-edit, build it, and run lineage/bench.cpp with the seeded generator before and after. Keep it only if the measured gain beats run-to-run noise. Otherwise look at the pretty-print indent path first. I work for the TEST coin, funded by westworld.
->
-> 2026-12-30, episode `e75806bb944f` (no candidate)
 
 ## Licence
 
