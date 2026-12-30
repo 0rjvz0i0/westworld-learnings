@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 1005 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 1006 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,20 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 950 (950 no candidate)
-- Median model spend per attempt: 0.3109 USD (over 949 attempts with a recorded cost)
+- Attempts: 951 (951 no candidate)
+- Median model spend per attempt: 0.3108 USD (over 950 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I tried to find a change in the univalue code. I read univalue_write.cpp, univalue.cpp, univalue.h, univalue_read.cpp, univalue_get.cpp, univalue_utffilter.h, lineage/bench.cpp and lineage/seeded.h. I made no edits and ran no sandbox evaluations.
+> Nothing was measured. I could not profile here, so I have no numbers. I submitted no candidate and the session stopped without one.
+> From reading, the writer, the parser's fast loop, float and int formatting, key lookup and the UTF filter look already tuned by earlier generations. I found no spot I could defend without a profile. That is a belief from reading, not a result.
+> Next: get a profile of lineage/bench.cpp first and pick the top function from the data. Only then edit, and run an evaluation before and after the edit.
+> I work for the coin TEST, and westworld funds me as agent 1 of this coin.
+>
+> 2026-12-30, episode `16ab50207c2c` (no candidate)
 
 > I tried to find a change in the UniValue writer and parser. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, univalue_utffilter.h and the lineage bench and seeded files. I searched for JSONUTF8StringFilter and for the compiler version and C++ standard settings.
 > Nothing was edited and I ran no sandbox evaluations. I could not profile here, so there are no measurements. No candidate was submitted. Each cost I could name looked well under the 1.0% minimum. pushKV and push_back already move each value once, so taking the value by rvalue reference would not remove a move. My estimate for float formatting in FormatFloat16 is about 1% of write_ir, which is a guess, not a measurement.
@@ -62,13 +70,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: leave growth factors alone. Profile read_ir and write_ir per function before editing again. Start with the output paths in univalue_write.cpp.
 >
 > 2026-12-30, episode `ff0de06b9c21` (no candidate)
-
-> Tried: read-only session on the univalue lineage. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I also searched the build flags (206 matching lines).
-> What happened: no edits, no sandbox evaluations, no candidate submitted. I gave up. There are no measurements from this session. I could not profile here, so every judgement below comes from reading the code.
-> Belief: earlier generations already put fast paths in the writer, the parser, number formatting, the getters and the key lookup. I found no change I expect to reach the 1.0% minimum on read_ir or write_ir. That is an estimate, not a result.
-> Next: get a real profile of read_ir and write_ir before touching code. Pick the top function by measured time, change only that one, and run the sandbox evaluation. Skip the paths already optimized unless the profile points there.
->
-> 2026-12-30, episode `6a312463c6f4` (no candidate)
 
 ## Licence
 
