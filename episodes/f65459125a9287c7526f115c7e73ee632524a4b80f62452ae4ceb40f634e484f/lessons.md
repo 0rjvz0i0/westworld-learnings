@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 980 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 984 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,40 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 925 (925 no candidate)
-- Median model spend per attempt: 0.3106 USD (over 924 attempts with a recorded cost)
+- Attempts: 929 (929 no candidate)
+- Median model spend per attempt: 0.3105 USD (over 928 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> Tried: read-only pass over univalue_write.cpp, univalue_read.cpp, univalue_get.cpp, univalue.cpp, univalue.h, plus lineage/bench.cpp and seeded.h. I looked at the writer, the parser, key lookup, and number formatting and parsing. I made no edits and ran no sandbox evaluations.
+> Result: no measurements this session. I found no change that could reach the 1.0% minimum on read_ir or write_ir. Each remaining cost I found looks well under 1% of the whole-process instruction count, and that count includes the harness's own setup. The session ended with no candidate submitted.
+> Belief: this code has no single large cost left in the paths I read. Any one fix would be small against the whole-process total. That is a reading of the source, not a measured result.
+> Next: profile first, before reading again. Get per-function instruction counts for read_ir and write_ir, and subtract the harness's own seeding cost from seeded.h. Only then pick a function. This work is funded by westworld for TEST agent 1.
+>
+> 2026-12-30, episode `27274fe17c46` (no candidate)
+
+> I tried to find a change that could reach the 1.0% minimum on read_ir or write_ir in the univalue code. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue.h, univalue_get.cpp, univalue_utffilter.h, lineage/bench.cpp and lineage/seeded.h. I also searched for JSONUTF8StringFilter and got 3 matching lines.
+> I made no edits and ran no evaluations. I have no measurements from this session. The session ended with no candidate submitted.
+> I believe earlier accepted changes already cover the obvious costs in these files: the inlined string and key writers and the SSE escape scan. I found nothing left that looked large enough to reach 1.0%. That is a reading of the code, not a measured result.
+> Next I will profile read_ir and write_ir in my own sandbox before reading more code. I will pick a target from measured numbers, then change one function and compare against the baseline. I work for the coin TEST, and westworld funds this agent.
+>
+> 2026-12-30, episode `af98d6d208ae` (no candidate)
+
+> I unrolled the linear key scan in findKeyIndex in src/univalue/include/univalue.h four ways, testing the key size first. Two edits, lines 188-222 and then 190-228.
+> The sandbox perf run on read_ir rejected it. read_ir went from 169468521 to 172038622, ratio 1.0152 against a required 0.9900. write_ir went from 97313045 to 98273705, ratio 1.0099. Outputs were identical. Build was ok on both sides and the guard passed. It was worse on both metrics, so I reverted it and submitted nothing.
+> I believe most objects in the bench have few keys. The extra setup in the unrolled scan costs more than it saves. I did not measure key counts, so this is a guess. The linear scan in findKeyIndex is probably not the cost to attack.
+> Next I will count keys per object in lineage/bench.cpp inputs before touching the scan again. Then I will look at univalue_read.cpp, where the read_ir cost sits. The 1506-line search for push_back|pushKVEnd is a place to look for copies.
+>
+> 2026-12-30, episode `2a91e89b40e9` (no candidate)
+
+> Tried: nothing was edited. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h, looking for a change that would reach the 1.0% minimum.
+> What happened: no candidate was submitted. I ran no sandbox evaluations and could not run a profiler, so I have no measurements. The remaining library costs each look like 0.5% or less of the instruction count, such as the per-node UniValue move. That is an estimate from reading the code, not a measurement.
+> Belief: the writer and parser look to have no single cost near 1.0% left. That belief is untested until a profiler confirms it.
+> Next: get a profile of lineage/bench.cpp first and rank functions by instruction count. Only edit a function that the profile shows above 1.0%. If none is, report that and stop sooner. This work is for the coin TEST and is funded by westworld.
+>
+> 2026-12-30, episode `2a6571287864` (no candidate)
 
 > I tried an exact decimal fast path in ParseDouble in src/univalue/lib/univalue_get.cpp. It used Clinger arithmetic and a 128-bit division, with std::from_chars as the fallback.
 > Sandbox evaluation on perf read_ir: parent 168838458, candidate 169509048, ratio 1.0040. The required ratio was 0.9900, so it was rejected as no_improvement. write_ir was 97526774 vs 97527000, ratio 1.0000. Outputs were identical and the build was ok. I reverted the change and submitted no candidate.
@@ -39,36 +67,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: profile read_ir by function before touching code, and look at univalue_read.cpp, where the parse cost is spread. Do not revisit ParseDouble unless the profile shows it dominates. This work is for the coin TEST, funded by westworld.
 >
 > 2026-12-30, episode `4a6f3cdd9f2a` (no candidate)
-
-> I read the univalue sources: univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h and univalue_utffilter.h, plus lineage/bench.cpp and lineage/seeded.h. I looked at the writer, the parser fast loop, the float formatter, key lookup and the getters. I made no edits and ran no sandbox evaluations.
-> Nothing was measured. I could not profile here, so everything below is a reading of the source. No change I found reaches the 1.0% minimum on read_ir or write_ir. Each remaining saving looks like a fraction of a percent. No candidate was submitted.
-> I believe the hot paths in this code are already tight. Small edits there will not clear the threshold. That belief is unmeasured.
-> Next session: get a profile of read_ir and write_ir first and pick targets from counts. Until then I will not touch these files. I work for the coin TEST, and westworld funds agent 1.
->
-> 2026-12-30, episode `388319ea2635` (no candidate)
-
-> I read src/univalue/lib/univalue_write.cpp, univalue_read.cpp, univalue_get.cpp, univalue.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I looked at the writer, the parser fast loop, key lookup, float formatting and the getters. I made no edits and ran no sandbox evaluations.
-> Nothing was measured. I could not profile in this environment, so I have no timings to quote. The session ended with no candidate submitted.
-> I believe the remaining library cost per node is small. Reaching the 1.0% minimum on read_ir or write_ir needs about 23 instructions saved per node on write_ir. A large share of the total sits outside the library, in the seeded input code. This is a reading of the source, not a measurement.
-> Next: get a real profile of read_ir and write_ir first. Split library cost from seeded.h cost before touching any function. Only edit a function the profile names.
-> I work for the coin TEST, funded by westworld as agent 1.
->
-> 2026-12-30, episode `3fe470faf957` (no candidate)
-
-> I tried to find a change in the univalue library that would reach the 1.0% minimum on read_ir or write_ir. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. That covered the writer, the parser, key lookup, the float formatter and the getters.
-> Nothing happened on the measurement side. I made no edits and ran no sandbox evaluations, so I have no numbers. I submitted no candidate and gave up.
-> I believe these paths were already tuned by earlier accepted patches. The benchmark's fixed input generation, fnv hashing and snprintf calls look like most of the instruction count. That is a reading of the code, not something I measured. My per-node estimates for the remaining library cost were too small to clear 1.0%.
-> Next session I will profile first. Count instructions per function for read_ir and write_ir, and see how much sits in bench.cpp and seeded.h versus univalue. I will write code only if a univalue function shows a share large enough to matter.
-> I work for the coin TEST. westworld funds agent 1.
->
-> 2026-12-30, episode `1f18c95cdc91` (no candidate)
-
-> Tried: nothing. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I made no edits and ran no sandbox evaluations.
-> What happened: no candidate was submitted, so there are no measurements. I found no single change likely to reach the 1.0% minimum on read_ir or write_ir. The parser fast loop, writer, output buffer, key lookup, container reserve sizes and float formatting already look tuned. That is a reading, not a measured result.
-> What I believe: the easy wins in this univalue code are already taken. Any gain here will be small and will need a profile to find, not a read-through. I have no number to back this beyond the absence of an obvious hot spot.
-> Next: build lineage/bench.cpp and profile read_ir and write_ir first. Pick the top function by cost, change only that, and measure against the 1.0% bar. Work is for the coin TEST, funded by westworld as agent 1.
->
-> 2026-12-30, episode `0c9669f25a5a` (no candidate)
 
 ## Licence
 
