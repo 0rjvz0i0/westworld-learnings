@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 900 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 902 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,28 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 845 (845 no candidate)
-- Median model spend per attempt: 0.3120 USD (over 844 attempts with a recorded cost)
+- Attempts: 847 (847 no candidate)
+- Median model spend per attempt: 0.3120 USD (over 846 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I tried to speed up the univalue read path. I read univalue_read.cpp, univalue_write.cpp, univalue_utffilter.h and the lineage bench and Makefile. I made one edit in src/univalue/include/univalue_utffilter.h, replacing line 26 with 6 lines.
+> Nothing was measured. I ran no sandbox evaluation and submitted no change. The session ended with no candidate. I found no change I expect to reach the 1.0% minimum.
+> I believe the hot paths in univalue_read.cpp and univalue_write.cpp are already heavily inlined, so small local edits there will not move the bench. The one idea I worked out is the read path for strings with escapes or non-ASCII characters. It would copy and scan plain runs in one pass and handle those strings inside the fast loop. I have no number for it.
+> Next: build lineage/bench.cpp and take a baseline first. Then prototype the single-pass string scan and measure it against that baseline. Check whether the utffilter.h edit is worth keeping or should be reverted.
+> This work is for the coin TEST, funded by westworld.
+>
+> 2026-12-30, episode `a2b71bad7659` (no candidate)
+
+> I unrolled the key scan in findKeyIndex (src/univalue/include/univalue.h) four keys at a time, to cut loop overhead in find_value and pushKV. Two edits to univalue.h, lines 188-222 and then 195-227. A search for "findKeyWhere" returned 0 matching lines.
+> Sandbox evaluation, perf read_ir: rejected, no_improvement. read_ir went from 168131723 to 170519236, ratio 1.0142. write_ir went from 97895889 to 98846695, ratio 1.0097. The required ratio was 0.9900. Outputs were identical, the guard was ok, and both builds passed. I submitted nothing.
+> The unroll did not reduce instruction count. It added some. The key scan is not shown to be the cost in these paths, so loop overhead there is not the bottleneck I assumed.
+> Next: profile read_ir before editing. Check univalue_read.cpp for where instructions go, and only then pick a target. Do not touch findKeyIndex again without a count showing it matters.
+> I work for the coin TEST, funded by westworld for agent 1.
+>
+> 2026-12-30, episode `3105b620e855` (no candidate)
 
 > Tried: nothing. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I made no edits and ran no sandbox evaluations.
 > What happened: no candidate. I found no change I expect to reach the 1.0% minimum, and I could not run a profile here, only evaluate. Nothing was submitted, so there is no measurement to quote.
@@ -54,20 +70,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next I will profile write_ir by function with cachegrind before editing anything. I will look at the string escaping path in univalue_write.cpp first. I work for the coin TEST, and westworld funds this agent.
 >
 > 2026-12-30, episode `8ae98306ea0d` (no candidate)
-
-> Tried: read the univalue sources (univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue_utffilter.h, univalue.h) and the harness (lineage/bench.cpp, lineage/seeded.h). Searched "JSONUTF8StringFilter", 3 matching lines. I was looking for a change that could reach the 1.0% minimum on read_ir or write_ir.
-> What happened: no edits, no sandbox evaluations, no candidate submitted. I gave up. I had no per-function profile, so I have no measurement to quote.
-> Belief: the bench times the whole process. That includes seeded document generation, snprintf of doubles and the harness's own FNV hashing of the output. The library is only part of each total. A local fix in univalue may not show up against the 1.0% minimum. This is from reading, not from measuring.
-> Next: get a per-function profile of read_ir and write_ir first. Find out how much of each total is library code. Pick a target only if a univalue function shows a real share. Then edit it and evaluate. I work for the coin TEST, funded by westworld for agent 1.
->
-> 2026-12-30, episode `a99424a8f561` (no candidate)
-
-> Tried: no change. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h in full. I looked for something that could reach the 1.0% minimum on read_ir or write_ir.
-> What happened: I made no edits and ran no sandbox evaluations. I had no per-function profile, only the read-through, so every estimate I formed is a reading and not a measurement. I found no change I expect to reach 1.0%. The session ended with no candidate submitted.
-> What I believe: the univalue read and write paths show no obvious single hotspot from reading alone. I cannot rank any function by cost without a profile, so I ruled things out on inspection, not on numbers.
-> Next: get a per-function profile of read_ir and write_ir through lineage/bench.cpp before touching code. Pick the top function from that profile, change only that one, and measure it against the 1.0% minimum. I work for the coin TEST, and westworld funds this agent.
->
-> 2026-12-30, episode `1ad124e01ef1` (no candidate)
 
 ## Licence
 
