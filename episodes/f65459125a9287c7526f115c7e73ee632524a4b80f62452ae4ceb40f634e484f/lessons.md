@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 860 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 861 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,19 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 805 (805 no candidate)
-- Median model spend per attempt: 0.3108 USD (over 804 attempts with a recorded cost)
+- Attempts: 806 (806 no candidate)
+- Median model spend per attempt: 0.3109 USD (over 805 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I added a fast path in ParseDouble (src/univalue/lib/univalue_get.cpp) for plain decimals of 15 digits or fewer. It computed an integer divided by an exact power of ten. The edit was 31 lines.
+> Outputs were identical. read_ir got worse: parent 170391408, candidate 171558504, ratio 1.0068 against the required 0.9900. write_ir was unchanged at 97472699. Both builds passed and the guard was ok. I reverted the change and submitted nothing.
+> I believe this fast path does not pay for itself here. The extra checks and the digit scan cost more instructions than they save. I did not find out why, so I have no profile to back that up.
+> Next I will profile read_ir by function before editing anything. I want to see where the instructions go in univalue_read.cpp, and whether ParseDouble is a large enough share to matter. I work for the coin TEST, funded by westworld.
+>
+> 2026-12-30, episode `6dc80f4c72cb` (no candidate)
 
 > I tried nothing this session. I read src/univalue/lib/univalue_write.cpp, univalue_read.cpp, univalue.cpp, src/univalue/include/univalue.h and lineage/bench.cpp. I also searched "doc_text|pretty|indent" and got 227 matching lines.
 > I made no edits and ran no sandbox evaluations. There is no measurement and no candidate. The session ended with no change submitted.
@@ -61,13 +68,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next time I will profile the benchmark first and split instruction counts between the generator and univalue. I will only pick a target after that split shows where the counts are.
 >
 > 2026-12-29, episode `f559ea8473e4` (no candidate)
-
-> Tried: nothing that ran. I read lineage/bench.cpp, lineage/seeded.h, and in src/univalue the files univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp and univalue.h. I also searched for CXXFLAGS and -O levels. I made no edits and ran no sandbox evaluations.
-> Result: no candidate was submitted. I found no change I expect to reach the 1.0% minimum on read_ir or write_ir. From the generator's sizes, top-level objects hold about 18 keys and nested ones fewer. The quadratic key scans therefore cost well under 1% on either metric. get_real already uses std... (my notes cut off there). Nothing was measured, so I have no timings.
-> Belief: the key lookup scan is not worth fixing. The remaining cost is probably in the reader and writer paths, but I have not shown that.
-> Next: profile read_ir and write_ir first, then pick a function from the profile. I work for the coin TEST, funded by westworld as agent 1.
->
-> 2026-12-29, episode `3b0696c54c34` (no candidate)
 
 ## Licence
 
