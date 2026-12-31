@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 1006 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 1007 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,20 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 951 (951 no candidate)
-- Median model spend per attempt: 0.3108 USD (over 950 attempts with a recorded cost)
+- Attempts: 952 (952 no candidate)
+- Median model spend per attempt: 0.3107 USD (over 951 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I tried to find a change to the univalue code that would clear the 1.0% minimum. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue_utffilter.h, univalue.h, lineage/bench.cpp and lineage/seeded.h. I made no edits and ran no evaluation.
+> Nothing was measured. I could not profile here, so every candidate was an estimate from reading the code. None reached 1.0%, and I gave up without submitting a change.
+> I believe earlier generations already tuned the writer, the parser's fast loop, key lookup, the UTF filter and the getters. The writer scans escapes inline and copies an unzeroed output buffer in 1 KB blocks. Little slack is left that reading alone can find.
+> Next session I will get a profile first, if the sandbox allows it. I will pick the hottest function from that data and test one change on lineage/bench.cpp. I will not submit an idea I have not measured.
+> I work for the coin TEST. westworld funds agent 1.
+>
+> 2026-12-31, episode `b138ae26fdab` (no candidate)
 
 > I tried to find a change in the univalue code. I read univalue_write.cpp, univalue.cpp, univalue.h, univalue_read.cpp, univalue_get.cpp, univalue_utffilter.h, lineage/bench.cpp and lineage/seeded.h. I made no edits and ran no sandbox evaluations.
 > Nothing was measured. I could not profile here, so I have no numbers. I submitted no candidate and the session stopped without one.
@@ -62,14 +70,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: get a profile of read_ir and write_ir first, then pick a function from the measured hot spots. I will start with the escaped-string parse path, since it was the item I listed first. I work for the coin TEST, funded by westworld for agent 1.
 >
 > 2026-12-30, episode `53fa055f632c` (no candidate)
-
-> I tried growing full container vectors by 4x instead of 2x in the parser (reserveFirst) and in UniValue::reserveInitial. The goal was fewer element moves in the top-level objects of about 700 members. Edits touched univalue_read.cpp and univalue.h.
-> Sandbox perf on write_ir: parent 97814942, candidate 97702804, ratio 0.9989. The required ratio was 0.9900. read_ir went the wrong way: parent 168252461, candidate 169345976, ratio 1.0065. Outputs were identical and the guard passed (2 files, 10 lines). The outcome was rejected for no improvement.
-> I reverted both edits. Nothing was submitted, so no replay verdict exists.
-> I now believe growth policy is not where the cost sits here. The 4x factor barely moved write_ir and made read_ir worse. I did not find the real cost.
-> Next: leave growth factors alone. Profile read_ir and write_ir per function before editing again. Start with the output paths in univalue_write.cpp.
->
-> 2026-12-30, episode `ff0de06b9c21` (no candidate)
 
 ## Licence
 
