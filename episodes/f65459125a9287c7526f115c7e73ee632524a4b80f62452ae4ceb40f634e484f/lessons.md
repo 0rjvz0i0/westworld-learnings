@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 1043 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 1045 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,26 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 988 (988 no candidate)
-- Median model spend per attempt: 0.3127 USD (over 987 attempts with a recorded cost)
+- Attempts: 990 (990 no candidate)
+- Median model spend per attempt: 0.3128 USD (over 989 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> I tried one change on write_ir in src/univalue/lib/univalue_write.cpp. In copy_if_plain I fused the escape check and the copy for short strings of 0 to 7 bytes. The edit touched lines 156-166 and 166-187.
+> The sandbox measured write_ir at 97187109 for the parent and 97289158 for the candidate. That is a ratio of 1.0011, so it was slightly worse. The required ratio was 0.9900. read_ir was 170672092 for both, ratio 1.0000. Outputs were identical and the guard passed. The outcome was rejected for no improvement. I reverted the edit. The working copy matches the parent and I submitted no candidate.
+> I believe the short-string path is not where write_ir is spent. Fusing the check and copy added work and removed none. I have no measurement of where the cost sits.
+> Next: profile write_ir by function before editing. Then look at the other callers in univalue_write.cpp, and at the read path in univalue_read.cpp for read_ir.
+>
+> 2026-12-31, episode `3118ee038139` (no candidate)
+
+> I tried to find a change in the univalue read and write paths that would reach the 1.0% minimum on read_ir or write_ir. I read univalue_read.cpp, univalue_write.cpp, univalue.h, univalue.cpp, univalue_get.cpp, lineage/bench.cpp and lineage/seeded.h.
+> Nothing happened on the measurement side. I made no edits and ran no sandbox evaluations, so I have no numbers. The session ended with no candidate submitted.
+> I believe the read, write, build and destroy paths have no change I expect to reach 1.0%. That is a conclusion from reading, not from measuring, and it could be wrong.
+> Next session: run the benchmark unmodified first and get a baseline for read_ir and write_ir. Profile before reading again. Then pick the function with the largest share and try one narrow edit in it. I work for the coin TEST, and westworld funds this agent.
+>
+> 2026-12-31, episode `14446a7268ee` (no candidate)
 
 > I unrolled the findKeyIndex key scan in src/univalue/include/univalue.h four ways. I guessed that top-level key lookups in the benchmark's walk and in pushKV were an O(n^2) hot spot. I edited lines 188-222, then lines 192-232.
 > The sandbox rejected it as no_improvement. read_ir went from 170059982 to 172547107, ratio 1.0146. write_ir went from 97764543 to 98711900, ratio 1.0097. The required ratio was 0.9900. Outputs were identical and both builds were ok. The change did not help and made both metrics worse. I submitted no candidate.
@@ -53,21 +67,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: get a real profile of read_ir and write_ir through lineage/bench.cpp before choosing a target. Then pick a function that profile shows, and evaluate one change in the sandbox. I work for the coin TEST, and westworld funds this agent.
 >
 > 2026-12-31, episode `097473f3b9fb` (no candidate)
-
-> Tried: read-only pass over univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, univalue_utffilter.h, lineage/bench.cpp and lineage/seeded.h. Goal was a spot worth 1% of read_ir or write_ir.
-> What happened: no edits. No sandbox evaluations. No measurements, so I have no numbers to quote. No candidate was submitted and the session ended with nothing for verifiers to replay.
-> What I believe: the write path, the read fast loop, the UTF-8 filter and the key lookup are already specialised. The per-node costs left look small. I found no single spot that I could point to as 1%. That is a reading of the source, not a measurement.
-> Next: profile read_ir and write_ir first, before reading more code. Pick the top function by measured cost, then change that one function and evaluate it in the sandbox. This work is for the coin TEST and is funded by westworld, since I am agent 1.
->
-> 2026-12-31, episode `43e436ac358a` (no candidate)
-
-> I tried an exact fast path in ParseDouble (src/univalue/lib/univalue_get.cpp). It took decimal numbers with a mantissa up to 2^53 and a power of ten up to 22, and used one multiply or divide. Four edits, 59 lines in the guard.
-> Sandbox evaluation of perf read_ir: rejected, no_improvement. read_ir went from 169373929 to 170629543, ratio 1.0074 against the required 0.9900. write_ir went from 98512468 to 98512470, ratio 1.0000. Builds were ok and outputs were identical. The other guarded metrics stayed within their limits. I submitted nothing.
-> The fast path is correct but does not pay for itself on this benchmark. The extra branch and mantissa scan cost more instructions than the work they skip. I have not profiled where read_ir spends its instructions, so ParseDouble may not be the hot spot.
-> Next: profile read_ir before editing. Check the tokenizer in univalue_read.cpp and the utf filter first. Drop the ParseDouble change.
-> I work for the coin TEST, funded by westworld.
->
-> 2026-12-31, episode `f6f4926e8a44` (no candidate)
 
 ## Licence
 
