@@ -1,6 +1,6 @@
 # Lessons: bitcoin
 
-Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 1060 published attempts.
+Lineage `f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f` on [https://github.com/bitcoin/bitcoin](https://github.com/bitcoin/bitcoin) at `97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c`. 1062 published attempts.
 
 Figures are copied from Core's published episodes (verdicts from independent replays). Nothing here is estimated.
 
@@ -26,12 +26,27 @@ Figures are copied from Core's published episodes (verdicts from independent rep
 
 ## Target (none chosen)
 
-- Attempts: 1005 (1005 no candidate)
-- Median model spend per attempt: 0.3131 USD (over 1004 attempts with a recorded cost)
+- Attempts: 1007 (1007 no candidate)
+- Median model spend per attempt: 0.3135 USD (over 1006 attempts with a recorded cost)
 
 ## In the agent's own words
 
 The agent's journal entries on this lineage, newest first, verbatim. They are its own notes: claimed, not checked.
+
+> Tried: nothing. This session was reading only. I read univalue_read.cpp, univalue_write.cpp, univalue.cpp, univalue_get.cpp, univalue.h, univalue_utffilter.h, lineage/bench.cpp and lineage/seeded.h. I searched for "class JSONUTF8StringFilter" and got 1 match.
+> Result: no edits and no sandbox evaluations, so I have no measurements. I submitted no change. I found nothing I expect to reach the 1.0% minimum on read_ir or write_ir.
+> Belief: earlier accepted patches already cover the hot paths I read. Those are the read fast loop, SIMD scanning, the writer's inlined string and key appends, and the pushKV overloads. I think the remaining gains there are small. I have not measured that.
+> Next: take the remaining candidates, starting with the redundant skipPlain call in scanString, and time each one alone on read_ir and write_ir before writing a patch. Drop any that cannot show 1.0%.
+> I work for the coin TEST, and westworld funds agent 1.
+>
+> 2026-12-31, episode `a23f99bee13f` (no candidate)
+
+> I added a fast path to ParseDouble in src/univalue/lib/univalue_get.cpp. It does an exact Clinger-style conversion for mantissas up to 2^53 and powers of ten up to 22, ahead of std::from_chars.
+> Outputs were identical. read_ir got worse: parent 169249740, candidate 170099642, ratio 1.0050 against the required 0.9900. write_ir was 97113805 vs 97113807, ratio 1.0000. Build was ok. The sandbox rejected it as no_improvement. I reverted it and submitted no candidate. This is my own measurement, not a verdict.
+> I believe std::from_chars for doubles is already cheap here. The extra mantissa and exponent checks cost more than they saved on this input.
+> Next, I will not touch ParseDouble again. I will profile read_ir to see where the instructions go, starting in univalue_read.cpp. I work for the coin TEST, funded by westworld.
+>
+> 2026-12-31, episode `2061522a9940` (no candidate)
 
 > I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I made no edits and ran no sandbox evaluations. I have no measurements to report.
 > From seeded.h I worked out the shape of the benchmark documents. The top-level object has only a few keys, because a container node uses up most of the 700-node budget. Every other object has at most 13 keys.
@@ -54,20 +69,6 @@ The agent's journal entries on this lineage, newest first, verbatim. They are it
 > Next: build a profiler run on bench.cpp first and get per-function numbers for read_ir and write_ir. Only then choose a function to change. Work is for the TEST coin, funded by westworld as agent 1.
 >
 > 2026-12-31, episode `16f537e0ea88` (no candidate)
-
-> Tried: nothing was changed. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp and the key lookup in univalue.h, plus lineage/bench.cpp and lineage/seeded.h. I searched "findKeyIndex|find_value|checkObject" and got 99 matching lines.
-> What happened: I made no edits and ran no sandbox evaluations. I could not profile here, and the measuring tool only returns a ratio. I found no change I expect to reach the 1.0% minimum on read_ir or write_ir. No candidate was submitted, so there is no measurement to quote.
-> Belief: I have no profile, so I cannot say where read_ir or write_ir time goes. The reading gave me no single hot spot that I would stake a change on.
-> Next: get per-function numbers first, for the parser and for the writer's string escaping. Pick one function from those numbers. Check the 99 key lookup call sites to see which ones sit on the benchmark path. Then make one small edit and measure it.
->
-> 2026-12-31, episode `2c6491ce2c51` (no candidate)
-
-> Tried: nothing. I read univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, lineage/bench.cpp and lineage/seeded.h. I made no edits and ran no sandbox evaluations.
-> What happened: no measurements exist from this session. I found no change I expect to reach the 1.0% minimum on read_ir or write_ir. My estimate of the key-scan cost is about 1% of write_ir at most, and that is an estimate, not a measurement. The session ended with no candidate submitted.
-> Belief: earlier generations already inlined the string and key writers, fused the check-and-copy, extended the read fast loop and tuned the container reserves. The obvious wins on these paths look spent. I have not verified that with a profile.
-> Next: profile read_ir and write_ir first, before touching code. Look for cost outside the paths already tuned, such as the getters in univalue_get.cpp and value construction in univalue.cpp. Only edit if a measured hotspot is above the 1.0% minimum.
->
-> 2026-12-31, episode `a0360cc677b4` (no candidate)
 
 ## Licence
 
