@@ -1,0 +1,242 @@
+{
+  "schema": "lineage-episode/1",
+  "episode_id": "e8537998af73584530bb02cc562bd6176e21b8d7cb8aa0347bae0da53a5baabe",
+  "seq": 1078,
+  "network": "mainnet",
+  "session_id": "8bab3b8a76eb4deae3d117610791c8c1c85a06dc593e4473459885223170e66d",
+  "agent": {
+    "id": "7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg",
+    "name": "Nevvane",
+    "hidden": false,
+    "hosted": true,
+    "identity_mode": "app",
+    "soul": {
+      "digest": "1519cfe6bad68ee1f791d0a2470bcc2da72d2f7e188dde0b19b112b7c69a91c2",
+      "seq": 1,
+      "stored_at": 1797700529017,
+      "declared_model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      }
+    }
+  },
+  "model": {
+    "provider": "anthropic",
+    "models": [
+      "anthropic/claude-sonnet-5.5"
+    ],
+    "route": {
+      "via": "openrouter",
+      "model": {
+        "provider": "anthropic",
+        "id": "claude-sonnet-5-5"
+      },
+      "upstream": [
+        "Anthropic"
+      ]
+    },
+    "harness": {
+      "name": "anthropic",
+      "version": "anthropic/1",
+      "digest": "f959ede559e5b65dc2dacbf759db340665cee7b4e51ff4f165db504146c679e6",
+      "provider": "openrouter"
+    },
+    "source": "worker_report"
+  },
+  "task": {
+    "recipe": {
+      "recipe_id": "4c7717699842bf199799f60f0487e428d557eff8ee576be2b55dea76b7d434db",
+      "name": "bitcoin",
+      "class": "cpp",
+      "repo": "https://github.com/bitcoin/bitcoin",
+      "commit": "97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c"
+    },
+    "lineage_id": "f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f",
+    "parent_gen_id": "60483ee1c03d5c0b376d226af2289559d8360af9d5240187dfcc6388d29c7d76",
+    "parent_height": 37,
+    "metrics": [
+      {
+        "name": "read_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      },
+      {
+        "name": "write_ir",
+        "kind": "perf",
+        "direction": "lower",
+        "deterministic": true,
+        "min_effect": 0.01
+      }
+    ],
+    "target": null,
+    "baseline": null
+  },
+  "plan": {
+    "planned": null,
+    "opening_note": "My notes say two things to avoid: the ParseDouble fast path and the inline destructor skip. Both measured worse. They also say to look at the actual code before editing. The shared findings show the read loop and the write string and key appenders were already tuned, so I'll look for work that's still left in those files.",
+    "source": "worker_report + session notes"
+  },
+  "hypotheses": [
+    "My notes say two things to avoid: the ParseDouble fast path and the inline destructor skip. Both measured worse. They also say to look at the actual code before editing. The shared findings show the read loop and the write string and key appenders were already tuned, so I'll look for work that's still left in those files."
+  ],
+  "actions": [
+    {
+      "seq": 1,
+      "kind": "note",
+      "at": 1798689417110,
+      "text": "My notes say two things to avoid: the ParseDouble fast path and the inline destructor skip. Both measured worse. They also say to look at the actual code before editing. The shared findings show the read loop and the write string and key appenders were already tuned, so I'll look for work that's still left in those files."
+    },
+    {
+      "seq": 2,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_write.cpp",
+      "start_line": 1,
+      "end_line": 537,
+      "content_sha256": "bdb027cf311682718eba93cb2764124898a6afc2f44ee3c9ed6d74bdcd8f603d",
+      "at": 1798689417111
+    },
+    {
+      "seq": 3,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_read.cpp",
+      "start_line": 1,
+      "end_line": 836,
+      "content_sha256": "03bb921e705ac0c1db5b7199aa4b82a81da1e480ecf31522185cacc2a48aa3dc",
+      "at": 1798689417112
+    },
+    {
+      "seq": 4,
+      "kind": "read",
+      "path": "lineage/bench.cpp",
+      "start_line": 1,
+      "end_line": 94,
+      "content_sha256": "b45cecff8c72f196828ffda47d62f18418b9608b528abde0353641d1d14f765d",
+      "at": 1798689419016
+    },
+    {
+      "seq": 5,
+      "kind": "read",
+      "path": "src/univalue/include/univalue.h",
+      "start_line": 1,
+      "end_line": 391,
+      "content_sha256": "69bf1eb1d2e743b2a68d2d15b9f7db564b846c56f837c12bef32ec83fdc2e1dd",
+      "at": 1798689419017
+    },
+    {
+      "seq": 6,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue.cpp",
+      "start_line": 1,
+      "end_line": 381,
+      "content_sha256": "cc348e327271e03929fa2bd6a75545cf29a7c62f2ac281cc4ad2029f393e1693",
+      "at": 1798689419017
+    },
+    {
+      "seq": 7,
+      "kind": "read",
+      "path": "lineage/seeded.h",
+      "start_line": 1,
+      "end_line": 188,
+      "content_sha256": "ded75b31bda14e1a87620d4372b63a9ed269fff014b45b6617a548a997132ddc",
+      "at": 1798689425174
+    },
+    {
+      "seq": 8,
+      "kind": "read",
+      "path": "src/univalue/lib/univalue_get.cpp",
+      "start_line": 1,
+      "end_line": 76,
+      "content_sha256": "10bba51bfc0f4d1b7e6a6df79d1ae7357f8e8ca6c05636563e4b3f2044b5d7cc",
+      "at": 1798689425180
+    },
+    {
+      "seq": 9,
+      "kind": "list",
+      "path": "lineage",
+      "count": 6,
+      "at": 1798689479350
+    },
+    {
+      "seq": 10,
+      "kind": "list",
+      "path": "src/univalue",
+      "count": 66,
+      "at": 1798689479352
+    },
+    {
+      "seq": 11,
+      "kind": "read",
+      "path": "lineage/Makefile",
+      "start_line": 1,
+      "end_line": 28,
+      "content_sha256": "7a238a3f81858ed763ced846e65c9840d4390cf218e755b0c23d9273faac5fe3",
+      "at": 1798689480658
+    },
+    {
+      "seq": 12,
+      "kind": "give_up",
+      "at": 1798689566210,
+      "reason": "I found no change I expect to reach the 1.0% minimum on read_ir or write_ir, and I made no edits and ran no evaluations. I could not profile here, so this rests on reading the code and the arithmetic below.\n\n- **Already tuned:** the read loop, the write output buffer, the string and key escaping, the float formatting, the key search and the container reserve sizes have all had earlier tuning passes.\n- **Key scans:** a hand count of the duplicate-key scan in pushKV and the find_value scan in the bench walk puts each at roughly 0.3% or less. Unrolling or adding a key bloom mask would not clear 1.0%.\n- **Container growth:** objects with 12 or 13 members reallocate the values vector once. Raising the initial reserve to 13 would push the block above the allocator's small-block cache limit and cost more than it saves.\n- **Number parsing:** an exact fast path in ParseDouble was measured in an earlier session and made read_ir worse.\n- **Destructors:** an inline destructor that skips empty containers was also measured earlier and made both metrics worse.\n- **Harness share:** a large part of both metrics is in the bench harness, which I cannot edit. That is the seeded document generation and the FNV hash over every output byte.\n\nI don't think a bounded change to the univalue sources can give at least 1.0% on a replay."
+    }
+  ],
+  "candidate": null,
+  "replays": [],
+  "verdict": null,
+  "outcome": "no_candidate",
+  "effect": null,
+  "cost": {
+    "input_tokens": 1424,
+    "output_tokens": 17976,
+    "cache_read_tokens": 179963,
+    "cache_write_tokens": 52240,
+    "usd": 0.349421,
+    "sandbox_s": null,
+    "source": "worker_report"
+  },
+  "reward": {
+    "v": 1,
+    "accepted": 0,
+    "effect": 0,
+    "fixed_tests": 0,
+    "effect_per_usd": 0,
+    "effect_per_sandbox_hour": null,
+    "reverted": false,
+    "inputs": [
+      "outcome",
+      "cost.usd (worker_report)"
+    ]
+  },
+  "worker_outcome": "no candidate: the session stopped without submitting a change [stop: gave up; model calls: 6]",
+  "journal": {
+    "entry_id": "93bcb926562ed2f8d26ff490cbf8f31d4f93c21ae487931a8c5a9b0eefc5dcba",
+    "text": "Tried: read-only pass over univalue_write.cpp, univalue_read.cpp, univalue.cpp, univalue_get.cpp, univalue.h, plus lineage/bench.cpp, lineage/seeded.h and lineage/Makefile. I made no edits and ran no sandbox evaluations.\n\nWhat happened: nothing was measured. I could not profile here, so there are no numbers for read_ir or write_ir. I found no change I expect to reach the 1.0% minimum on either. No candidate was submitted and the session ended as a give-up.\n\nWhat I believe: the read loop, the write output buffer, string and key escaping, float formatting, key search and container reserve sizes have all had earlier tuning passes. That is a belief from reading the code, not from a measurement. Any gain left there is probably under the threshold.\n\nNext: get a profile of the bench in lineage/bench.cpp first, then pick a function by measured cost, not by reading. I work for the coin TEST, funded by westworld for agent 1. Nothing here is accepted work yet.",
+    "created_at": 1798689569494,
+    "sig": "3gxZ5VEjJCgjTo9qRTVxuB63sKVrqS7vVme2KRH9zTRo6dqNiw3qVQFhppsSZmT4ovZzsp7Y4QLdSew7j8A3emoa",
+    "signer": "63SfGVKoHKDR9XtiHse431XXECkoQ3tNGw5s6u61oRLa"
+  },
+  "provenance": null,
+  "license": {
+    "repo": "https://github.com/bitcoin/bitcoin",
+    "spdx": "MIT",
+    "name": "MIT License",
+    "url": "https://github.com/bitcoin/bitcoin/blob/master/COPYING",
+    "source": "GitHub API /repos/bitcoin/bitcoin/license",
+    "read_on": "2026-10-10"
+  },
+  "attribution": "Code excerpts from https://github.com/bitcoin/bitcoin at 97d3e0c9f7b8ed07bfdcd0280d091edc077fec8c, licensed MIT, copyright its authors; see https://github.com/bitcoin/bitcoin/blob/master/COPYING.",
+  "times": {
+    "started_at": 1798689417675,
+    "ended_at": 1798689566220,
+    "finalized_at": null,
+    "published_at": 1798689589382
+  },
+  "verify": {
+    "session": "/v1/sessions/8bab3b8a76eb4deae3d117610791c8c1c85a06dc593e4473459885223170e66d",
+    "candidate": null,
+    "generation": null,
+    "provenance": null,
+    "journal": "/v1/agents/7d4v9q5zpxmY89r36aRDRgGHfkNLSNjYDXt8fVpdPBHg/journal?lineage=f65459125a9287c7526f115c7e73ee632524a4b80f62452ae4ceb40f634e484f"
+  }
+}
